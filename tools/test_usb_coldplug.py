@@ -392,7 +392,7 @@ ROOT="{r}"
             b'# PRIVATE_AUTO_BRIDGE_BEGIN',
             b'# USB_COLDPLUG_BEGIN',
             b'# EDB_REGISTRY_BEGIN',
-            b'66e9c756ef490fbadaa7818311b9d368',
+            b'42ae6d93f0fbb115a20233649d21e2ef',
             b'5758787588f11479dbcca905f294ea69',
             b'ba080b47a9a12ec4dc11eb37807b0533',
         ):
