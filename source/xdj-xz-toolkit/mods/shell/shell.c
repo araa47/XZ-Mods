@@ -251,9 +251,23 @@ static enum xz_shell_time_mode shown_time_mode(const struct xz_shell_model *m, i
  return XZ_SHELL_TIME_REMAIN;
 }
 /* A USB button: that stick's browser at its top level when it is ready, else the picker with that
-   slot shown empty (the view's focus pins the cursor to a slot that is not connected). */
+   slot shown empty (the view's focus pins the cursor to a slot that is not connected). When an admitted
+   music_hubs=1 hub exposes 2+ drives on that port, open SOURCE with the hub drive picker ready so B2B
+   DJs can pick either drive immediately. */
 static size_t stick(struct xz_shell *u, const struct xz_shell_model *m, int slot, struct xz_shell_action out[XZ_SHELL_ACTIONS]) {
  size_t n=0;
+ if(m->source&&m->source->hub_port==slot&&m->source->hub_drives&&m->source->hub_drive_count>=2&&available(m,XZ_SHELL_SOURCE)){
+  int count=m->source->hub_drive_count>XZ_SHELL_HUB_DRIVES?XZ_SHELL_HUB_DRIVES:m->source->hub_drive_count;
+  if(xz_shell_screen(u)==XZ_SHELL_SOURCE&&u->stack[u->depth-1].cursor==slot&&u->stack[u->depth-1].scroll>0){
+   /* Pressing the same USB key again while its hub picker is open cycles to the next drive. */
+   u->stack[u->depth-1].scroll=(u->stack[u->depth-1].scroll%count)+1;
+   return 0;
+  }
+  int at=m->source->hub_current;
+  u->depth=1;close_panels(u);push(u,XZ_SHELL_SOURCE);
+  u->stack[1].cursor=slot;u->stack[1].scroll=(at>=0&&at<count?at:0)+1;u->stack[1].focus=0;
+  return 0;
+ }
  if(device_ready(m,slot)&&(m->capabilities&XZ_SHELL_CAP_SOURCE)&&(m->capabilities&XZ_SHELL_CAP_BROWSE)){
   n=emit(out,n,(struct xz_shell_action){XZ_SHELL_ACT_SET_SOURCE,-1,0,slot});
   u->depth=1;close_panels(u);

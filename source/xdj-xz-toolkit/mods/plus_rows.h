@@ -70,6 +70,8 @@ int xz_plus_utf16(uint16_t *out, size_t cap, const char *utf8);
    must stay. 0 ok, -1 no room (every row is kept). Any thread; never blocks for longer than a copy. */
 int xz_plus_rows_put(const struct xz_plus_row *row, const uint32_t *keep, int keep_count);
 void xz_plus_rows_clear_slot(int slot);    /* the stick in that slot left: its rows go */
+/* Clears only rows of physical slot whose synthetic id lies in [id_min, id_max] (a single hub drive left). */
+void xz_plus_rows_clear_range(int slot, uint32_t id_min, uint32_t id_max);
 int xz_plus_rows_count(void);
 /* Nonzero once any row was put since start (the seam's one-load fast check). */
 int xz_plus_rows_active(void);

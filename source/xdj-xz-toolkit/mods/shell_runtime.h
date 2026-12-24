@@ -326,7 +326,23 @@ struct xz_shrt_queue { struct xz_shrt_command c[XZ_SHRT_QUEUE]; unsigned head, c
 int xz_shrt_queue_push(struct xz_shrt_queue *, const struct xz_shrt_command *);
 int xz_shrt_queue_pop(struct xz_shrt_queue *, struct xz_shrt_command *);
 unsigned xz_shrt_queue_drop_source(struct xz_shrt_queue *,uint8_t device_kind);
+/* Drops queued LOAD commands targeting one logical drive slot (0 USB1, 1 USB2, 2..5 hub drives). */
+unsigned xz_shrt_queue_drop_slot(struct xz_shrt_queue *,int slot);
 int xz_shrt_load_generation_current(const struct xz_shrt_command *,uint32_t observed_generation);
+/* Synthetic plus_rows IDs for loading tracks from hub drive slots 2..5 onto stock decks 1/2
+ * without colliding with primary export.pdb (<0x40000000), Plus-only (0x40000000..0x4fffffff),
+ * or fake rowset handles (0x7ff00000+). Pure, lossless and O(1). */
+#define XZ_SHRT_HUB_ID_BASE     0x50000000u
+#define XZ_SHRT_HUB_ID_END      0x5fffffffu
+#define XZ_SHRT_HUB_SLOT_STRIDE 0x04000000u
+#define XZ_SHRT_HUB_PLUS_BIT    0x02000000u
+#define XZ_SHRT_HUB_ID_MASK     0x01ffffffu
+#define XZ_SHRT_HUB_NAME_BASE   0x60000000u
+uint32_t xz_shrt_hub_id_encode(int slot,uint32_t raw_id);
+int xz_shrt_hub_id_decode(uint32_t stock_id,int *slot_out,uint32_t *raw_id_out);
+uint32_t xz_shrt_hub_name_id(int slot,uint32_t raw_name_id);
+/* Logical drive slot (0..5) of a LOAD command (decoding hub synthetic IDs), or -1. */
+int xz_shrt_cmd_slot(const struct xz_shrt_command *);
 /* Shell-owned display settings (wave colour, wave position, key display, wave zoom): the shell already
    applied them; the runtime only stores the value and restores it with xz_shell_restore_setting after
    xz_shell_init. They are never stock commands. */

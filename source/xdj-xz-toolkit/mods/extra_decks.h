@@ -15,6 +15,7 @@
 
 #define XZ_EXTRA_DECKS 2           /* index 0 = DECK 3, 1 = DECK 4 */
 #define XZ_EXTRA_FIRST_DECK 2      /* the zero-based deck number of index 0 */
+#define XZ_EXTRA_MAX_SOURCES 6     /* 1 USB1, 2 USB2, 3..6 hub drives behind an admitted music_hubs=1 hub */
 #define XZ_EXTRA_HOT_CUES 8
 #define XZ_EXTRA_MEMORY_CUES 16
 #define XZ_EXTRA_TEXT 96
@@ -121,7 +122,8 @@ struct xz_extra_deck {
  uint32_t known;
  int loaded;                           /* a track is in the player (may still be reading) */
  char title[XZ_EXTRA_TEXT], artist[XZ_EXTRA_TEXT];
- int source;                           /* 1 USB1, 2 USB2 */
+ int source;                           /* 1 USB1, 2 USB2, 3..6 music-hub drives */
+ int physical_source;                  /* 1 USB1, 2 USB2 (0 = infer from source/path) */
  int32_t elapsed_ms, total_ms;
  uint32_t elapsed_at_ms;               /* monotonic ms when elapsed_ms was true; 0 = not stamped */
  int playing;
@@ -337,6 +339,7 @@ int xz_extra_deck_input(const struct xz_extra_deck_event *event);
 /* What a load needs, filled by the resolver below on the players' worker (IO allowed there). */
 struct xz_extra_track {
  int source; uint32_t track_id;        /* as in the LOAD event */
+ int physical_source;                  /* 1 USB1, 2 USB2 (0 = infer from source/path) */
  char path[1024];                      /* absolute path of the audio file on the stick */
  char anlz_dir[512];                   /* the track's ANLZ folder, "" when the stick has none */
  char title[XZ_EXTRA_TEXT], artist[XZ_EXTRA_TEXT], key[8];

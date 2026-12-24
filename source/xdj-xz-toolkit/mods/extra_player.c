@@ -78,7 +78,7 @@ static atomic_uint order_live;
 unsigned xz_extra_order_live(void){return atomic_load(&order_live);}
 struct xz_extra_order *xz_extra_order_create(int source,uint64_t media_generation,
  const uint32_t *ids,const uint8_t *kinds,uint32_t count,uint8_t track_kind){
- if(source<1||source>2||!media_generation||!ids||!kinds||!count||count>XZ_EXTRA_ORDER_ROWS)return NULL;
+ if(source<1||source>XZ_EXTRA_MAX_SOURCES||!media_generation||!ids||!kinds||!count||count>XZ_EXTRA_ORDER_ROWS)return NULL;
  unsigned live=atomic_load(&order_live);
  do {if(live>=XZ_EXTRA_ORDER_SLOTS)return NULL;}while(!atomic_compare_exchange_weak(&order_live,&live,live+1));
  struct xz_extra_order *o=malloc(sizeof *o+(size_t)count*sizeof *ids);
@@ -1647,6 +1647,7 @@ static void publish(struct xz_xp_players *p, struct deck *d, uint32_t now) {
   snprintf(v.artist, sizeof v.artist, "%s", d->track.artist);
   snprintf(v.key, sizeof v.key, "%s", d->track.key);
   v.source = d->track.source;
+  v.physical_source = d->track.physical_source;
   v.track_id = d->track.track_id;
   v.tempo_x100 = d->tempo_x100;
   v.tempo_range = d->tempo_range;
@@ -4717,7 +4718,9 @@ static int path_on_slot(const char *path,int slot){
  static const char media[]="/media/usb";
  return !strncmp(path,media,sizeof media-1)&&path[sizeof media-1]=='0'+slot&&path[sizeof media]=='/';
 }
-static int track_on_slot(const struct deck *d,int slot){return d->track.source==slot||path_on_slot(d->track.path,slot);}
+static int track_on_slot(const struct deck *d,int slot){
+ return d->track.source==slot||d->track.physical_source==slot||path_on_slot(d->track.path,slot);
+}
 /* The deck's track is on the stick and no complete RAM copy plays it: unload, as the stock decks are unloaded at
    USB STOP. Audio stops at once (the queued output is flushed), the deck shows empty, and the file goes to the RAM
    service (or is closed) like the reader a LOAD replaces. Settings of the deck (modes, tempo, SYNC) stay. */

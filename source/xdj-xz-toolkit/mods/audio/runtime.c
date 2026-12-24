@@ -793,6 +793,22 @@ static int has_prepared_stems_root(const char *source)
     char *contents = strstr(root, "/Contents/");
     if (!contents) return 0;
     *contents = 0;
+    /* Normalize "/media/usb[12]/<a..>/../<b..>" -> "/media/usb[12]/<b..>" for hub drives on decks 1/2. */
+    if (!strncmp(root, "/media/usb", 10) && (root[10] == '1' || root[10] == '2') && root[11] == '/') {
+        const char *n1 = root + 12, *s1 = strchr(n1, '/');
+        if (s1 && s1 > n1 && !strncmp(s1, "/../", 4)) {
+            const char *n2 = s1 + 4;
+            int ok = *n2 != 0;
+            for (const char *q = n1; ok && q < s1; ++q)
+                if (!((*q >= 'a' && *q <= 'z') || (*q >= 'A' && *q <= 'Z') || (*q >= '0' && *q <= '9') || *q == '_' || *q == '-')) ok = 0;
+            for (const char *q = n2; ok && *q; ++q)
+                if (!((*q >= 'a' && *q <= 'z') || (*q >= 'A' && *q <= 'Z') || (*q >= '0' && *q <= '9') || *q == '_' || *q == '-')) ok = 0;
+            if (ok) {
+                char clean[4096];
+                if (snprintf(clean, sizeof(clean), "/media/usb%c/%s", root[10], n2) < (int)sizeof(clean)) strcpy(root, clean);
+            }
+        }
+    }
     if (snprintf(path, sizeof(path), "%s/CDJMODS/index.json", root) < (int)sizeof(path) &&
         stat(path, &st) == 0 && S_ISREG(st.st_mode)) return 1;
     if (snprintf(path, sizeof(path), "%s/STEMS", root) < (int)sizeof(path) &&

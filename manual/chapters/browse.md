@@ -245,6 +245,8 @@ Turn the encoder to pick a tile and push to open it. Touch a tile once to highli
 
 The player's source keys answer in MODERN too. **USB 1** or **USB 2** opens that stick in BROWSE when it is ready, and SOURCE with that tile highlighted when it is not. [[LINK]] opens SOURCE with the LINK tile highlighted; press it again to open LINK in the CLASSIC browser. While the CLASSIC browser is up, for example after that second press, USB 1, USB 2 or [[LINK]] brings MODERN back with that key's screen. Holding [[BACK]] brings MODERN back too.
 
+When two or more drives with exported libraries share one top USB port through an admitted [USB 2.0 hub](four-decks#add-music-and-a-usb-hub), that port's tile shows a **HUB** count. Opening the tile or pressing its **USB 1** or **USB 2** key opens the hub drive picker (**USB 1 HUB: CHOOSE A DRIVE** or **USB 2 HUB: CHOOSE A DRIVE**), listing each drive with its name, colour, track count and active decks. Press the same USB key again to cycle drives, turn and push the encoder (or tap once to highlight and again to open) to browse a drive, or press [[BACK]] to close the picker. With only one drive connected, the tile and key behave as before.
+
 | A USB tile says | What it means |
 |---|---|
 | READY | Its library is read. Open it to browse. |
@@ -398,6 +400,7 @@ MODS has no control for the three CLASSIC row fields in this version. They keep 
 | THAT DECK CANNOT LOAD THIS TRACK | Load it on another deck |
 | DECKS 1/2 CANNOT LOAD THIS FILE: TRY DECK 3 OR 4 | Decks 1 and 2 cannot take this file from a USB without a library, for example because its path on the stick is too long. Load it on deck 3 or 4 |
 | NOT IN DEVICE LIBRARY: LOAD ON DECK 3 OR 4 | Decks 1 and 2 cannot take this track from Device Library Plus, for example because its file path is too long. Load it on deck 3 or 4, or export it to the Device Library from your DJ software |
+| HUB DRIVE NEEDS DECK 3 OR 4 | Decks 1 and 2 cannot take this track from an extra drive on a USB hub right now, for example because the primary drive is absent or the file path is too long. Load it on deck 3 or 4 |
 | LOAD FROM THIS LIST IS OFF | Load from a track list instead |
 | LINK BROWSING IS NOT AVAILABLE YET or COMPUTER BROWSING IS NOT AVAILABLE YET | Switch to CLASSIC to browse that source |
 | TOUCH CANNOT OPEN THIS YET: PUSH THE ENCODER | Highlight the tile and push the encoder |

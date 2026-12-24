@@ -159,6 +159,8 @@ static void render_stock_parts(const struct xz_shell_model *m, struct xz_canvas 
  sh_text_fit(c,x,y,w,usb,SH_SMALL,blocked?AMBER:SH_WHITE);
  sh_text_fit(c,x,y+16,w,blocked?T("REAR USB IN USE"):T("REAR USB PORT"),SH_SMALL,blocked?AMBER:SH_DIM);
 }
+static int hub_count(const struct xz_shell_source_model *sm);
+static int hub_tile(const struct xz_shell_source_model *sm);
 static void render_tile(const struct xz_shell_model *m, struct xz_canvas c, int i, int highlighted) {
  const struct xz_shell_source_model *sm=m->source;
  const struct xz_shell_device *d=&sm->device[i];
@@ -182,6 +184,10 @@ static void render_tile(const struct xz_shell_model *m, struct xz_canvas c, int 
  default:icon_usb(c,cx,cy,ink,fill);break;
  }
  if(current_tile(sm)==i&&live)sh_chip(c,r.x+8,r.y+8,T("BROWSING"),ink,ink,0);
+ if(i==hub_tile(sm)){
+  snprintf(text,sizeof text,"HUB %d",hub_count(sm));
+  sh_chip(c,r.x+8,r.y+ICON_H-24,text,SH_BLUE,SH_WHITE,1);
+ }
  /* name bar: the source as its key is printed */
  int ny=r.y+ICON_H;
  xz_rect(c,r.x,ny,r.w,NAME_H,highlighted?SH_BLUE:SH_RAIL);
@@ -352,11 +358,26 @@ static void source_render(const struct xz_shell *u, const struct xz_shell_model 
 static int link_count(const struct xz_shell_source_model *sm) {
  return sm->link_media?sh_max(0,sh_min(sm->link_media_count,24)):0;
 }
+static int hub_count(const struct xz_shell_source_model *sm) {
+ return sm&&(sm->hub_port==1||sm->hub_port==2)&&sm->hub_drives?sh_max(0,sh_min(sm->hub_drive_count,XZ_SHELL_HUB_DRIVES)):0;
+}
+static int hub_tile(const struct xz_shell_source_model *sm) {
+ return hub_count(sm)>=2?sm->hub_port-1:-1;
+}
+static int hub_picker_open(const struct xz_shell *u, const struct xz_shell_source_model *sm) {
+ return hub_tile(sm)>=0&&si_view(u)->cursor==sm->hub_port&&si_view(u)->scroll>0;
+}
+static int link_picker_open(const struct xz_shell *u, const struct xz_shell_source_model *sm) {
+ return sm&&link_count(sm)>0&&si_view(u)->scroll>0&&!hub_picker_open(u,sm);
+}
 static int picker_open(const struct xz_shell *u, const struct xz_shell_source_model *sm) {
- return sm&&link_count(sm)>0&&si_view(u)->scroll>0;
+ return hub_picker_open(u,sm)||link_picker_open(u,sm);
+}
+static int picker_total(const struct xz_shell *u, const struct xz_shell_source_model *sm) {
+ return hub_picker_open(u,sm)?hub_count(sm):link_count(sm);
 }
 static int picker_cursor(const struct xz_shell *u, const struct xz_shell_source_model *sm) {
- return sh_max(0,sh_min(si_view(u)->scroll-1,link_count(sm)-1));
+ return sh_max(0,sh_min(si_view(u)->scroll-1,picker_total(u,sm)-1));
 }
 static int picker_first(const struct xz_shell *u, const struct xz_shell_source_model *sm) {
  return sh_max(0,picker_cursor(u,sm)-XZ_SHELL_LINK_ROWS+1);
@@ -364,7 +385,47 @@ static int picker_first(const struct xz_shell *u, const struct xz_shell_source_m
 static const char *slot_name(enum xz_shell_link_slot s) {
  return s==XZ_SHELL_LINK_SD?"SD":s==XZ_SHELL_LINK_COMPUTER?"COMPUTER":"USB";
 }
+static void render_hub_picker(const struct xz_shell *u, const struct xz_shell_model *m, struct xz_canvas c) {
+ const struct xz_shell_source_model *sm=m->source;
+ int n=hub_count(sm),cur=picker_cursor(u,sm),first=picker_first(u,sm);
+ int h=LINK_HEAD+XZ_SHELL_LINK_ROWS*LINK_ROW+8;
+ xz_rect(c,LINK_X-2,LINK_Y-2,LINK_W+4,h+4,SH_BLUE);
+ xz_rect(c,LINK_X,LINK_Y,LINK_W,h,SH_CHROME);
+ char title[48];
+ snprintf(title,sizeof title,"USB %d HUB: CHOOSE A DRIVE",sm->hub_port);
+ sh_text(c,LINK_X+PAD,LINK_Y+13,title,SH_TEXT,SH_WHITE);
+ for(int row=0;row<XZ_SHELL_LINK_ROWS&&first+row<n;row++){
+  int i=first+row;
+  const struct xz_shell_hub_drive *q=&sm->hub_drives[i];
+  struct xz_shell_rect r=xz_shell_source_link_rect(row);
+  int on=i==cur;
+  xz_rect(c,r.x,r.y,r.w,r.h,on?SH_BLUE:SH_RAIL);
+  xz_rect(c,r.x+8,r.y+8,28,r.h-16,q->color?q->color&0xffffff:0x3c3c3c);
+  char label[32];
+  snprintf(label,sizeof label,"%s",q->label&&q->label[0]?q->label:"USB");
+  sh_text(c,r.x+46,r.y+(r.h-SH_CAP_TEXT)/2,label,SH_TEXT,q->ready?SH_WHITE:SH_DIM);
+  int nx=r.x+46+sh_text_width(c,"USB 1A  ",SH_TEXT)+12;
+  char right[40]="";
+  if(sm->hub_current==i&&q->ready)snprintf(right,sizeof right,"BROWSING");
+  else if(q->loading)snprintf(right,sizeof right,"LOADING");
+  else if(q->ready&&q->tracks>=0)snprintf(right,sizeof right,"%d TRK",(int)q->tracks);
+  int sw=right[0]?sh_text_width(c,right,SH_SMALL):0;
+  int deck_w=0;
+  for(int d=0;d<4;d++)if((q->decks>>d)&1u)deck_w+=22;
+  int max_nw=r.x+r.w-nx-sw-deck_w-24;
+  if(q->name&&q->name[0]&&max_nw>16)sh_text_fit(c,nx,r.y+(r.h-SH_CAP_TEXT)/2,max_nw,q->name,SH_TEXT,on?SH_WHITE:SH_DIM);
+  int dx=r.x+r.w-12-sw-(sw?8:0);
+  for(int d=3;d>=0;d--){
+   if(!((q->decks>>d)&1u))continue;
+   char dk[4];snprintf(dk,sizeof dk,"%d",d+1);
+   dx-=20;
+   sh_chip(c,dx,r.y+(r.h-18)/2,dk,on?SH_CHROME:SH_BLUE,SH_WHITE,1);
+  }
+  if(right[0])sh_text_right(c,r.x+r.w-12,r.y+(r.h-SH_CAP_SMALL)/2,right,SH_SMALL,on?SH_WHITE:SH_DIM);
+ }
+}
 static void render_picker(const struct xz_shell *u, const struct xz_shell_model *m, struct xz_canvas c) {
+ if(hub_picker_open(u,m->source)){render_hub_picker(u,m,c);return;}
  const struct xz_shell_source_model *sm=m->source;
  int n=link_count(sm),cur=picker_cursor(u,sm),first=picker_first(u,sm);
  int h=LINK_HEAD+XZ_SHELL_LINK_ROWS*LINK_ROW+8;
@@ -388,6 +449,14 @@ static void render_picker(const struct xz_shell *u, const struct xz_shell_model 
   if(*state)sh_text_right(c,r.x+r.w-12,r.y+(r.h-SH_CAP_SMALL)/2,state,SH_SMALL,on?SH_WHITE:SH_DIM);
  }
 }
+static size_t select_hub(struct xz_shell *u, const struct xz_shell_model *m, int i, struct xz_shell_action out[XZ_SHELL_ACTIONS]) {
+ const struct xz_shell_source_model *sm=m->source;
+ if(i<0||i>=hub_count(sm)||!sm->hub_drives[i].ready)return 0;
+ u->stack[u->depth-1].scroll=0;
+ int src=sm->hub_port==2?XZ_SHELL_SRC_USB2:XZ_SHELL_SRC_USB1;
+ size_t n=si_emit(out,0,(struct xz_shell_action){(enum xz_shell_action_kind)XZ_SHELL_ACT_SET_SOURCE,-1,sm->hub_drives[i].slot+1,src});
+ return si_key(u,m,XZ_SHELL_KEY_BROWSE,out,n);
+}
 static size_t select_link(struct xz_shell *u, const struct xz_shell_model *m, int i, struct xz_shell_action out[XZ_SHELL_ACTIONS]) {
  const struct xz_shell_source_model *sm=m->source;
  if(i<0||i>=link_count(sm)||!sm->link_media[i].ready)return 0;
@@ -404,24 +473,33 @@ size_t sh_source_back_step(struct xz_shell *u, const struct xz_shell_model *m, s
 static size_t picker_input(struct xz_shell *u, const struct xz_shell_model *m, const struct xz_shell_event *e, struct xz_shell_action out[XZ_SHELL_ACTIONS]) {
  const struct xz_shell_source_model *sm=m->source;
  struct xz_shell_view *v=&u->stack[u->depth-1];
- int n=link_count(sm),cur=picker_cursor(u,sm),first=picker_first(u,sm);
+ int hub=hub_picker_open(u,sm);
+ int n=picker_total(u,sm),cur=picker_cursor(u,sm),first=picker_first(u,sm);
  switch(e->kind){
  case XZ_SHELL_TOUCH_DOWN:
   for(int row=0;row<XZ_SHELL_LINK_ROWS&&first+row<n;row++){
    if(!sh_inside(xz_shell_source_link_rect(row),e->x,e->y))continue;
    if(first+row!=cur){v->scroll=first+row+1;return 0;}   /* first touch highlights */
-   return select_link(u,m,cur,out);
+   return hub?select_hub(u,m,cur,out):select_link(u,m,cur,out);
   }
   return 0;
  case XZ_SHELL_ENCODER_TURN:v->scroll=sh_max(0,sh_min(n-1,cur+e->delta))+1;return 0;
- case XZ_SHELL_ENCODER_PUSH:return select_link(u,m,cur,out);
+ case XZ_SHELL_ENCODER_PUSH:return hub?select_hub(u,m,cur,out):select_link(u,m,cur,out);
  default:return 0;
  }
 }
 static size_t select_tile(struct xz_shell *u, const struct xz_shell_model *m, int i, struct xz_shell_action out[XZ_SHELL_ACTIONS]) {
+ /* Multi-drive USB hub opens its drive picker; the current drive is highlighted first. */
+ if(i==hub_tile(m->source)){
+  int at=m->source->hub_current;
+  u->stack[u->depth-1].cursor=i+1;
+  u->stack[u->depth-1].scroll=(at>=0&&at<hub_count(m->source)?at:0)+1;
+  return 0;
+ }
  /* LINK with media listed opens the picker; the current medium is highlighted first. */
  if(i==XZ_SHELL_SRC_LINK-1&&link_count(m->source)>0){
   int at=m->source->link_current;
+  u->stack[u->depth-1].cursor=i+1;
   u->stack[u->depth-1].scroll=(at>=0&&at<link_count(m->source)?at:0)+1;
   return 0;
  }

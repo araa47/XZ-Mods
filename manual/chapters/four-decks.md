@@ -57,6 +57,8 @@ Once the USB loader is running, you can bring up decks 3 and 4 with only the loo
 
 To connect several music sticks, put one high-speed USB 2.0 hub in the top port opposite the loopback cable. Stop or pause decks 1 and 2 while a newly connected hub starts. Connect the sticks to that hub and choose the sources the player makes available. The hub does not add more decks or source buttons.
 
+In MODERN, when two or more drives with exported libraries are connected through that hub (up to five drives on the hub port), the port's tile in SOURCE shows a **HUB** count and opens a drive picker (**USB 1 HUB: CHOOSE A DRIVE** or **USB 2 HUB: CHOOSE A DRIVE**). Press the port's USB key or open the tile to pick a drive, switch between drives for back-to-back sets, and load tracks onto decks 1 to 4 with each track's own library, cues and prepared stems. Unplugging one drive keeps the remaining drives in place; **USB STOP** on that port hides and unmounts every drive behind the hub together.
+
 Connect the loopback cable directly to the player, never through the music hub. Do not connect a second hub behind the first. Check that your hub and drives have enough power; use the hub's own power supply if it has one. Keep any drive that holds a playing track connected.
 
 ## The 4 DECKS page in MODS

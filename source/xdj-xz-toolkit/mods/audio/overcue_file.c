@@ -468,11 +468,30 @@ static int source_entry(const struct document *d,const char *track,const char *s
     unsigned char sum[32];
     return file_hash(source,sum)?find_entry(d,track,sum,bundle):-1;
 }
+static int valid_mount_seg(const char *s,size_t len){
+    if(!s||!len)return 0;
+    for(size_t i=0;i<len;i++){char c=s[i];if(!((c>='a'&&c<='z')||(c>='A'&&c<='Z')||(c>='0'&&c<='9')||c=='_'||c=='-'))return 0;}
+    return 1;
+}
+/* Normalize "/media/usb[12]/<a..>/../<b..>" -> "/media/usb[12]/<b..>" so hub-drive loads on decks 1/2
+ * resolve CDJMODS on the exact matching drive without ".." in the root path. */
+static void normalize_usb_root(char *root,size_t cap){
+    static const char prefix[]="/media/usb";
+    const size_t plen=sizeof(prefix)-1;
+    if(strncmp(root,prefix,plen)||(root[plen]!='1'&&root[plen]!='2')||root[plen+1]!='/')return;
+    const char *n1=root+plen+2,*s1=strchr(n1,'/');
+    if(!s1||!valid_mount_seg(n1,(size_t)(s1-n1))||strncmp(s1,"/../",4))return;
+    const char *n2=s1+4;
+    if(!valid_mount_seg(n2,strlen(n2)))return;
+    char clean[4096];
+    if(snprintf(clean,sizeof(clean),"/media/usb%c/%s",root[plen],n2)<(int)sizeof(clean)&&strlen(clean)<cap)strcpy(root,clean);
+}
 int xz_oc_open(const char *source,struct xz_oc_assets *a,char *error,size_t capacity){
     struct document index={0},manifest={0};char path[4096],root[4096],bundle[32]="",value[4096],expected[65];int rc=-1;
     memset(a,0,sizeof(*a));snprintf(error,capacity,"Overcue cache is missing or invalid");
     if(strlen(source)>=sizeof(root))goto done;strcpy(root,source);for(char *p=root;*p;p++)if(*p=='\\')*p='/';
     char *relative=strstr(root,"/Contents/");if(!relative)goto done;char track[4096];strcpy(track,relative);*relative=0;
+    normalize_usb_root(root,sizeof(root));
     if(path_join(path,root,"CDJMODS/index.json")||document_open(path,&index))goto done;
     if(!equal(&index,field(&index,0,"schema"),"overcue-index/1"))goto done;
     int entry=source_entry(&index,track,source,bundle);if(entry<0)goto done;
@@ -549,6 +568,7 @@ int xz_oc_bundle(const char *source,char *folder,size_t capacity){
     if(!source||!folder||strlen(source)>=sizeof(root))return -1;
     strcpy(root,source);for(char *p=root;*p;p++)if(*p=='\\')*p='/';
     char *relative=strstr(root,"/Contents/");if(!relative)return -1;strcpy(track,relative);*relative=0;
+    normalize_usb_root(root,sizeof(root));
     if(path_join(path,root,"CDJMODS/index.json")||document_open(path,&index))goto done;
     if(!equal(&index,field(&index,0,"schema"),"overcue-index/1"))goto done;
     if(source_entry(&index,track,source,bundle)<0)goto done;

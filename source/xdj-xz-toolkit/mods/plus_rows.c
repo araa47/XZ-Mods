@@ -135,6 +135,13 @@ void xz_plus_rows_clear_slot(int slot) {
  pthread_mutex_unlock(&lock);
 }
 
+void xz_plus_rows_clear_range(int slot, uint32_t id_min, uint32_t id_max) {
+ pthread_mutex_lock(&lock);
+ for(int i=0;i<XZ_PLUS_ROWS;i++)
+  if(rows[i].used&&rows[i].row.slot==slot&&rows[i].row.id>=id_min&&rows[i].row.id<=id_max)rows[i].used=0;
+ pthread_mutex_unlock(&lock);
+}
+
 int xz_plus_rows_count(void) {
  pthread_mutex_lock(&lock);
  int n=0;for(int i=0;i<XZ_PLUS_ROWS;i++)n+=rows[i].used;

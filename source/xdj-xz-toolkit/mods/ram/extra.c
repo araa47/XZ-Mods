@@ -426,12 +426,17 @@ static void keep_for_good(struct session *s) {
         s->releasing = s->prepared = 0; s->cleanup = 1;
     }
 }
+static int path_on_slot(const char *path, unsigned slot) {
+    static const char media[] = "/media/usb";
+    return path && (slot == 1u || slot == 2u) && !strncmp(path, media, sizeof media - 1) &&
+           path[sizeof media - 1] == (char)('0' + slot) && path[sizeof media] == '/';
+}
 void xz_ram_extra_source_gone(struct xz_ram_extra *p, unsigned slot) {
     if (!p) return;
     pthread_mutex_lock(&p->lock);
     for (unsigned i = 0; i < 2; ++i) {
         struct session *s = p->deck[i];
-        if (s && s->status.key.source == slot && s->attached && !s->failed) keep_for_good(s);
+        if (s && (s->status.key.source == slot || path_on_slot(s->path, slot)) && s->attached && !s->failed) keep_for_good(s);
     }
     pthread_mutex_unlock(&p->lock); xz_wake_set(&p->wake);
 }

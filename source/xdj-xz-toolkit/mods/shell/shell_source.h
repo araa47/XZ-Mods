@@ -47,6 +47,19 @@ struct xz_shell_link_media {
  uint32_t color;                     /* background colour, 0 = none */
  int ready;                          /* browsable now */
 };
+/* One drive behind an admitted music_hubs=1 USB hub (primary + additional hubbed drives). */
+#define XZ_SHELL_HUB_DRIVES 5
+struct xz_shell_hub_drive {
+ int slot;                           /* runtime drive slot index: 0/1 primary, 2..5 hub drives */
+ int ready;                          /* browsable now */
+ int loading;                        /* still opening */
+ int by_folder;                      /* 1 folders only, 2 library unread */
+ const char *label;                  /* e.g. "USB 1A", "USB 1B" */
+ const char *name;                   /* volume, profile or mount name */
+ uint32_t color;                     /* swatch colour 0xRRGGBB, 0 = default */
+ int32_t tracks;                     /* track count when ready, -1 unknown */
+ uint8_t decks;                      /* bit d = deck d+1 currently playing from this drive */
+};
 struct xz_shell_source_model {
  struct xz_shell_device device[XZ_SHELL_SOURCE_TILES];  /* index = enum xz_shell_source - 1 */
  int current_known;
@@ -54,6 +67,10 @@ struct xz_shell_source_model {
  const struct xz_shell_link_media *link_media;   /* the LINK tile's media; count 0 keeps the tile a device */
  int link_media_count;
  int link_current;                   /* index of the medium BROWSE reads when current is LINK, -1 none */
+ int hub_port;                       /* 0 none, 1 USB 1 hub, 2 USB 2 hub */
+ const struct xz_shell_hub_drive *hub_drives;    /* drives on hub_port when >= 2 drives are mounted */
+ int hub_drive_count;
+ int hub_current;                    /* index in hub_drives currently browsed, -1 none */
 };
 
 /* Action this screen adds to enum xz_shell_action_kind:
