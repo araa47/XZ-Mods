@@ -669,16 +669,47 @@ static int is_wav_or_flac(const char *path)
     return !strcmp(lower, ".wav") || !strcmp(lower, ".flac");
 }
 
+static int valid_usb_seg(const char *s, size_t len)
+{
+    if (!s || !len) return 0;
+    for (size_t i = 0; i < len; ++i) {
+        char c = s[i];
+        if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_' || c == '-')) return 0;
+    }
+    return 1;
+}
+
+/* Normalizes "/media/usb[12]/<a..>/../<b..>/<rest>" -> "/media/usb[12]/<b..>/<rest>" so hub-drive
+ * loads on decks 1/2 never walk across ".." into sibling drives or fail if primary drive <a..> unmounted. */
+static void normalize_hub_usb_path(const char *in, char *out, size_t cap)
+{
+    if (!in || !out || !cap) return;
+    snprintf(out, cap, "%s", in);
+    if (strncmp(in, "/media/usb", 10) || (in[10] != '1' && in[10] != '2') || in[11] != '/') return;
+    const char *n1 = in + 12, *s1 = strchr(n1, '/');
+    if (!s1 || !valid_usb_seg(n1, (size_t)(s1 - n1)) || strncmp(s1, "/../", 4)) return;
+    const char *n2 = s1 + 4, *s2 = strchr(n2, '/');
+    size_t n2len = s2 ? (size_t)(s2 - n2) : strlen(n2);
+    const char *rest = s2 ? s2 : "";
+    if (!valid_usb_seg(n2, n2len) || strstr(rest, "/../")) return;
+    size_t rlen = strlen(rest);
+    if (rlen >= 3 && !strcmp(rest + rlen - 3, "/..")) return;
+    char clean[4096];
+    if (snprintf(clean, sizeof(clean), "/media/usb%c/%.*s%s", in[10], (int)n2len, n2, rest) < (int)sizeof(clean) &&
+        strlen(clean) < cap) strcpy(out, clean);
+}
+
 static int discover_cache(const struct xz126_deck_source *source,
                            struct xz_stem_entry *entry)
 {
-    char ancestor[XZ126_READER_PATH_MAX], cache[XZ_STEM_PATH_MAX];
+    char norm_path[XZ126_READER_PATH_MAX], ancestor[XZ126_READER_PATH_MAX], cache[XZ_STEM_PATH_MAX];
     const char *selected = getenv("XZ_STEM_SEPARATION_ID");
     unsigned depth = 0, candidates = 0;
     int hits = 0;
     char *slash;
     if (source->path[0] != '/') return XZ_AUDIO_SOURCE_UNSUPPORTED;
-    snprintf(ancestor, sizeof(ancestor), "%s", source->path);
+    normalize_hub_usb_path(source->path, norm_path, sizeof(norm_path));
+    snprintf(ancestor, sizeof(ancestor), "%s", norm_path);
     slash = strrchr(ancestor, '/');
     if (!slash) return XZ_AUDIO_SOURCE_UNSUPPORTED;
     *slash = 0;
@@ -688,10 +719,10 @@ static int discover_cache(const struct xz126_deck_source *source,
         if (!ancestor[0]) strcpy(ancestor, "/");
         if (!selected || !*selected) {
             char choice[97];
-            int choice_rc = xz_stem_cache_choice(ancestor, source->path,
+            int choice_rc = xz_stem_cache_choice(ancestor, norm_path,
                 source->file_frames, choice, sizeof(choice));
             if (choice_rc == XZ_STEM_OK) {
-                return xz_stem_cache_lookup(ancestor, choice, source->path,
+                return xz_stem_cache_lookup(ancestor, choice, norm_path,
                     source->file_frames, entry) == XZ_STEM_OK ?
                     XZ_AUDIO_EXPERIMENTAL_READY : XZ_AUDIO_CACHE_CHOICE_INVALID;
             }
@@ -706,7 +737,7 @@ static int discover_cache(const struct xz126_deck_source *source,
                 if (!strcmp(item->d_name, ".") || !strcmp(item->d_name, "..") ||
                     (selected && *selected && strcmp(selected, item->d_name))) continue;
                 if (++candidates > 256) { hits = 2; break; }
-                if (!xz_stem_cache_lookup(ancestor, item->d_name, source->path,
+                if (!xz_stem_cache_lookup(ancestor, item->d_name, norm_path,
                                           source->file_frames, &candidate)) {
                     ++hits;
                     *entry = candidate;
@@ -714,7 +745,7 @@ static int discover_cache(const struct xz126_deck_source *source,
             }
             closedir(dir);
         }
-        if (!strcmp(ancestor, "/")) break;
+        if (!strcmp(ancestor, "/") || !strcmp(ancestor, "/media/usb1") || !strcmp(ancestor, "/media/usb2")) break;
         slash = strrchr(ancestor, '/');
         if (!slash) break;
         *slash = 0;
@@ -862,16 +893,18 @@ static void prepare_deck(int index, struct xz126_deck_source source, uint32_t ge
         strcmp(current.path, source.path) || cancelled(&context)) {
         set_state(deck, gen, XZ_AUDIO_SOURCE_UNSUPPORTED, 0); return;
     }
-    if (has_prepared_stems_root(source.path)) {
+    char open_path[XZ126_READER_PATH_MAX];
+    normalize_hub_usb_path(source.path, open_path, sizeof(open_path));
+    if (has_prepared_stems_root(open_path)) {
         /* Prepared stems on USB still stand back behind active original-file RAM copies. */
         if (!wait_usb_copy_busy(&context)) return;
         p = calloc(1, sizeof(*p));
         if (!p) { set_state(deck, gen, XZ_AUDIO_DECODE_FAILED, 0); return; }
         char prepared_error[160]={0};
         struct xz_oc_open_diagnostics diagnostics;
-        int stick = stick_of(source.path);
+        int stick = stick_of(open_path);
         uint32_t stops = stick ? __atomic_load_n(&stick_stops[stick - 1], __ATOMIC_ACQUIRE) : 0;
-        p->prepared = xz_oc_stream_open_retry(source.path, source.reader_rate, prepared_error, sizeof(prepared_error), cancelled, &context, &diagnostics);
+        p->prepared = xz_oc_stream_open_retry(open_path, source.reader_rate, prepared_error, sizeof(prepared_error), cancelled, &context, &diagnostics);
         /* Its stick began to go while the stream opened: the stop asked the streams it saw, not this one. */
         if (p->prepared && stick && __atomic_load_n(&stick_stops[stick - 1], __ATOMIC_ACQUIRE) != stops)
             xz_oc_stream_source_gone(p->prepared, stick_prefix[stick - 1], stems_answer, (uint32_t)(stick - 1) << 1 | (uint32_t)index);
@@ -883,7 +916,7 @@ static void prepare_deck(int index, struct xz126_deck_source source, uint32_t ge
         pthread_mutex_unlock(&control_mutex);
         free(p);
         char declared_stems[4096];
-        if(!xz_oc_bundle(source.path,declared_stems,sizeof(declared_stems))){
+        if(!xz_oc_bundle(open_path,declared_stems,sizeof(declared_stems))){
             set_state(deck,gen,XZ_AUDIO_PREPARED_ERROR,0);return;
         }
     }

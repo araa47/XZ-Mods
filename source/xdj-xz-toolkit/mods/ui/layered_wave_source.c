@@ -185,10 +185,26 @@ static int find_analysis(const char *root,const char *track,char *dir,size_t cap
  }
  return -1;
 }
+static int valid_mount_seg(const char *s,size_t len){
+ if(!s||!len)return 0;
+ for(size_t i=0;i<len;i++){char c=s[i];if(!((c>='a'&&c<='z')||(c>='A'&&c<='Z')||(c>='0'&&c<='9')||c=='_'||c=='-'))return 0;}
+ return 1;
+}
+static void normalize_usb_root_prefix(char *root,size_t cap){
+ if(strncmp(root,"/media/usb",10)||(root[10]!='1'&&root[10]!='2')||root[11]!='/')return;
+ const char *n1=root+12,*s1=strchr(n1,'/');
+ if(!s1||!valid_mount_seg(n1,(size_t)(s1-n1))||strncmp(s1,"/../",4))return;
+ const char *n2=s1+4;
+ if(!valid_mount_seg(n2,strlen(n2)))return;
+ char clean[PATH_CAP];
+ if(snprintf(clean,sizeof(clean),"/media/usb%c/%s",root[10],n2)<(int)sizeof(clean)&&strlen(clean)<cap)strcpy(root,clean);
+}
 static int split(const char *source,char *root,size_t cap,const char **track){
  const char *rel=strstr(source,"/Contents/");
  if(!rel||(size_t)(rel-source)>=cap)return -1;
- memcpy(root,source,(size_t)(rel-source));root[rel-source]=0;*track=rel;return 0;
+ memcpy(root,source,(size_t)(rel-source));root[rel-source]=0;
+ normalize_usb_root_prefix(root,cap);
+ *track=rel;return 0;
 }
 
 int xz_wave_load_three_band(const char *source,struct xz_wave_load *out){
@@ -208,8 +224,10 @@ int xz_wave_load_three_band(const char *source,struct xz_wave_load *out){
 
 int xz_wave_load_stems(const char *source,struct xz_wave_load *out){
  memset(out,0,sizeof(*out));
- char folder[PATH_CAP],path[PATH_CAP];
- if(!source||xz_oc_bundle(source,folder,sizeof(folder)))return -1;
+ char root[PATH_CAP],norm[PATH_CAP*2],folder[PATH_CAP],path[PATH_CAP];const char *track=NULL;
+ const char *src=source;
+ if(source&&!split(source,root,sizeof(root),&track)&&snprintf(norm,sizeof(norm),"%s%s",root,track)<(int)sizeof(norm))src=norm;
+ if(!src||xz_oc_bundle(src,folder,sizeof(folder)))return -1;
  /* Same order as the stem runtime and pad colours: drums, harmonics, vocals. */
  static const char *names[3]={"drums","harmonics","vocal"};
  uint8_t *parts[3]={0};uint32_t counts[3]={0};int rc=-1;

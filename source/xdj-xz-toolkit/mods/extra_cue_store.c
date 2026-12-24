@@ -97,8 +97,14 @@ static struct {
 static int directory(const struct xz_extra_track *t){
  int phys=t->physical_source?t->physical_source:t->source;
  if((phys<1||phys>2)&&t->anlz_dir[0]){
-  if(!strncmp(t->anlz_dir,"/media/usb1/",12))phys=1;
-  else if(!strncmp(t->anlz_dir,"/media/usb2/",12))phys=2;
+  for(int r=0;r<2&&!(phys>=1&&phys<=2);r++){
+   size_t rlen=strlen(writer.root[r]);
+   if(rlen&&!strncmp(t->anlz_dir,writer.root[r],rlen)&&t->anlz_dir[rlen]=='/')phys=r+1;
+  }
+  if(phys<1||phys>2){
+   if(!strncmp(t->anlz_dir,"/media/usb1/",12))phys=1;
+   else if(!strncmp(t->anlz_dir,"/media/usb2/",12))phys=2;
+  }
  }
  if(phys<1||phys>2||!t->anlz_dir[0])return -1;
  char root[PATH_MAX],path[PATH_MAX],folder[sizeof t->anlz_dir];

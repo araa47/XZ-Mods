@@ -492,9 +492,11 @@ int xz_oc_open(const char *source,struct xz_oc_assets *a,char *error,size_t capa
     if(strlen(source)>=sizeof(root))goto done;strcpy(root,source);for(char *p=root;*p;p++)if(*p=='\\')*p='/';
     char *relative=strstr(root,"/Contents/");if(!relative)goto done;char track[4096];strcpy(track,relative);*relative=0;
     normalize_usb_root(root,sizeof(root));
+    char norm_source[4096];
+    const char *src_path=snprintf(norm_source,sizeof(norm_source),"%s%s",root,track)<(int)sizeof(norm_source)?norm_source:source;
     if(path_join(path,root,"CDJMODS/index.json")||document_open(path,&index))goto done;
     if(!equal(&index,field(&index,0,"schema"),"overcue-index/1"))goto done;
-    int entry=source_entry(&index,track,source,bundle);if(entry<0)goto done;
+    int entry=source_entry(&index,track,src_path,bundle);if(entry<0)goto done;
     char folder[4096];if(snprintf(folder,sizeof(folder),"%s/CDJMODS/stems/%s",root,bundle)>=(int)sizeof(folder))goto done;
     if(path_join(path,folder,"overcue-manifest.json"))goto done;
     int has_manifest=!document_open(path,&manifest);
@@ -511,7 +513,7 @@ int xz_oc_open(const char *source,struct xz_oc_assets *a,char *error,size_t capa
     int source_digest=field(&index,entry,"source_sha256"),manifest_digest=field(&manifest,src,"sha256");
     if(source_digest>=0||manifest_digest>=0||!indexed){
         if((source_digest>=0?(string(&index,source_digest,expected,sizeof(expected))):
-             string(&manifest,manifest_digest,expected,sizeof(expected)))||!file_hash_matches(source,expected)){
+             string(&manifest,manifest_digest,expected,sizeof(expected)))||!file_hash_matches(src_path,expected)){
             snprintf(error,capacity,"Overcue stems do not match this source file");goto done;
         }a->source_hash_verified=1;
         if(source_digest>=0&&manifest_digest>=0){
@@ -569,9 +571,11 @@ int xz_oc_bundle(const char *source,char *folder,size_t capacity){
     strcpy(root,source);for(char *p=root;*p;p++)if(*p=='\\')*p='/';
     char *relative=strstr(root,"/Contents/");if(!relative)return -1;strcpy(track,relative);*relative=0;
     normalize_usb_root(root,sizeof(root));
+    char norm_source[4096];
+    const char *src_path=snprintf(norm_source,sizeof(norm_source),"%s%s",root,track)<(int)sizeof(norm_source)?norm_source:source;
     if(path_join(path,root,"CDJMODS/index.json")||document_open(path,&index))goto done;
     if(!equal(&index,field(&index,0,"schema"),"overcue-index/1"))goto done;
-    if(source_entry(&index,track,source,bundle)<0)goto done;
+    if(source_entry(&index,track,src_path,bundle)<0)goto done;
     if(bundle[0]&&snprintf(folder,capacity,"%s/CDJMODS/stems/%s",root,bundle)<(int)capacity)rc=0;
 done:
     document_close(&index);return rc;

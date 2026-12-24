@@ -243,7 +243,7 @@ static inline int xz_shmedia_mount_name(const char *point,char *out,size_t cap) 
 /* Safely normalizes "/media/usb[12]/<name1>/../<name2>/<rest>" -> "/media/usb[12]/<name2>/<rest>".
  * Any other ".." traversal is rejected. Already-normalized paths are copied unchanged. Returns 0 on success. */
 static inline int xz_shmedia_normalize_usb_path(const char *path,char *out,size_t cap) {
- if(!path||!out||!cap)return -1;
+ if(!path||path[0]!='/'||!out||!cap||strchr(path,'\\'))return -1;
  static const char prefix[]="/media/usb";
  const size_t plen=sizeof prefix-1;
  if(!strncmp(path,prefix,plen)&&(path[plen]=='1'||path[plen]=='2')&&path[plen+1]=='/'){
@@ -362,6 +362,18 @@ struct xz_shmedia_table {
  struct xz_shmedia_slot_state slot[XZ_SHMEDIA_SLOTS];
  int hub_port; /* -1 none, 0 USB1, 1 USB2 */
 };
+/* Transfers any bound identity matching cand's mount location from hub slots on port p to slot[p]
+ * before hub slots are retired, so stale-mount quarantine is never lost across hub->single or export->folder transitions. */
+static inline void xz_shmedia_port_transfer_guard(struct xz_shmedia_table *table,int p,const struct xz_shmedia *cand) {
+ if(table->slot[p].guard.bound.mount_id&&xz_shmedia_same_location(&table->slot[p].guard.bound,cand))return;
+ for(int s=XZ_SHMEDIA_PHYSICAL_SLOTS;s<XZ_SHMEDIA_SLOTS;s++){
+  if(table->slot[s].physical_slot==p&&table->slot[s].guard.bound.mount_id&&
+     xz_shmedia_same_location(&table->slot[s].guard.bound,cand)){
+   table->slot[p].guard.bound=table->slot[s].guard.bound;
+   return;
+  }
+ }
+}
 /* Refreshes primary slots 0..1 and (when music_hubs=1 is admitted) hub slots 2..XZ_SHMEDIA_SLOTS-1.
  * Pinned slot stability: a mounted drive keeps its slot across siblings being plugged/unplugged.
  * Stale-mount quarantine: a recycled attachment at the same location is refused (probe_error=2) until
@@ -375,20 +387,29 @@ static inline void xz_shmedia_table_refresh(const struct xz_shmedia_paths *paths
  for(int p=0;p<XZ_SHMEDIA_PHYSICAL_SLOTS;p++){
   table->slot[p].physical_slot=p;
   if(p!=hub_port){
-   /* Clear any hub slots that previously belonged to this physical port. */
+   struct xz_shmedia cand;int err=0;
+   int n=xz_shmedia_enumerate(paths,p,&cand,1,1,is_hidden,hidden_ctx,&err);
+   if(!n&&!err)n=xz_shmedia_enumerate(paths,p,&cand,1,0,is_hidden,hidden_ctx,&err);
+   if(err){
+    for(int s=0;s<XZ_SHMEDIA_SLOTS;s++){
+     if(s!=p&&(s<XZ_SHMEDIA_PHYSICAL_SLOTS||table->slot[s].physical_slot!=p))continue;
+     memset(&table->slot[s].media,0,sizeof table->slot[s].media);
+     table->slot[s].active=0;table->slot[s].media.probe_error=1;
+    }
+    continue;
+   }
+   if(n)xz_shmedia_port_transfer_guard(table,p,&cand);
+   /* Clear any hub slots that previously belonged to this physical port once the table was read cleanly. */
    for(int s=XZ_SHMEDIA_PHYSICAL_SLOTS;s<XZ_SHMEDIA_SLOTS;s++){
     if(table->slot[s].physical_slot==p&&(table->slot[s].active||table->slot[s].guard.bound.mount_id)){
      memset(&table->slot[s],0,sizeof table->slot[s]);
     }
    }
-   struct xz_shmedia cand;int err=0;
-   int n=xz_shmedia_enumerate(paths,p,&cand,1,1,is_hidden,hidden_ctx,&err);
-   if(!n&&!err)n=xz_shmedia_enumerate(paths,p,&cand,1,0,is_hidden,hidden_ctx,&err);
    if(!n){
     memset(&table->slot[p].media,0,sizeof table->slot[p].media);
     table->slot[p].active=0;
-    table->slot[p].media.probe_error=err?1:0;
-    if(!err)memset(&table->slot[p].guard.bound,0,sizeof table->slot[p].guard.bound);
+    table->slot[p].media.probe_error=0;
+    memset(&table->slot[p].guard.bound,0,sizeof table->slot[p].guard.bound);
    }else if(xz_shmedia_same_location(&table->slot[p].guard.bound,&cand)&&
             !xz_shmedia_same_mount(&table->slot[p].guard.bound,&cand)){
     memset(&table->slot[p].media,0,sizeof table->slot[p].media);
@@ -410,16 +431,25 @@ static inline void xz_shmedia_table_refresh(const struct xz_shmedia_paths *paths
    continue;
   }
   if(!n){
-   /* No Rekordbox export on the hub port: drop any hub slots and fall back to folders-only primary slot. */
+   /* No Rekordbox export on the hub port: check folders-only fallback before retiring hub-slot guards. */
+   struct xz_shmedia folder_cand;
+   int fn=xz_shmedia_enumerate(paths,p,&folder_cand,1,0,is_hidden,hidden_ctx,&err);
+   if(err){
+    for(int s=0;s<XZ_SHMEDIA_SLOTS;s++){
+     if(s!=p&&(s<XZ_SHMEDIA_PHYSICAL_SLOTS||table->slot[s].physical_slot!=p))continue;
+     memset(&table->slot[s].media,0,sizeof table->slot[s].media);
+     table->slot[s].active=0;table->slot[s].media.probe_error=1;
+    }
+    continue;
+   }
+   if(fn)xz_shmedia_port_transfer_guard(table,p,&folder_cand);
    for(int s=XZ_SHMEDIA_PHYSICAL_SLOTS;s<XZ_SHMEDIA_SLOTS;s++){
     if(table->slot[s].physical_slot==p)memset(&table->slot[s],0,sizeof table->slot[s]);
    }
-   struct xz_shmedia folder_cand;
-   int fn=xz_shmedia_enumerate(paths,p,&folder_cand,1,0,is_hidden,hidden_ctx,&err);
    if(!fn){
     memset(&table->slot[p].media,0,sizeof table->slot[p].media);
-    table->slot[p].active=0;table->slot[p].media.probe_error=err?1:0;
-    if(!err)memset(&table->slot[p].guard.bound,0,sizeof table->slot[p].guard.bound);
+    table->slot[p].active=0;table->slot[p].media.probe_error=0;
+    memset(&table->slot[p].guard.bound,0,sizeof table->slot[p].guard.bound);
    }else if(xz_shmedia_same_location(&table->slot[p].guard.bound,&folder_cand)&&
             !xz_shmedia_same_mount(&table->slot[p].guard.bound,&folder_cand)){
     memset(&table->slot[p].media,0,sizeof table->slot[p].media);

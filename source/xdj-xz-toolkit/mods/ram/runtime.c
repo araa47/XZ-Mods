@@ -345,6 +345,31 @@ static void dispose(unsigned char *data, uint32_t bytes, struct xz_ram_ticket *t
     xz_ram_return(ticket);
 }
 
+static int valid_usb_mount_seg(const char *s, size_t len)
+{
+    if (!s || !len) return 0;
+    for (size_t i = 0; i < len; ++i) {
+        char c = s[i];
+        if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_' || c == '-')) return 0;
+    }
+    return 1;
+}
+
+static void normalize_usb_open_path(const char *in, char *out, size_t cap)
+{
+    snprintf(out, cap, "%s", in);
+    if (strncmp(in, "/media/usb", 10) || (in[10] != '1' && in[10] != '2') || in[11] != '/') return;
+    const char *n1 = in + 12, *s1 = strchr(n1, '/');
+    if (!s1 || !valid_usb_mount_seg(n1, (size_t)(s1 - n1)) || strncmp(s1, "/../", 4)) return;
+    const char *n2 = s1 + 4, *s2 = strchr(n2, '/');
+    size_t n2len = s2 ? (size_t)(s2 - n2) : strlen(n2);
+    const char *rest = s2 ? s2 : "";
+    if (!valid_usb_mount_seg(n2, n2len) || strstr(rest, "/../")) return;
+    size_t rlen = strlen(rest);
+    if (rlen >= 3 && !strcmp(rest + rlen - 3, "/..")) return;
+    snprintf(out, cap, "/media/usb%c/%.*s%s", in[10], (int)n2len, n2, rest);
+}
+
 static void load(int index, uint32_t epoch, struct binding source)
 {
     struct copy_context context = {index, -1, epoch};
@@ -353,8 +378,10 @@ static void load(int index, uint32_t epoch, struct binding source)
     unsigned char *data = NULL;
     uint32_t bytes = 0;
     int ram_fd = -1;
+    char open_path[sizeof(source.path)];
     const char *error = "USB TRACK UNAVAILABLE / RECONNECT AND RETRY";
-    context.fd = open(source.path, O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
+    normalize_usb_open_path(source.path, open_path, sizeof(open_path));
+    context.fd = open(open_path, O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
     if (context.fd < 0 || fstat(context.fd, &before) || !same_file(&before, &source.identity)) goto finish;
     error = "TRACK EXCEEDS 64 MB / KEEP USB CONNECTED";
     if (before.st_size <= 0 || (uint64_t)before.st_size > XZ_RAM_TRACK_LIMIT) goto finish;

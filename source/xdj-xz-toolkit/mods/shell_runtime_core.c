@@ -348,8 +348,7 @@ uint32_t xz_shrt_hub_name_id(int slot,uint32_t raw_name_id) {
  if(slot<2||slot>=XZ_EXTRA_MAX_SOURCES||!raw_name_id)return 0;
  uint32_t is_plus=raw_name_id>=0x40000000u;
  uint32_t low=is_plus?(raw_name_id-0x40000000u):raw_name_id;
- if(!low)return 0;
- low&=XZ_SHRT_HUB_ID_MASK;if(!low)low=1;
+ if(!low||low>XZ_SHRT_HUB_ID_MASK)return 0;
  return XZ_SHRT_HUB_NAME_BASE+(uint32_t)(slot-2)*XZ_SHRT_HUB_SLOT_STRIDE+(is_plus?XZ_SHRT_HUB_PLUS_BIT:0u)+low;
 }
 int xz_shrt_cmd_slot(const struct xz_shrt_command *c) {

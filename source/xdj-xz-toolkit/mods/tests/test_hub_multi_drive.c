@@ -356,6 +356,28 @@ static void test_hotplug_unplug_and_quarantine(void) {
  assert(!tbl.slot[2].active && tbl.slot[2].media.probe_error == 2);
  assert(tbl.slot[0].active && tbl.slot[3].active);
 
+ /* Quarantine MUST also hold across hub->non-hub transition (music_hubs=N) AND export->folders fallback
+  * when only the quarantined stale mount sdd1 remains on the port! Run on a copy so tbl's pinned slots
+  * 0, 3, 4, 5 remain intact for the absence-and-reinsert check below. */
+ struct xz_shmedia_table qtbl = tbl;
+ struct mspec only_stale_sdd[] = {
+  { 104, "/dev/sdd1", 1, "sdd1" },
+ };
+ write_mountinfo(mi, media, only_stale_sdd, 1);
+ char sdd_pdb[1024], sdd_pdb_bak[1024];
+ snprintf(sdd_pdb, sizeof sdd_pdb, "%s/usb1/sdd1/PIONEER/rekordbox/export.pdb", media);
+ snprintf(sdd_pdb_bak, sizeof sdd_pdb_bak, "%s/usb1/sdd1/PIONEER/rekordbox/export.pdb.bak", media);
+ assert(!rename(sdd_pdb, sdd_pdb_bak)); /* make recycled sdd1 folders-only (!n fallback on hub_port) */
+ xz_shmedia_table_refresh(&paths, hp, &qtbl, NULL, NULL);
+ assert(!qtbl.slot[0].active && qtbl.slot[0].media.probe_error == 2);
+ assert(!qtbl.slot[2].active);
+ /* Turning music_hubs=N while quarantined must STILL refuse recycled sdd1 on primary slot 0! */
+ write_param(hp, "music_hubs", "N\n");
+ xz_shmedia_table_refresh(&paths, hp, &qtbl, NULL, NULL);
+ assert(!qtbl.slot[0].active && qtbl.slot[0].media.probe_error == 2);
+ write_param(hp, "music_hubs", "Y\n");
+ assert(!rename(sdd_pdb_bak, sdd_pdb));
+
  /* Observed absence of sdd1 clears quarantine, then re-insert succeeds cleanly. */
  struct mspec m4[] = {
   { 103, "/dev/sdc1", 1, "sdc1" },
@@ -368,7 +390,7 @@ static void test_hotplug_unplug_and_quarantine(void) {
  assert(!tbl.slot[2].active && tbl.slot[2].media.probe_error == 0);
  write_mountinfo(mi, media, m5, 5);
  xz_shmedia_table_refresh(&paths, hp, &tbl, NULL, NULL);
- assert(tbl.slot[2].active && tbl.slot[2].media.mount_id == 104);
+ assert(tbl.slot[0].active && tbl.slot[2].active && tbl.slot[3].active);
 
  puts("PASS 4 hot-plug/unplug pinned slot stability, 5-drive capacity, stale-mount quarantine");
 }
@@ -388,6 +410,9 @@ static void test_paths_ids_and_queue(void) {
  assert(xz_shmedia_normalize_usb_path("/media/usb1/sda1/../..", out, sizeof out) < 0);
  assert(xz_shmedia_normalize_usb_path("/media/usb1/sda1/../sdb1/..", out, sizeof out) < 0);
  assert(xz_shmedia_normalize_usb_path("/etc/../etc/passwd", out, sizeof out) < 0);
+ assert(xz_shmedia_normalize_usb_path("../etc/passwd", out, sizeof out) < 0);
+ assert(xz_shmedia_normalize_usb_path("..", out, sizeof out) < 0);
+ assert(xz_shmedia_normalize_usb_path("/media/usb1/sda1\\..\\sdb1/Contents/x.wav", out, sizeof out) < 0);
 
  /* Synthetic hub track & name IDs: disjoint across all 4 hub slots and never colliding with export/Plus/FAKE. */
  assert(xz_shrt_hub_id_encode(0, 1) == 0);
@@ -406,6 +431,9 @@ static void test_paths_ids_and_queue(void) {
   }
   uint32_t nid = xz_shrt_hub_name_id(s, 99u);
   assert(nid >= XZ_SHRT_HUB_NAME_BASE && nid < 0x70000000u);
+  /* Out-of-bounds name IDs fail closed (0) instead of wrapping into low name IDs. */
+  assert(xz_shrt_hub_name_id(s, 0x02000001u) == 0);
+  assert(xz_shrt_hub_name_id(s, 0x42000001u) == 0);
  }
  /* Non-hub IDs must not decode as hub IDs. */
  {
@@ -613,6 +641,10 @@ static void test_plus_rows_stems_and_cues(void) {
  assert(xz_plus_rows_find(XZ_PLUS_T_CONTENT, 0, id_b, &ans) < 0);
  assert(xz_plus_rows_find(XZ_PLUS_T_CONTENT, 0, id_c, &ans) == 0);
  assert(xz_plus_rows_find(XZ_PLUS_T_CONTENT, 0, id_plus, &ans) == 0);
+ /* Unplugging primary Drive A clears ONLY primary Plus/folder band [0x40000000..0x4fffffff], preserving Drive C! */
+ xz_plus_rows_clear_range(0, 0x40000000u, XZ_SHRT_HUB_ID_BASE - 1u);
+ assert(xz_plus_rows_find(XZ_PLUS_T_CONTENT, 0, id_plus, &ans) < 0);
+ assert(xz_plus_rows_find(XZ_PLUS_T_CONTENT, 0, id_c, &ans) == 0);
  xz_plus_rows_clear_slot(0);
 
  /* 7b. CDJMODS stem lookup on matching drive: two hubbed drives with identical track path
@@ -675,6 +707,12 @@ static void test_plus_rows_stems_and_cues(void) {
  memset(&loaded, 0, sizeof loaded);
  assert(xz_cues_restore(&ht, 1u, 180000, &loaded) == 1);
  assert(loaded.hot[0].set && loaded.hot[0].ms == 12345);
+
+ /* Inferred physical_source (0 -> matched against configured allowed root) also works cleanly. */
+ struct xz_extra_track inferred = ht;
+ inferred.physical_source = 0;
+ memset(&loaded, 0, sizeof loaded);
+ assert(xz_cues_restore(&inferred, 1u, 180000, &loaded) == 1 && loaded.hot[0].set && loaded.hot[0].ms == 12345);
 
  /* Escaped track path outside allowed USB1 root must be refused (0 = nothing read, no escape). */
  struct xz_extra_track bad = ht;

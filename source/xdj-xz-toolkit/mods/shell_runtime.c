@@ -229,7 +229,7 @@ static char notice_text[64];
    database seam is not armed on this firmware): decks 3 and 4 load it by path. */
 #define FOLDER_FILE_NOTICE "DECKS 1/2 CANNOT LOAD THIS FILE: TRY DECK 3 OR 4"
 /* A track on an additional hub drive when stock's database seam is unavailable or path exceeds stock's limit. */
-#define HUB_DECK12_NOTICE "HUB DRIVE ON DECKS 1/2 UNAVAILABLE: TRY DECK 3 OR 4"
+#define HUB_DECK12_NOTICE "HUB DRIVE NEEDS DECK 3 OR 4"
 static int folder_reading(int slot);
 static uint32_t notice_at;
 static int notice_pending;     /* raised since the last frame: stamped with that frame's clock */
@@ -1261,9 +1261,19 @@ static void fill_source(void) {
    hd->loading=usb[s].status==USB_LOADING;
    hd->by_folder=usb[s].lib?xz_shlib_by_folder(usb[s].lib):0;
    hd->label=slot_display_name(s);
+   static const uint32_t hub_palette[XZ_SHELL_HUB_DRIVES]={0x3b82f6u,0xf59e0bu,0x10b981u,0xa855f7u,0xec4899u};
+   hd->color=hub_palette[hn%XZ_SHELL_HUB_DRIVES];
    if(!xz_shmedia_mount_name(usb[s].root[0]?usb[s].root:usb[s].media.root,hub_drive_names[hn],sizeof hub_drive_names[hn]))
     snprintf(hub_drive_names[hn],sizeof hub_drive_names[hn],"DRIVE %d",hn+1);
    hd->name=hub_drive_names[hn];
+   if(s==hub_port&&last_input.dj_known){
+    for(int n=0;n<last_input.dj_count&&n<XZ_SHELL_RUNTIME_DJ;n++)
+     if(last_input.dj[n].usb==hub_port&&last_input.dj[n].stick_active&&!last_input.dj[n].damaged){
+      if(last_input.dj[n].name[0])hd->name=last_input.dj[n].name;
+      if(last_input.dj[n].has_accent&&last_input.dj[n].accent)hd->color=last_input.dj[n].accent;
+      break;
+     }
+   }
    hd->tracks=usb[s].lib?(int32_t)usb[s].tracks:-1;
    /* Per-drive deck activity badges (decks 1..4). */
    for(int d=0;d<XZ_SHELL_NATIVE_DECKS;d++)
@@ -1838,7 +1848,7 @@ static int wave_step(int d, uint32_t gen, uint64_t requested_us, const struct wa
    b=prefetch[d].b;memset(&prefetch[d].b,0,sizeof prefetch[d].b);used_prefetch=1;read_ms=prefetch[d].read_ms;posted_us=prefetch[d].posted_us;
   }else{
    uint64_t t0=mono_us();struct xz_wave_load w;
-   if(resolve_three_band(s.path,&w,&built,&slot)){
+   if(resolve_three_band(expected,&w,&built,&slot)){
     __atomic_add_fetch(&xz_mods_shell_proof_v1.wave_failures,1,__ATOMIC_RELAXED);
     return age_ms>WAVE_GIVE_UP_MS;
    }
@@ -1881,7 +1891,7 @@ static int wave_step(int d, uint32_t gen, uint64_t requested_us, const struct wa
   /* Memory cues from the same analysis folder the 3-band wave came from. */
   char root[1024],dir[1024];const char *track;int slot,count=-1;struct xz_shell_cue cues[XZ_SHELL_MEMORY_CUES];
   memset(cues,0,sizeof cues);
-  if(!split_source(s.path,root,sizeof root,&track)&&(slot=analysis_slot(root))>=0&&analysis[slot].index&&
+  if(!split_source(expected,root,sizeof root,&track)&&(slot=analysis_slot(root))>=0&&analysis[slot].index&&
      !xz_shana_find(analysis[slot].index,track,dir,sizeof dir)){
    uint64_t signature=xz_shana_cue_signature(dir);
    count=xz_shana_memory_cues(dir,cues);
@@ -1899,7 +1909,7 @@ static int wave_step(int d, uint32_t gen, uint64_t requested_us, const struct wa
   uint64_t t0=mono_us();uint32_t n=0,span=0,split[4]={0,0,0,0},done_blocks=0,total_blocks=0;int prefetched=0,complete=0;
   struct xz_shell_column *stems=NULL;uint8_t *stems_valid=NULL;
   uint32_t prev_version=wave_job[d].stems_live_version;
-  if(!wave_job[d].prepared_checked){stems=stem_columns(s.path,&n,&span,split);wave_job[d].prepared_checked=1;if(stems)complete=1;}
+  if(!wave_job[d].prepared_checked){stems=stem_columns(expected,&n,&span,split);wave_job[d].prepared_checked=1;if(stems)complete=1;}
   int live=stems?-1:live_stem_columns(d,s.path,&wave_job[d].stems_live_version,&stems,&stems_valid,&n,&span,&done_blocks,&total_blocks,&complete);
   /* Live stems on their way: poll for progressive blocks as they finish until complete. While the live waveform is
      switched on and no prepared stems were found, a deck 1/2 track keeps polling (a cheap version check, no USB I/O). */
@@ -2431,10 +2441,13 @@ static void scan_usb(void) {
   usb[slot].physical_slot=new_phys;
   usb[slot].media=media;
   usb[slot].generation=found?media.generation:0;
-  /* Rows given to stock for this slot belong to the stick that was mounted (plus_rows.h). */
+  /* Rows given to stock for this slot belong to the stick that was mounted (plus_rows.h).
+     Clearing a primary slot preserves synthetic hub-band rows (0x50000000..0x5fffffff) of sibling hub drives. */
   if(!same_mount){
-   if(slot<XZ_SHMEDIA_PHYSICAL_SLOTS&&xz_plus_rows_clear_slot)xz_plus_rows_clear_slot((int)slot);
-   else if(slot>=XZ_SHMEDIA_PHYSICAL_SLOTS&&xz_plus_rows_clear_range){
+   if(slot<XZ_SHMEDIA_PHYSICAL_SLOTS){
+    if(xz_plus_rows_clear_range)xz_plus_rows_clear_range((int)slot,0x40000000u,XZ_SHRT_HUB_ID_BASE-1u);
+    else if(xz_plus_rows_clear_slot)xz_plus_rows_clear_slot((int)slot);
+   }else if(xz_plus_rows_clear_range){
     uint32_t lo=XZ_SHRT_HUB_ID_BASE+(uint32_t)(slot-XZ_SHMEDIA_PHYSICAL_SLOTS)*XZ_SHRT_HUB_SLOT_STRIDE;
     xz_plus_rows_clear_range(old_phys,lo,lo+XZ_SHRT_HUB_SLOT_STRIDE-1u);
    }
@@ -2445,7 +2458,7 @@ static void scan_usb(void) {
    for(int d=0;d<XZ_SHELL_DECKS;d++)if(deck_art_key[d].slot==(int)slot)deck_art_key[d].valid=0;
    if(highlight_art_key.slot==(int)slot)highlight_art_key.valid=0;
   }
-  if(slot<XZ_SHMEDIA_PHYSICAL_SLOTS)xz_shrt_queue_drop_source(&queue,(uint8_t)(2+slot));
+  if(slot<XZ_SHMEDIA_PHYSICAL_SLOTS&&!next)xz_shrt_queue_drop_source(&queue,(uint8_t)(2+slot));
   else xz_shrt_queue_drop_slot(&queue,(int)slot);
   if(shell.load_choice.mode&&!strcmp(shell.load_choice.source,slot_browse_name((int)slot))&&shell.load_choice.media_generation!=usb[slot].generation)shell.load_choice.mode=0;
   for(int i=0;i<PREVIEW_CACHE;i++)if(previews[i].slot==(int)slot)previews[i].state=0; /* ids belong to the old export */
@@ -3444,8 +3457,10 @@ static int hub_offer_locked(int slot, uint32_t raw_id, uint32_t *stock_id_out) {
  if(!xz_plus_seam_ready||!xz_plus_rows_put||!xz_plus_row_build||!xz_plus_seam_ready())return -1;
  if(slot<XZ_SHMEDIA_PHYSICAL_SLOTS||slot>=XZ_SHMEDIA_SLOTS||!usb[slot].lib||!usb[slot].root[0])return -1;
  int phys=slot_physical(slot);
- /* Stock constructs absolute paths by prepending its primary mount root for phys; require one to exist. */
- if(phys<0||phys>=XZ_SHMEDIA_PHYSICAL_SLOTS||!usb[phys].root[0])return -1;
+ /* Stock constructs absolute paths by prepending its primary mount root for phys and queries its open
+    DeviceSQL export.pdb handle for phys; require primary slot phys to be mounted with an export.pdb. */
+ if(phys<0||phys>=XZ_SHMEDIA_PHYSICAL_SLOTS||!usb[phys].root[0]||
+    !usb[phys].media.database[0]||!strcmp(usb[phys].media.database,usb[phys].media.plus))return -1;
  uint32_t stock_id=xz_shrt_hub_id_encode(slot,raw_id);
  if(!stock_id)return -1;
  const struct xz_shlib *lib=usb[slot].lib;
