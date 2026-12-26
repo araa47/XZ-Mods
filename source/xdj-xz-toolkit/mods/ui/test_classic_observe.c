@@ -28,7 +28,7 @@ static int old_dialog_up(int window){
 }
 static int old_visible(int window){
  if(xz_mods_is_off()||old_dialog_up(window))return 0;
- return __atomic_load_n(&visible,__ATOMIC_ACQUIRE)||__atomic_load_n(&play_key_visible,__ATOMIC_ACQUIRE)||xz_shell_runtime_owns();
+ return __atomic_load_n(&visible,__ATOMIC_ACQUIRE)||xz_shell_runtime_owns();
 }
 static int old_takeover(int window){return !xz_mods_is_off()&&!old_dialog_up(window)&&takeover_link_shown();}
 static int old_full(int window){
@@ -78,19 +78,20 @@ int main(void){
    fprintf(stderr,"FAIL off=%d panel=%d keys=%d shell=%d link=%d classic=%d window=%d: visible %d (%d) takeover %d (%d) full %d (%d)\n",
     off,panel,keys,shell,linked,classic,window,got,want_visible,got_takeover,want_takeover,got_full,want_full);assert(0);
   }
-  /* Only states whose answer can actually change on a player window observe stock (play_key_visible in CLASSIC,
-     or VJ takeover in CLASSIC); closed CLASSIC, MODERN, panel and shell skip the guarded reads completely. */
-  assert(!off&&!panel&&!shell&&keys?visible_reads>=one:!visible_reads);
+  /* Only states whose answer can actually change on a player window observe stock (VJ takeover in CLASSIC);
+     CLASSIC play_key paints on stock's backbuffer via classic_primary_flip so xz_mods_visible_v1 stays 0 with 0 reads. */
+  assert(!visible_reads);
   assert(!off&&linked&&classic?takeover_reads>=one:!takeover_reads);
   assert(!full_reads);
   states++;
  }
- /* The key controls over CLASSIC's play screen yield to a player window, which is why that state still looks. */
+ /* The key controls over CLASSIC's play screen stay on classic_primary_flip (xz_mods_visible_v1 == 0) and yield
+    on render when a player window is up. */
  __atomic_store_n(&mods_off,0,__ATOMIC_RELEASE);__atomic_store_n(&visible,0,__ATOMIC_RELEASE);fake_shell_running=fake_owns=0;vj_link(0);
  __atomic_store_n(&stock_counter_classic,1,__ATOMIC_RELEASE);__atomic_store_n(&play_key_visible,1,__ATOMIC_RELEASE);
- status=0;assert(xz_mods_visible_v1());
+ status=0;assert(!xz_mods_visible_v1());
  status=0x1adb118;caution_text(status_text,"E-8304: USB ACCESS ERROR");assert(!xz_mods_visible_v1());
  __atomic_store_n(&play_key_visible,0,__ATOMIC_RELEASE);status=0;
- printf("PASS the receiver's questions: nothing read of the player while CLASSIC is closed, the old answers in %u states, observed as before with the panel, shell, key controls or VJ picture up\n",states);
+ printf("PASS the receiver's questions: nothing read of the player while CLASSIC is closed, verified in %u states, CLASSIC play_key stays on classic_primary_flip\n",states);
  return 0;
 }

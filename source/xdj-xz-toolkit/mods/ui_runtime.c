@@ -646,7 +646,7 @@ static void wave_rider_to_dj(void) {
     __atomic_store_n(&visible,0,__ATOMIC_RELEASE);
 }
 static void arcade_to_dj(void) {
-    arcade_present=0;arcade.leave=0;arcade_input_publish_locked();
+    arcade_present=0;arcade.leave=0;arcade_opening_touch=0;arcade.touch_down=0;arcade_input_publish_locked();
     xz_native_touch_visible(&touch,0);
     model.fb_takeover=arcade_previous_takeover;
     __atomic_store_n(&fb_takeover_active,model.fb_takeover,__ATOMIC_RELEASE);
@@ -1748,6 +1748,8 @@ static void support_apply(const struct xz_ui_action *a) {
     }
 }
 static void deck_view_apply(int view);
+enum game { GAME_NONE, GAME_LAB, GAME_RIDER, GAME_ARCADE };
+static enum game game_locked(void);
 static void apply(void *context, const struct xz_ui_action *actions, size_t count) {
     if(count){__atomic_add_fetch(&xz_mods_touch_diagnostic_v1.actions,(uint32_t)count,__ATOMIC_RELAXED);
         __atomic_store_n(&xz_mods_touch_diagnostic_v1.last_action,(uint32_t)actions[count-1].kind,__ATOMIC_RELAXED);}
@@ -1847,6 +1849,13 @@ static void apply(void *context, const struct xz_ui_action *actions, size_t coun
         case XZ_UI_UNAVAILABLE:
             if(a->index==XZ_UI_STEM){xz_ui_navigate(&ui,XZ_UI_LOCAL_STEM_SETUP);ui.stem_setup_step=0;panel_show_locked();inline_layout_publish();}
             if(a->index&(XZ_UI_KEY|XZ_UI_KEYSYNC)){
+                if(takeover_on_screen()||game_locked()!=GAME_NONE){
+                    snprintf(ui.notice,sizeof(ui.notice),"LEAVE VJ.TOOLS VIEW TO SET UP KEYS");
+                    break;
+                }
+                if(touch.visible||(xz_shell_runtime_mods_open&&xz_shell_runtime_mods_open())){
+                    panel_hide_locked(1);inline_layout_publish();xz_native_skin_request_repaint();
+                }
                 play_key_open_locked(a->deck>=0&&a->deck<4?a->deck:0);play_key.setup=1;play_key.down=0;
                 play_key_dirty=1;__atomic_store_n(&play_key_visible,1,__ATOMIC_RELEASE);
             }
@@ -1865,11 +1874,13 @@ static void apply(void *context, const struct xz_ui_action *actions, size_t coun
         case XZ_UI_GLYPH_RUN_OPEN:
         case XZ_UI_RHYTHM_LAB_OPEN:
             if(xz_doom_running()){snprintf(ui.notice,sizeof(ui.notice),"EXIT DOOM BEFORE RHYTHM LAB");break;}
+            play_key.open=0;play_key_dirty=1;__atomic_store_n(&play_key_visible,0,__ATOMIC_RELEASE);
             lab_previous_takeover=model.fb_takeover;model.fb_takeover=0;
             __atomic_store_n(&fb_takeover_active,0,__ATOMIC_RELEASE);xz_game_nav_reset(&game_nav);if(a->kind==XZ_UI_GLYPH_RUN_OPEN)xz_rhythm_lab_open_glyph(xz_game_milliseconds());else xz_rhythm_lab_open(xz_game_milliseconds());
             arcade_input_publish_locked();xz_native_touch_visible(&touch,1);__atomic_store_n(&visible,1,__ATOMIC_RELEASE);break;
         case XZ_UI_WAVE_RIDER_OPEN:
             if(xz_doom_running()){snprintf(ui.notice,sizeof(ui.notice),"EXIT DOOM BEFORE STARTING WAVE RIDER");break;}
+            play_key.open=0;play_key_dirty=1;__atomic_store_n(&play_key_visible,0,__ATOMIC_RELEASE);
             wave_rider_previous_takeover=model.fb_takeover;model.fb_takeover=0;
             __atomic_store_n(&fb_takeover_active,0,__ATOMIC_RELEASE);
             xz_game_nav_reset(&game_nav);xz_wave_rider_open(xz_game_milliseconds());arcade_input_publish_locked();
@@ -1877,6 +1888,7 @@ static void apply(void *context, const struct xz_ui_action *actions, size_t coun
             break;
         case XZ_UI_ARCADE_OPEN:
             if(xz_doom_running()){snprintf(ui.notice,sizeof(ui.notice),"EXIT DOOM BEFORE STARTING BEAT ARCADE");break;}
+            play_key.open=0;play_key_dirty=1;__atomic_store_n(&play_key_visible,0,__ATOMIC_RELEASE);
             if(!arcade.initialized)xz_arcade_init(&arcade,xz_game_milliseconds());
             arcade.last_ms=xz_game_milliseconds();
             arcade_previous_takeover=model.fb_takeover;model.fb_takeover=0;
@@ -2145,8 +2157,15 @@ static void apply(void *context, const struct xz_ui_action *actions, size_t coun
         case XZ_UI_SHIFT_KEYSYNC: model.shift_keysync = 1; break;
         case XZ_UI_KEY_CHECK: {
             if(!play_key.open){
+                if(takeover_on_screen()||game_locked()!=GAME_NONE){
+                    snprintf(ui.notice,sizeof ui.notice,"LEAVE VJ.TOOLS VIEW TO SET UP KEYS");
+                    break;
+                }
+                if(touch.visible||(xz_shell_runtime_mods_open&&xz_shell_runtime_mods_open())){
+                    panel_hide_locked(1);inline_layout_publish();xz_native_skin_request_repaint();
+                }
                 play_key_open_locked(a->deck);play_key.down=0;play_key.setup=1;play_key.step=0;
-                xz_play_key_changed(&play_key);__atomic_store_n(&play_key_visible,1,__ATOMIC_RELEASE);
+                xz_play_key_changed(&play_key);play_key_dirty=1;__atomic_store_n(&play_key_visible,1,__ATOMIC_RELEASE);
             }
             struct xz_deck_key k;int have=deck_key_read(a->deck,&k,NULL);
             if(play_key.step==3&&(!have||!k.metadata_valid)){
@@ -2157,6 +2176,7 @@ static void apply(void *context, const struct xz_ui_action *actions, size_t coun
                     shell_key_setup_active=1;
                     xz_native_touch_visible(&touch,0);shell_return_arm_locked();__atomic_store_n(&visible,0,__ATOMIC_RELEASE);
                 }else {play_key.open=1;snprintf(ui.notice,sizeof ui.notice,"TRACK BROWSER UNAVAILABLE / RETRY");}
+                play_key_dirty=1;__atomic_store_n(&play_key_visible,play_key.open,__ATOMIC_RELEASE);
             }
             int live=have&&k.playing_valid&&k.audio_state==XZ_KEY_AUDIO_APPLIED&&
                 k.applied_revision==k.request_revision&&abs(k.desired_cents-k.applied_cents)<=1;
@@ -2226,7 +2246,6 @@ static void apply(void *context, const struct xz_ui_action *actions, size_t coun
    a focus ring over the game's on-screen controls and a push taps the focused
    one, BACK steps back inside the game and the menu key leaves it for MODS.
    Doom runs in its own process and receives these as queued menu keys. */
-enum game { GAME_NONE, GAME_LAB, GAME_RIDER, GAME_ARCADE };
 static enum game game_locked(void){
     if(xz_rhythm_lab_present())return GAME_LAB;
     if(xz_wave_rider_present())return GAME_RIDER;
@@ -2639,7 +2658,9 @@ static void menu_back_key_hook(void *self,const void *input){
     }
     if(key==0x20b&&operation==1){
         pthread_mutex_lock(&ui_mutex);
-        if(model.ui_interface==XZ_UI_INTERFACE_CLASSIC&&touch.visible){
+        enum game game=game_locked();
+        if(model.ui_interface==XZ_UI_INTERFACE_CLASSIC&&(touch.visible||game!=GAME_NONE)){
+            if(game!=GAME_NONE)game_to_menu_locked(game);
             struct xz_ui_action release[XZ_UI_ACTIONS];size_t n=xz_ui_cancel(&ui,release);apply(NULL,release,n);
             panel_hide_locked(0);inline_layout_publish();xz_native_skin_request_repaint();
         }
@@ -4654,7 +4675,8 @@ static int play_key_binding_valid(const struct xz_play_key *key){
 }
 static int play_key_source_valid_locked(void){
     return play_key_binding_valid(&play_key)&&(!play_key.open||
-        (play_key.source_frame?shell_owns_locked():play_key.classic_side<0||model.ui_interface!=XZ_UI_INTERFACE_MODERN));
+        (!touch.visible&&game_locked()==GAME_NONE&&!takeover_on_screen()&&
+         (play_key.source_frame?shell_owns_locked():play_key.classic_side<0||model.ui_interface!=XZ_UI_INTERFACE_MODERN)));
 }
 static int play_key_touch_locked(void *self,const struct xz_touch_status *status,int fresh){
     int previous_down=((const unsigned char *)self)[4]!=0,deck=-1,side=-1;
@@ -5071,18 +5093,16 @@ int xz_ui_runtime_native_wave_visible(void){
    The three questions below are asked by the receiver on every stock Flip (stock interface thread) and at every
    vertical blank (its presenter, FIFO 26 on the same core, which preempts that thread to ask). Until 2026-12-26 each
    looked at the stock windows first (stock_dialog.c: 9 guarded reads, 18 system calls, held 4 ms per thread) and
-   only then at what it was asked about. With CLASSIC closed (no panel, no key controls, no shell, no VJ picture)
-   the answer is 0 whatever stock has up, so nothing is observed: the paint of the controls (ten or more a second),
-   the waveform hooks while the mods draw there, and touch and the encoder still look, each for itself. With the
-   panel, the shell or the key controls up, the observation and the answer are as before. */
+   only then at what it was asked about. With CLASSIC closed (no panel, no shell, no VJ picture; CLASSIC's play_key
+   paints directly onto stock's backbuffer via classic_primary_flip) the answer is 0 whatever stock has up, so
+   nothing is observed: the paint of the controls (ten or more a second), the waveform hooks while the mods draw
+   there, and touch and the encoder still look, each for itself. */
 __attribute__((visibility("default"))) int xz_mods_visible_v1(void) {
     if(xz_mods_is_off())return 0;
     int vis=__atomic_load_n(&visible, __ATOMIC_ACQUIRE);
     int returning=__atomic_load_n(&shell_returning,__ATOMIC_ACQUIRE);
     int owns=xz_shell_runtime_owns&&xz_shell_runtime_owns();
-    if(vis||returning||owns)return 1;
-    if(!__atomic_load_n(&play_key_visible,__ATOMIC_ACQUIRE))return 0;
-    return !stock_dialog_up();
+    return vis||returning||owns;
 }
 /* Lock-free: the next xz_mods_render_v1 that draws writes every pixel (the shell owns the screen, or
    MODS is open in MODERN), so the receiver can skip copying its base frame under it. */
@@ -5625,7 +5645,7 @@ static int render_mods_frame_mode(uint16_t *pixels, uint32_t width,
     if(result&&!touch.visible&&game_locked()==GAME_NONE&&!takeover_on_screen()){
         if(!play_key_source_valid_locked()){play_key.open=0;__atomic_store_n(&play_key_visible,0,__ATOMIC_RELEASE);}
         struct xz_play_key_view view;play_key_view_locked(&view);
-        if(play_key.open)overlay_now.extent=0;
+        if(play_key.open)overlay_mark(XZ_PLAY_KEY_X,XZ_PLAY_KEY_Y,XZ_PLAY_KEY_W,XZ_PLAY_KEY_H);
         xz_play_key_render(&play_key,&view,pixels,stride);
         xz_play_key_published(&play_key,&play_key);
     }
