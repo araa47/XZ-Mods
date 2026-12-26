@@ -31,6 +31,10 @@ RATE = 44100
 MAX_FRAMES = (4096 * 131072 // 4) * 147 // 320
 IO_FRAMES = 65536
 STAGE_WEIGHTS = {"load-model": 5, "separate": 85, "postprocess": 10}
+# A faster MLX forward is used only when it matches the library's on a probe signal to this ratio.
+# Float32 rounding alone leaves 53 dB on the probe (the vocal model emits almost nothing for it, and
+# its attention amplifies rounding); a wrongly wired layer leaves under 10 dB.
+MLX_PROBE_MIN_SNR_DB = 40.0
 
 
 class DiskBuffers:
@@ -295,13 +299,183 @@ def _mlx_available():
         return False
 
 
+def _mlx_fast_enabled():
+    return os.environ.get("XZ_DISABLE_MLX_FAST", "").strip().lower() not in ("1", "true", "yes")
+
+
+def snr_db(reference, estimate):
+    """Signal-to-error ratio in dB; -inf when the estimate is not finite or the reference is silent."""
+    reference = np.asarray(reference, dtype=np.float64)
+    estimate = np.asarray(estimate, dtype=np.float64)
+    if reference.shape != estimate.shape or not np.isfinite(estimate).all():
+        return float("-inf")
+    power, error = float(np.sum(reference * reference)), float(np.sum((reference - estimate) ** 2))
+    if error == 0:
+        return float("inf")
+    return 10 * float(np.log10(power / error)) if power > 0 else float("-inf")
+
+
+def _mlx_probe(frames):
+    """Fixed stereo test signal: decaying tones over noise, loud enough to exercise every band."""
+    time_axis = np.arange(frames, dtype=np.float64) / RATE
+    noise = np.random.default_rng(20260).standard_normal((2, frames))
+    tones = sum(np.sin(2 * np.pi * hz * time_axis) * np.exp(-3 * (time_axis % 0.5)) for hz in (55, 220, 880, 3520))
+    return (0.05 * noise + 0.1 * tones[None, :] * np.array([[1.0], [0.8]])).astype(np.float32)[None]
+
+
+def _mlx_equivalent(reference, candidate, mx, frames):
+    """True when ``candidate`` reproduces ``reference`` on the probe to MLX_PROBE_MIN_SNR_DB."""
+    probe = mx.array(_mlx_probe(frames))
+    expected, actual = reference(probe), candidate(probe)
+    mx.eval(expected, actual)
+    return snr_db(np.asarray(expected), np.asarray(actual)) >= MLX_PROBE_MIN_SNR_DB
+
+
+class _MlxForward:
+    """Call ``fast``; if it ever raises, undo it with ``restore`` and use ``plain`` from then on."""
+    def __init__(self, mx, fast, plain, restore=None):
+        self.mx, self.fast, self.plain, self.restore = mx, fast, plain, restore
+
+    def __call__(self, tensor):
+        if self.fast is not None:
+            try:
+                out = self.fast(tensor)
+                self.mx.eval(out)
+                return out
+            except Exception:
+                self.fast = None
+                if self.restore is not None:
+                    self.restore()
+        return self.plain(tensor)
+
+
 def _load_mlx_htdemucs(torch_model):
+    """The MLX model, run as one compiled graph when that reproduces the plain forward."""
     import mlx.core as mx
     from mlx_audio_separator.demucs_mlx.mlx_convert import convert_single_model
     mlx_model = convert_single_model(torch_model, verbose=False)
     mlx_model.eval()
     mx.eval(mlx_model.parameters())
+    if _mlx_fast_enabled():
+        try:
+            compiled = mx.compile(lambda mix: mlx_model(mix))
+            if _mlx_equivalent(mlx_model, compiled, mx, int(torch_model.segment * torch_model.samplerate)):
+                return _MlxForward(mx, compiled, mlx_model), mx
+        except Exception:
+            pass
     return mlx_model, mx
+
+
+def _fast_melband_stack(model, mx):
+    """The library's transformer stack, same float32 maths in fewer passes over memory.
+
+    The stack is nearly all of the model's time and about half of that is copying, not matmul. Here
+    each head has its own projection weights, so q, k and v come out in attention layout with no
+    transpose copy; the residual adds ride the matmuls (addmm); the norms and GELU are single
+    kernels. Only rounding differs from the library, which the caller checks before using this.
+    """
+    import mlx.nn as nn
+
+    def plain(linear, bias):
+        if (getattr(linear, "bias", None) is None) == bias:
+            raise ValueError("unexpected MelBand layer layout")
+        return linear.weight.T
+
+    def norm_weight(norm):
+        # L2Norm is x / max(|x|, eps) * sqrt(dim) * weight, which is rms_norm with the same weight.
+        if type(norm).__name__ != "L2Norm":
+            raise ValueError("unexpected MelBand norm")
+        return norm.weight
+
+    def rms(x, weight):
+        return mx.fast.rms_norm(x, weight, 1e-30)
+
+    def layer(source):
+        attn, ff = source.attn, source.ff
+        heads, dim_head = attn.heads, attn.dim_head
+        inner = heads * dim_head
+        if not attn.use_rotary_embed or len(ff.net.layers) != 6:
+            raise ValueError("unexpected MelBand layer layout")
+        qkv = plain(attn.to_qkv, False)
+        if qkv.shape[1] != 3 * inner:
+            raise ValueError("unexpected MelBand attention width")
+        wq, wk, wv = (mx.contiguous(qkv[:, part * inner:(part + 1) * inner].reshape(-1, heads, dim_head).transpose(1, 0, 2))
+                      for part in range(3))
+        gate_weight, gate_bias = plain(attn.to_gates, True), attn.to_gates.bias
+        out_weight = plain(attn.to_out.layers[0], False)
+        attn_norm, ff_norm = norm_weight(attn.norm), norm_weight(ff.net.layers[0])
+        first, second = ff.net.layers[1], ff.net.layers[4]
+        w1, b1, w2, b2 = plain(first, True), first.bias, plain(second, True), second.bias
+        scale = attn.scale
+        mx.eval(wq, wk, wv, gate_weight, out_weight, w1, w2)
+
+        def rope(value):
+            return mx.fast.rope(value, dims=dim_head, traditional=True, base=10000.0, scale=1.0, offset=0)
+
+        def run(x):
+            batch, count, _ = x.shape
+            normed = rms(x, attn_norm)
+            split = normed[:, None]  # (batch, 1, count, dim) @ (heads, dim, dim_head)
+            out = mx.fast.scaled_dot_product_attention(rope(split @ wq), rope(split @ wk), split @ wv, scale=scale)
+            gates = mx.sigmoid(mx.addmm(gate_bias, normed, gate_weight))
+            out = (out.transpose(0, 2, 1, 3) * gates[..., None]).reshape(batch, count, inner)
+            x = mx.addmm(x, out, out_weight)
+            hidden = nn.gelu(mx.addmm(b1, rms(x, ff_norm), w1))
+            return mx.addmm(x + b2, hidden, w2)
+        return run
+
+    def transformer(source):
+        layers = [layer(getattr(source, f"layers_{index}")) for index in range(source.depth)]
+        weight = None if type(source.norm).__name__ == "Identity" else norm_weight(source.norm)
+
+        def run(x):
+            for step in layers:
+                x = step(x)
+            return x if weight is None else rms(x, weight)
+        return run
+
+    blocks = []
+    for index in range(model.depth):
+        block = getattr(model, f"layers_{index}")
+        if block.has_linear:
+            raise ValueError("unexpected MelBand linear transformer")
+        blocks.append((transformer(block.time_transformer), transformer(block.freq_transformer)))
+    final = None if type(model.final_norm).__name__ == "Identity" else norm_weight(model.final_norm)
+
+    def stack(x):
+        batch, steps, bands, dim = x.shape
+        for across_time, across_bands in blocks:
+            x = across_time(x.transpose(0, 2, 1, 3).reshape(batch * bands, steps, dim))
+            x = across_bands(x.reshape(batch, bands, steps, dim).transpose(0, 2, 1, 3).reshape(batch * steps, bands, dim))
+            x = x.reshape(batch, steps, bands, dim)
+        return x if final is None else rms(x, final)
+    return mx.compile(stack)
+
+
+def _with_fast_melband(model, mx):
+    """The model with the fast stack swapped in, when that reproduces the library forward on the probe."""
+    if not _mlx_fast_enabled():
+        return model
+    library = model._forward_transformers
+
+    def use(stack):
+        model._forward_transformers = stack
+
+    def with_stack(stack):
+        # The graph is built while the model runs, so each forward sees its own stack.
+        def forward(audio):
+            use(stack)
+            return model(audio)
+        return forward
+    try:
+        fast = _fast_melband_stack(model, mx)
+        if _mlx_equivalent(with_stack(library), with_stack(fast), mx, 2 * RATE):
+            use(fast)
+            return _MlxForward(mx, model, model, restore=lambda: use(library))
+    except Exception:
+        pass
+    use(library)
+    return model
 
 
 def _load_mlx_melband(record, state):
@@ -333,7 +507,7 @@ def _load_mlx_melband(record, state):
     model.load_weights(list(mlx_weights.items()), strict=False)
     model.eval()
     mx.eval(model.parameters())
-    return model, mx
+    return _with_fast_melband(model, mx), mx
 
 
 class HtDemucsSeparator:

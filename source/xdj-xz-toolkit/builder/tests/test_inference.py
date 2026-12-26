@@ -4,6 +4,7 @@ import copy
 import hashlib
 import importlib.util
 import json
+import math
 from pathlib import Path
 import re
 import struct
@@ -570,6 +571,288 @@ class MpsScatterAddTests(unittest.TestCase):
         self.assertEqual(inference._band_buckets([24] * 60, max_buckets=4), [(0, 15), (15, 30), (30, 45), (45, 60)])
         self.assertEqual(inference._band_buckets([24, 36], max_buckets=4), [(0, 1), (1, 2)])
         self.assertEqual(inference._band_buckets([], max_buckets=4), [])
+
+
+def _rope(x, dims, traditional=True, base=10000.0, scale=1.0, offset=0):
+    """mlx.core.fast.rope with traditional=True: rotate each (even, odd) pair by position * base^(-2i/dims)."""
+    angles = (np.arange(x.shape[-2]) * scale + offset)[:, None] * base ** (-np.arange(dims // 2) / (dims // 2))
+    even, odd = x[..., 0::2], x[..., 1::2]
+    return np.stack([even * np.cos(angles) - odd * np.sin(angles), even * np.sin(angles) + odd * np.cos(angles)], axis=-1).reshape(x.shape)
+
+
+def _attention(q, k, v, scale):
+    scores = (q * scale) @ np.swapaxes(k, -1, -2)
+    weights = np.exp(scores - scores.max(axis=-1, keepdims=True))
+    return (weights / weights.sum(axis=-1, keepdims=True)) @ v
+
+
+_erf = np.vectorize(math.erf)
+
+
+class NumpyMx:
+    """The mlx.core calls the fast paths make, on NumPy float64 arrays."""
+    array = staticmethod(np.asarray)
+    contiguous = staticmethod(np.ascontiguousarray)
+    compile = staticmethod(lambda function: function)
+    eval = staticmethod(lambda *arrays: None)
+    addmm = staticmethod(lambda c, a, b: c + a @ b)
+    sigmoid = staticmethod(lambda x: 1 / (1 + np.exp(-x)))
+    fast = types.SimpleNamespace(
+        rms_norm=lambda x, weight, eps: x / np.sqrt(np.mean(x * x, axis=-1, keepdims=True) + eps) * weight,
+        rope=_rope, scaled_dot_product_attention=lambda q, k, v, scale: _attention(q, k, v, scale))
+
+
+def _instance(name, fields):
+    """An object whose class is called ``name``; the fast stack tells norms apart by class name."""
+    instance = type(name, (), {})()
+    instance.__dict__.update(fields)
+    return instance
+
+
+def fake_melband(rng, dim=16, heads=2, dim_head=4, depth=2, final_norm=False):
+    """A model shaped like mlx-audio-separator's MelBandRoformerMLX, with NumPy weights."""
+    inner, hidden = heads * dim_head, dim * 4
+    weight = lambda *shape: rng.standard_normal(shape) * 0.3
+
+    def l2norm():
+        return _instance("L2Norm", {"weight": 1 + weight(dim) * 0.2, "scale": dim ** 0.5, "eps": 1e-12})
+
+    def linear(out_features, in_features, bias=True):
+        return _instance("Linear", {"weight": weight(out_features, in_features), **({"bias": weight(out_features)} if bias else {})})
+
+    def layer():
+        attn = _instance("Attention", {"heads": heads, "dim_head": dim_head, "scale": dim_head ** -0.5, "use_rotary_embed": True,
+                                      "norm": l2norm(), "to_qkv": linear(3 * inner, dim, bias=False), "to_gates": linear(heads, dim),
+                                      "to_out": _instance("Sequential", {"layers": [linear(dim, inner, bias=False), object()]})})
+        ff = _instance("FeedForward", {"net": _instance("Sequential", {"layers": [
+            l2norm(), linear(hidden, dim), object(), object(), linear(dim, hidden), object()]})})
+        return _instance("TransformerLayer", {"attn": attn, "ff": ff})
+
+    def transformer():
+        return _instance("Transformer", {"depth": 1, "layers_0": layer(), "norm": l2norm()})
+
+    model = _instance("MelBandRoformerMLX", {"depth": depth, "final_norm": l2norm() if final_norm else _instance("Identity", {})})
+    for index in range(depth):
+        setattr(model, f"layers_{index}", _instance("BSRoformerBlock", {
+            "has_linear": False, "time_transformer": transformer(), "freq_transformer": transformer()}))
+    return model
+
+
+def library_stack(model, x):
+    """mlx-audio-separator's _forward_transformers, written out as that library computes it."""
+    def l2norm(norm, x):
+        return x / np.maximum(np.sqrt(np.sum(x * x, axis=-1, keepdims=True)), norm.eps) * norm.scale * norm.weight
+
+    def attention(attn, x):
+        batch, count, _ = x.shape
+        x = l2norm(attn.norm, x)
+        qkv = (x @ attn.to_qkv.weight.T).reshape(batch, count, 3, attn.heads, attn.dim_head).transpose(2, 0, 3, 1, 4)
+        q, k = _rope(qkv[0], attn.dim_head), _rope(qkv[1], attn.dim_head)
+        out = _attention(q, k, qkv[2], attn.scale)
+        gates = 1 / (1 + np.exp(-(x @ attn.to_gates.weight.T + attn.to_gates.bias)))
+        out = out * gates.transpose(0, 2, 1)[..., None]
+        return out.transpose(0, 2, 1, 3).reshape(batch, count, -1) @ attn.to_out.layers[0].weight.T
+
+    def feed_forward(ff, x):
+        norm, first, _, _, second, _ = ff.net.layers
+        hidden = l2norm(norm, x) @ first.weight.T + first.bias
+        hidden = 0.5 * hidden * (1.0 + _erf(hidden / np.sqrt(2.0)))
+        return hidden @ second.weight.T + second.bias
+
+    def transformer(source, x):
+        for index in range(source.depth):
+            layer = getattr(source, f"layers_{index}")
+            x = attention(layer.attn, x) + x
+            x = feed_forward(layer.ff, x) + x
+        return l2norm(source.norm, x)
+
+    batch, steps, bands, dim = x.shape
+    for index in range(model.depth):
+        block = getattr(model, f"layers_{index}")
+        x = transformer(block.time_transformer, x.transpose(0, 2, 1, 3).reshape(batch * bands, steps, dim))
+        x = x.reshape(batch, bands, steps, dim).transpose(0, 2, 1, 3)
+        x = transformer(block.freq_transformer, x.reshape(batch * steps, bands, dim)).reshape(batch, steps, bands, dim)
+    return x if type(model.final_norm).__name__ == "Identity" else l2norm(model.final_norm, x)
+
+
+class MlxFastPathTests(unittest.TestCase):
+    def setUp(self):
+        nn = types.ModuleType("mlx.nn")
+        nn.gelu = lambda x: x * (1 + _erf(x / np.sqrt(2.0))) / 2
+        package = types.ModuleType("mlx")
+        package.nn = nn
+        patcher = mock.patch.dict(sys.modules, {"mlx": package, "mlx.nn": nn})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_snr_db(self):
+        reference = np.linspace(-1, 1, 1000)
+        self.assertEqual(inference.snr_db(reference, reference), float("inf"))
+        self.assertAlmostEqual(inference.snr_db(reference, reference * (1 + 1e-3)), 60.0, places=6)
+        self.assertAlmostEqual(inference.snr_db(reference, reference * 0), 0.0, places=6)
+        self.assertEqual(inference.snr_db(reference, reference[:-1]), float("-inf"))
+        self.assertEqual(inference.snr_db(reference, np.full(1000, np.nan)), float("-inf"))
+        self.assertEqual(inference.snr_db(np.zeros(4), np.ones(4)), float("-inf"))
+        self.assertEqual(inference.snr_db(np.zeros(4), np.zeros(4)), float("inf"))
+
+    def test_probe_is_fixed_finite_stereo(self):
+        probe = inference._mlx_probe(4410)
+        self.assertEqual((probe.shape, probe.dtype), ((1, 2, 4410), np.float32))
+        self.assertTrue(np.isfinite(probe).all() and 0.05 < np.abs(probe).max() < 1.0)
+        np.testing.assert_array_equal(probe, inference._mlx_probe(4410))
+        self.assertFalse(np.array_equal(probe[0, 0], probe[0, 1]))
+
+    def test_fast_switch_reads_environment(self):
+        with mock.patch.dict(inference.os.environ, {"XZ_DISABLE_MLX_FAST": "1"}):
+            self.assertFalse(inference._mlx_fast_enabled())
+        with mock.patch.dict(inference.os.environ, {"XZ_DISABLE_MLX_FAST": "0"}):
+            self.assertTrue(inference._mlx_fast_enabled())
+
+    def test_fast_stack_matches_the_library_stack(self):
+        rng = np.random.default_rng(7)
+        for final_norm in (False, True):
+            model = fake_melband(rng, final_norm=final_norm)
+            features = rng.standard_normal((2, 5, 3, 16))
+            with np.errstate(all="ignore"):  # Accelerate's matmul raises spurious floating-point flags
+                fast = inference._fast_melband_stack(model, NumpyMx)(features)
+                expected = library_stack(model, features)
+            self.assertEqual(fast.shape, features.shape)
+            self.assertGreater(inference.snr_db(expected, fast), 200)
+
+    def test_fast_stack_refuses_layouts_it_does_not_know(self):
+        rng = np.random.default_rng(8)
+
+        def broken(change):
+            model = fake_melband(rng)
+            change(model)
+            return model
+        layer = lambda model: model.layers_1.freq_transformer.layers_0
+        cases = [
+            lambda model: setattr(model.layers_0, "has_linear", True),
+            lambda model: setattr(layer(model).attn.to_qkv, "bias", np.zeros(24)),
+            lambda model: delattr(layer(model).attn.to_gates, "bias"),
+            lambda model: setattr(layer(model).attn, "use_rotary_embed", False),
+            lambda model: setattr(layer(model).attn, "norm", _instance("RMSNorm", {"weight": np.ones(16)})),
+            lambda model: layer(model).ff.net.layers.append(object()),
+            lambda model: setattr(layer(model).attn, "heads", 3),
+        ]
+        for change in cases:
+            with self.assertRaises(ValueError):
+                inference._fast_melband_stack(broken(change), NumpyMx)
+
+    def _stacked_model(self):
+        class Model:
+            def __init__(self):
+                self._forward_transformers = lambda x: x * 2.0
+                self.calls = 0
+
+            def __call__(self, audio):
+                self.calls += 1
+                return self._forward_transformers(np.asarray(audio, dtype=np.float64))
+        model = Model()
+        return model, model._forward_transformers
+
+    def test_fast_melband_is_installed_only_when_it_matches(self):
+        model, library = self._stacked_model()
+        close = lambda x: x * (2.0 + 1e-4)
+        with mock.patch.object(inference, "_fast_melband_stack", return_value=close):
+            wrapped = inference._with_fast_melband(model, NumpyMx)
+        self.assertIsInstance(wrapped, inference._MlxForward)
+        self.assertIs(model._forward_transformers, close)
+        np.testing.assert_allclose(wrapped(np.ones(3)), np.full(3, 2.0001))
+
+        for stack in (lambda x: x * 2.1, lambda x: x * np.nan, lambda x: x[..., :-1]):
+            model, library = self._stacked_model()
+            with mock.patch.object(inference, "_fast_melband_stack", return_value=stack):
+                self.assertIs(inference._with_fast_melband(model, NumpyMx), model)
+            self.assertIs(model._forward_transformers, library)
+
+        model, library = self._stacked_model()
+        with mock.patch.object(inference, "_fast_melband_stack", side_effect=ValueError("unexpected MelBand layer layout")):
+            self.assertIs(inference._with_fast_melband(model, NumpyMx), model)
+        self.assertIs(model._forward_transformers, library)
+
+        model, library = self._stacked_model()
+        with mock.patch.dict(inference.os.environ, {"XZ_DISABLE_MLX_FAST": "1"}), \
+             mock.patch.object(inference, "_fast_melband_stack") as build:
+            self.assertIs(inference._with_fast_melband(model, NumpyMx), model)
+            build.assert_not_called()
+        self.assertEqual(model.calls, 0)
+
+    def test_fast_melband_hands_back_to_the_library_stack_when_it_fails_later(self):
+        model, library = self._stacked_model()
+        state = {"fail": False}
+
+        def fast(x):
+            if state["fail"]:
+                raise RuntimeError("Metal: unsupported shape")
+            return x * 2.0
+        with mock.patch.object(inference, "_fast_melband_stack", return_value=fast):
+            wrapped = inference._with_fast_melband(model, NumpyMx)
+        np.testing.assert_allclose(wrapped(np.ones(2)), 2.0)
+        state["fail"] = True
+        np.testing.assert_allclose(wrapped(np.ones(2)), 2.0)
+        self.assertIs(model._forward_transformers, library)
+        state["fail"] = False
+        wrapped(np.ones(2))
+        self.assertIs(model._forward_transformers, library)
+
+    def test_forward_switch_evaluates_inside_the_guard(self):
+        evaluated = []
+
+        class LazyMx:
+            @staticmethod
+            def eval(*arrays):
+                evaluated.append(arrays)
+                if arrays[0] == "lazy-broken":
+                    raise RuntimeError("failed at evaluation")
+        restored = []
+        forward = inference._MlxForward(LazyMx, lambda tensor: "lazy-broken", lambda tensor: "plain", restore=lambda: restored.append(True))
+        self.assertEqual(forward("x"), "plain")
+        self.assertEqual((restored, len(evaluated)), ([True], 1))
+        self.assertEqual(forward("x"), "plain")
+        self.assertEqual((restored, len(evaluated)), ([True], 1))
+
+    def _demucs_modules(self, compile_function):
+        core = types.ModuleType("mlx.core")
+        core.array, core.eval, core.compile = np.asarray, lambda *arrays: None, compile_function
+
+        class Model:
+            def eval(self):
+                pass
+
+            def parameters(self):
+                return {}
+
+            def __call__(self, mix):
+                return np.stack([np.asarray(mix, dtype=np.float64) * gain for gain in (0.5, 0.25)], axis=1)
+        model = Model()
+        convert = types.ModuleType("mlx_audio_separator.demucs_mlx.mlx_convert")
+        convert.convert_single_model = lambda torch_model, verbose=False: model
+        package = sys.modules["mlx"]
+        package.core = core
+        modules = {"mlx.core": core, "mlx_audio_separator": types.ModuleType("mlx_audio_separator"),
+                   "mlx_audio_separator.demucs_mlx": types.ModuleType("mlx_audio_separator.demucs_mlx"),
+                   "mlx_audio_separator.demucs_mlx.mlx_convert": convert}
+        return model, modules
+
+    def test_htdemucs_runs_compiled_only_when_the_compiled_graph_matches(self):
+        torch_model = types.SimpleNamespace(segment=0.1, samplerate=44100)
+        model, modules = self._demucs_modules(lambda function: function)
+        with mock.patch.dict(sys.modules, modules):
+            forward, mx = inference._load_mlx_htdemucs(torch_model)
+            self.assertIsInstance(forward, inference._MlxForward)
+            self.assertIs(forward.plain, model)
+            self.assertEqual(forward(np.ones((1, 2, 8))).shape, (1, 2, 2, 8))
+            with mock.patch.dict(inference.os.environ, {"XZ_DISABLE_MLX_FAST": "1"}):
+                self.assertIs(inference._load_mlx_htdemucs(torch_model)[0], model)
+
+        def raising(function):
+            raise RuntimeError("compile is not available")
+        for compile_function in (lambda function: (lambda mix: function(mix) * 1.1), lambda function: (lambda mix: function(mix) * np.inf), raising):
+            model, modules = self._demucs_modules(compile_function)
+            with mock.patch.dict(sys.modules, modules):
+                self.assertIs(inference._load_mlx_htdemucs(torch_model)[0], model)
 
 
 if __name__ == "__main__":
