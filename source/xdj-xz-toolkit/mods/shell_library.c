@@ -119,13 +119,14 @@ static int on_playlist(void *user, const pdb_playlist *p) { struct xz_shlib *L=u
 static int on_history(void *user, const pdb_playlist *p) { struct xz_shlib *L=user;return add_node(L,&L->history,&L->history_count,&L->history_cap,p); }
 /* Each playlist's track count, from one walk of the entry table at open (GitHub #8: ADD TO PLAYLIST's list walked
    the whole table once per playlist, inside the worker: 600 playlists of a 19,500-track export, about half a
-   minute on the host under ASan). Stateless (id, index) pairs keep concurrent USB openers reentrant. */
-struct node_order { uint32_t id, index; };
-static int by_node_order(const void *a, const void *b) {
- const struct node_order *x=a,*y=b;
+   minute on the host under ASan). The order carries the ids it is sorted by: every USB slot's opener comes through here on
+   its own thread, so nothing may be shared (a static base had one stick's sort read the other stick's playlists). */
+struct node_at { uint32_t id, index; };
+static int by_node_id(const void *a, const void *b) {
+ const struct node_at *x=a,*y=b;
  return x->id<y->id?-1:x->id>y->id?1:x->index<y->index?-1:x->index>y->index;
 }
-struct counting { struct xz_shlib *L; const struct node_order *order; };
+struct counting { struct xz_shlib *L; const struct node_at *order; };
 static int count_entry(void *user, uint32_t playlist, uint32_t track) {
  (void)track;struct counting *c=user;struct xz_shlib *L=c->L;
  uint32_t lo=0,hi=L->playlist_count;
@@ -135,10 +136,10 @@ static int count_entry(void *user, uint32_t playlist, uint32_t track) {
 }
 static void count_entries(struct xz_shlib *L) {
  if(!L->playlist_count)return;
- struct node_order *order=malloc((size_t)L->playlist_count*sizeof *order);
+ struct node_at *order=malloc((size_t)L->playlist_count*sizeof *order);
  if(!order)return;
- for(uint32_t i=0;i<L->playlist_count;i++){order[i]=(struct node_order){L->playlists[i].id,i};L->playlists[i].entries=0;}
- qsort(order,L->playlist_count,sizeof *order,by_node_order);
+ for(uint32_t i=0;i<L->playlist_count;i++){order[i]=(struct node_at){L->playlists[i].id,i};L->playlists[i].entries=0;}
+ qsort(order,L->playlist_count,sizeof *order,by_node_id);
  struct counting c={L,order};
  if(pdb_each_entry(L->db,0,count_entry,&c)!=PDB_OK)for(uint32_t i=0;i<L->playlist_count;i++)L->playlists[i].entries=-1;
  free(order);

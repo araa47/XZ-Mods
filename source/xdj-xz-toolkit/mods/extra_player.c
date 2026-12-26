@@ -522,6 +522,7 @@ struct xz_xp_players {
  struct load_request loader_req[XZ_EXTRA_DECKS];
  int loader_has_req[XZ_EXTRA_DECKS];
  int loader_busy[XZ_EXTRA_DECKS];
+ int loader_prereading[XZ_EXTRA_DECKS]; /* loader_lock: what keeps loader_busy is a cue pre-read, not a load */
  char loader_path[XZ_EXTRA_DECKS][192]; /* loader_lock: the file of the load running for the deck, "" not found yet */
  int loader_disposing;
  struct prepared_load *loader_done[XZ_EXTRA_DECKS];
@@ -2814,7 +2815,8 @@ static void loader_flush_releases(struct xz_xp_players *p) {
   if (!p->loader_dispose && !p->loader_free_res && !p->loader_free_analysis && !p->loader_disposing) {
    for (unsigned i = 0; i < p->loader_release_count; i++) {
     const struct deferred_release *r = &p->loader_releases[i];
-    if (!p->loader_running || !r->wait_busy || !p->loader_busy[r->deck]) {
+    int busy = r->wait_busy == 2 ? p->loader_busy[r->deck] : r->wait_busy == 1 ? p->loader_prereading[r->deck] : 0;
+    if (!p->loader_running || !busy) {
      ready = *r;
      memmove(&p->loader_releases[i], &p->loader_releases[i + 1],
              (p->loader_release_count - 1u - i) * sizeof p->loader_releases[0]);
@@ -2835,7 +2837,8 @@ static void loader_defer_or_answer_release(struct xz_xp_players *p, int deck, in
  int defer = 0;
  if (p->loader_running) {
   pthread_mutex_lock(&p->loader_lock);
-  int active = (wait_busy && p->loader_busy[deck]) || p->loader_dispose || p->loader_free_res ||
+  int busy = wait_busy == 2 ? p->loader_busy[deck] : wait_busy == 1 ? p->loader_prereading[deck] : 0;
+  int active = busy || p->loader_dispose || p->loader_free_res ||
                p->loader_free_analysis || p->loader_disposing;
   if (active && p->loader_release_count < sizeof p->loader_releases / sizeof p->loader_releases[0]) {
    p->loader_releases[p->loader_release_count++] = (struct deferred_release){
@@ -2956,12 +2959,12 @@ static void *loader_worker(void *arg) {
    }
    /* Loads come first. Under the lock, so that cancel_and_drain_loader sees either the hold obeyed or the deck busy. */
    if (have_job && !atomic_load_explicit(&job.track->hold, memory_order_acquire)) {
-    p->loader_busy[job.deck] = 1;
+    p->loader_busy[job.deck] = p->loader_prereading[job.deck] = 1;
     for (unsigned i = 0; i < XZ_EXTRA_DECKS; i++) job.seen[i] = atomic_load_explicit(&p->loader_cancel[i], memory_order_acquire);
     pthread_mutex_unlock(&p->loader_lock);
     preread_run(&job);
     pthread_mutex_lock(&p->loader_lock);
-    p->loader_busy[job.deck] = 0;
+    p->loader_busy[job.deck] = p->loader_prereading[job.deck] = 0;
     pthread_mutex_unlock(&p->loader_lock);
     loader_flush_releases(p);
     xz_wake_set(&p->loader_done_wake);
@@ -3955,6 +3958,12 @@ static void loop_pad_store(struct xz_xp_players *p,struct deck *d) {
  h->at = d->loop.in; h->end = d->loop.out;d->saved_hot[d->loop_pad]=*h;
  struct xz_cue_edit edit={.kind=XZ_CUE_EDIT_HOT,.pad=(unsigned)d->loop_pad,.point=saved_hot(d,h)};cue_save(p,d,&edit);
 }
+/* The deck leaves its loop without a loop button: LOOP IN / OUT ADJUST ends with it, and the moved edge is kept as when
+   the adjust ends by itself. */
+static void loop_left(struct xz_xp_players *p,struct deck *d) {
+ d->loop.active = 0;
+ if (d->loop.edit) { d->loop.edit = 0; loop_pad_store(p, d); }
+}
 /* CUE/LOOP CALL outside loop playback (p.51): the stored point before (back) or after (forward) the
    position; the track jumps there and pauses. A memory loop is set, so PLAY starts loop playback. */
 static void memory_call(struct xz_xp_players *p, struct deck *d, int forward, uint32_t now) {
@@ -4034,17 +4043,18 @@ static void loop_button(struct xz_xp_players *p, struct deck *d, const struct xz
    if(!d->loop.edit)loop_pad_store(p,d);
    xz_xp_notice(p,d->loop.edit?"LOOP OUT ADJUST":"LOOP ADJUST DONE");return;
   }
-  d->loop.in = d->cue;   /* p.47: LOOP IN is optional when the cue point is the IN point */
-  uint64_t out = quantize_point(d, at);
-  if (out <= d->loop.in) { xz_xp_notice(p, "LOOP OUT MUST FOLLOW LOOP IN"); return; }
-  if (d->slip && out - d->loop.in > 8u * (uint64_t)d->r->rate) { xz_xp_notice(p, "LOOP OVER 8 SECONDS"); return; }
+  /* p.47: LOOP IN is optional when the cue point is the IN point. A refused press leaves the stored loop alone: with
+     its IN moved already, RELOOP played it from the new IN to the old OUT, backwards when that lies before. */
+  uint64_t in = d->cue, out = quantize_point(d, at);
+  if (out <= in) { xz_xp_notice(p, "LOOP OUT MUST FOLLOW LOOP IN"); return; }
+  if (d->slip && out - in > 8u * (uint64_t)d->r->rate) { xz_xp_notice(p, "LOOP OVER 8 SECONDS"); return; }
   /* p.47 and p.116 ("a slight delay due to quantization"): playing forward, the loop begins where OUT is, not at
      the press. OUT snapped ahead: play on and wrap there (re-rendered only when the queue already holds audio past
      OUT). OUT behind (snapped back, or QUANTIZE off and the press already heard): land where the loop is by now,
      so the beat is kept. Before, every press jumped to IN at once: up to half a beat early or late. */
   int forward = d->state == XZ_XP_PLAYING && !reversed(d) && !d->search && !d->emergency.active;
   uint64_t land = forward ? landing_now(d, now) : 0;
-  d->loop.out = out; d->loop.valid = d->loop.active = d->loop.has_in = 1; d->loop.edit = 0;
+  d->loop.in = in; d->loop.out = out; d->loop.valid = d->loop.active = d->loop.has_in = 1; d->loop.edit = 0;
   if (d->slip) slip_begin(d, at, now);
   if (!forward) { jump(d, d->loop.in, now); start(d, now); }
   else if (land >= out) jump_keeping(d, loop_frame(d, land), now);
@@ -4654,7 +4664,7 @@ static void command(struct xz_xp_players *p, struct deck *d, const struct xz_ext
     d->gate.held&=~(1u<<e->hot_cue);
     const struct hot *latest=&d->hot[d->gate.latest];
     if(!d->gate.held&&!d->gate.latched&&latest->set&&latest->at==d->gate.at){
-     pause_at_heard(d,now);d->loop.active=0;d->ramp.active=0;
+     pause_at_heard(d,now);loop_left(p,d);d->ramp.active=0;
      d->slip_bg.active=0;d->slip_pad=-1;d->pad_hold=PAD_HOLD_NONE;
      jump(d,d->gate.at,now);d->state=XZ_XP_CUED;
     }
@@ -4982,7 +4992,7 @@ static void command(struct xz_xp_players *p, struct deck *d, const struct xz_ext
  case XZ_EXTRA_IN_SEEK: {
   if(d->sync.requested){d->sync_hold=1;d->sync.locked=0;}
   uint64_t to = to_frames(d, e->seek_ms);
-  if (d->loop.active && (to < d->loop.in || to >= d->loop.out)) d->loop.active = 0;
+  if (d->loop.active && (to < d->loop.in || to >= d->loop.out)) loop_left(p, d);
   jump(d, to, now);
   if (!streaming(d->state)) d->state = to >= d->r->frames ? XZ_XP_ENDED : XZ_XP_CUED;
   break;
@@ -5314,12 +5324,17 @@ static int track_goes(const struct deck *d,const struct gone_stick *g){
 static const char *gone_prefix(const struct gone_stick *g){
  return g->port?(g->slot==1?"/media/usb1/":g->slot==2?"/media/usb2/":""):g->stick;
 }
+/* The port of a LOAD's source: 1 and 2 themselves, then four more drives a port (shell_media.h). */
+static int source_port(int source){return source<=2?source:source<=6?1:2;}
 static int load_goes(struct xz_xp_players *p,const struct deck *d,const struct gone_stick *g){
  const char *prefix=gone_prefix(g);
  pthread_mutex_lock(&p->loader_lock);
  const struct prepared_load *done=p->loader_done[d->index];
- int on=(p->loader_has_req[d->index]&&g->port&&p->loader_req[d->index].event.load.source==g->slot)||
-        (p->loader_busy[d->index]&&(!p->loader_path[d->index][0]?g->port!=0:xz_usb_on_stick(p->loader_path[d->index],prefix)))||
+ /* The request a busy loader took is still in loader_req, unless a later one waits there: that one is asked about too. */
+ int from_port=g->port&&source_port(p->loader_req[d->index].event.load.source)==g->slot;
+ int on=(p->loader_has_req[d->index]&&from_port)||
+        (p->loader_busy[d->index]&&!p->loader_prereading[d->index]&&
+         (!p->loader_path[d->index][0]?from_port:xz_usb_on_stick(p->loader_path[d->index],prefix)))||
         (done&&((g->port&&(done->track.source==g->slot||done->track.physical_source==g->slot))||xz_usb_on_stick(done->track.path,prefix)));
  pthread_mutex_unlock(&p->loader_lock);
  return on;
@@ -5393,15 +5408,17 @@ static void source_gone(struct xz_xp_players *p,struct deck *d,uint32_t now){
  int scheduling[2]={0,0},dropped=0;
  for(unsigned i=0;i<d->going_count;i++){
   const struct gone_stick *g=&d->going[i];
- int hold_this=preread_goes(d,g);
- int load_this=load_goes(p,d,g);
- if(loops_on(p,d,g)){
-  loader_defer_or_answer_release(p,d->index,g->slot,g->stop,XZ_XP_RELEASE_LOOPED,hold_this||load_this,NULL);
-  continue;
- }
- if(preread_hold(d,g))hold_this=1;
- int cancel_load=hold_this||load_this;
- if(cancel_load)cancel_loader(p,d);
+  int hold_this=preread_goes(d,g);
+  int load_this=load_goes(p,d,g);
+  int wait_mode=load_this?2:(hold_this?1:0);
+  if(loops_on(p,d,g)){
+   loader_defer_or_answer_release(p,d->index,g->slot,g->stop,XZ_XP_RELEASE_LOOPED,wait_mode,NULL);
+   continue;
+  }
+  if(preread_hold(d,g)){hold_this=1;if(!wait_mode)wait_mode=1;}
+  /* Only a load from what goes ends with it: the deck may be loading from another stick at this moment. */
+  if(load_this)cancel_loader(p,d);
+  else if(hold_this&&p->loader_running)xz_wake_set(&p->loader_wake);
   enum xz_xp_release what=XZ_XP_RELEASE_NOTHING;
   int kept_this=0;
   if(d->r->media&&track_goes(d,g)){
@@ -5412,7 +5429,7 @@ static void source_gone(struct xz_xp_players *p,struct deck *d,uint32_t now){
    }
   }
   struct xz_preread_track *unhold=(hold_this&&!kept_this)?d->preread.track:NULL;
-  loader_defer_or_answer_release(p,d->index,g->slot,g->stop,what,cancel_load,unhold);
+  loader_defer_or_answer_release(p,d->index,g->slot,g->stop,what,wait_mode,unhold);
  }
  d->going_count=0;
  if(dropped&&xz_extra_thread_load_priority)xz_extra_thread_load_priority(0,scheduling);

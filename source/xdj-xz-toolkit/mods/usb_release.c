@@ -1,5 +1,9 @@
 /* SPDX-License-Identifier: MIT */
 /* USB STOP with the mods running (usb_release.h). The core above the runtime marker runs on a PC. */
+#ifdef open
+#undef _FORTIFY_SOURCE
+#define _FORTIFY_SOURCE 0
+#endif
 #define _GNU_SOURCE
 #include "usb_release.h"
 #include <errno.h>
@@ -251,6 +255,13 @@ static int ours(const struct xz_ur_stop *s, const char *point) {
  for (int i = 0; i < s->count; i++) if (!strcmp(s->ours[i], point)) return 1;
  return 0;
 }
+/* A place this stop unmounted is mounted again: the stop is over and a stick was plugged in since. */
+static int came_back(const struct xz_ur_stop *s, const struct xz_ur_env *e, int slot) {
+ struct xz_ur_mount m[XZ_UR_MOUNTS];
+ int n = s->count ? e->mounts(e->ctx, slot, m, XZ_UR_MOUNTS) : 0;
+ for (int i = 0; i < n; i++) if (ours(s, m[i].point)) return 1;
+ return 0;
+}
 static void mark(struct xz_ur_stop *s, const struct xz_ur_env *e, const char *point) {
  if (!ours(s, point) && s->count < XZ_UR_MOUNTS) snprintf(s->ours[s->count++], XZ_UR_POINT, "%s", point);
  e->gone(e->ctx, point);
@@ -297,13 +308,12 @@ int xz_ur_unmount(struct xz_ur_wrapper *w, const struct xz_ur_env *e, const char
  if (!w || !slot) return e->umount2(e->ctx, target, flags);
  struct xz_ur_stop *s = &w->stop[slot - 1];
  struct xz_ur_mount m[XZ_UR_MOUNTS];
- int n = e->mounts(e->ctx, slot, m, XZ_UR_MOUNTS), target_mounted = 0;
- for (int i = 0; i < n; i++) if (!strcmp(m[i].point, target)) target_mounted = 1;
+ int n = e->mounts(e->ctx, slot, m, XZ_UR_MOUNTS);
  uint32_t now = e->now_ms(e->ctx);
- /* Start a fresh stop if none is active, the 60 s hide window expired, or a new stick/remounted partition on this
-    port is stopped again within 60 s (whereas queued sibling calls in the same stop see target_mounted == 0). */
+ /* Requests of one stop come together (stock's lazy one after ten seconds); a plain request for a stick that came
+    back under the same name or a new stick inserted after a clean stop is the next USB STOP. */
  if (!s->active || now - s->at_ms > XZ_UR_HIDE_MS ||
-     (!(flags & MNT_DETACH) && ((ours(s, target) && target_mounted) || (s->clean && n > 0)))) {
+     (!(flags & MNT_DETACH) && (came_back(s, e, slot) || (s->clean && n > 0)))) {
   memset(s, 0, sizeof *s);
   s->active = 1; s->at_ms = now; s->clean = 1;
   e->begin(e->ctx, slot);
@@ -725,10 +735,11 @@ int xz_usb_release_mounted(const char *point) {
  return found;
 }
 
+/* Pulls reported lately, under hide_lock. Both reporters see the same pull a moment apart: the second one has nothing to
+   add. A stick that was mounted again since (xz_usb_release_hidden) can be pulled again: that is another pull. */
+static struct { char stick[XZ_UR_POINT]; uint32_t at_ms; } last[4];
+static unsigned next;
 void xz_usb_release_stick_gone(int slot, const char *mount, int from_stock) {
- /* Both reporters see the same pull a moment apart: the second one has nothing to add. */
- static struct { char stick[XZ_UR_POINT]; uint32_t at_ms; } last[4];
- static unsigned next;
  char stick[XZ_UR_POINT];
  if (xz_ur_stick_of(mount, stick) != slot) {
   if (from_stock) xz_usb_release_begin(slot); /* stock let go of a stick it cannot name: the port, as before */
@@ -784,6 +795,7 @@ int xz_usb_release_hidden(const char *point, unsigned long mount_id, unsigned lo
  unsigned minor = (unsigned)((dev & 0xffu) | ((dev >> 12) & ~0xffu));
  pthread_mutex_lock(&hide_lock);
  int hidden = xz_ur_hidden(&hidden_set, mono_ms(), point, mount_id, major, minor);
+ for (int i = 0; i < 4 && !hidden; i++) if (last[i].stick[0] && xz_usb_on_stick(point, last[i].stick)) last[i].stick[0] = 0;
  pthread_mutex_unlock(&hide_lock);
  return hidden;
 }
