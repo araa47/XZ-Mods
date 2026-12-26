@@ -20,7 +20,7 @@ static int (*fixture_memory)(uint32_t address,void *out,size_t n);
 int xz_read_memory(uint32_t address,void *out,size_t n){return fixture_memory?fixture_memory(address,out,n):-1;}
 int xz126_deck_source_read(xz126_read_fn r,void *c,uint32_t e,unsigned d,struct xz126_deck_source *s){(void)r;(void)c;(void)e;(void)d;(void)s;return -1;}
 int xz_wave_load_three_band(const char *path,struct xz_wave_load *out){(void)path;(void)out;return -1;}
-int xz_wave_load_stems(const char *path,struct xz_wave_load *out){(void)path;(void)out;return -1;}
+int xz_wave_load_stems_with(const char *path,struct xz_wave_load *out,int (*cancelled)(void *),void *context){(void)cancelled;(void)context;(void)path;(void)out;return -1;}
 void xz_wave_load_free(struct xz_wave_load *out){memset(out,0,sizeof *out);}
 uint32_t xz_wave_normalization(const uint8_t *b,uint32_t c,unsigned k){(void)b;(void)c;(void)k;return 765;}
 uint32_t xz_wave_normalization_masked(const uint8_t *b,uint32_t c,unsigned k,const uint8_t *d,uint32_t n,uint32_t w){(void)b;(void)c;(void)k;(void)d;(void)n;(void)w;return 765;}

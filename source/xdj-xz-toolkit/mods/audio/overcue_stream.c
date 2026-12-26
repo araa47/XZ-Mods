@@ -1829,8 +1829,8 @@ static struct xz_oc_stream *stream_open_kind(const char *path,uint32_t rate,int 
     if(xz_oc_open_with(path,&s->assets,error,capacity,&options)){
         char declared[4096];
         if(cancelled&&cancelled(context)){free(s);return NULL;}
-        if(owned_media>=0||!xz_oc_bundle(path,declared,sizeof(declared))){free(s);return NULL;}
-        s->foreign=xz_foreign_open(path,error,capacity);if(!s->foreign){free(s);return NULL;}
+        if(owned_media>=0||!xz_oc_bundle_with(path,declared,sizeof(declared),&options)||(cancelled&&cancelled(context))){free(s);return NULL;}
+        s->foreign=xz_foreign_open_with(path,error,capacity,&options);if(!s->foreign){free(s);return NULL;}
     }
     s->role_count=s->foreign?xz_foreign_stem_count(s->foreign):3;
     s->source_rate=s->foreign?xz_foreign_rate(s->foreign):s->assets.sample_rate;
@@ -1858,10 +1858,11 @@ static struct xz_oc_stream *stream_open_kind(const char *path,uint32_t rate,int 
 static struct xz_oc_stream *stream_open_once(const char *path,uint32_t rate,char *error,size_t capacity,enum open_failure *failure,int (*cancelled)(void *),void *context){
     return stream_open_kind(path,rate,-1,0,error,capacity,failure,cancelled,context);
 }
-struct xz_oc_stream *xz_oc_stream_open_owned(const char *path,uint32_t rate,uint64_t deck_frames,int media,char *error,size_t capacity){
+struct xz_oc_stream *xz_oc_stream_open_owned(const char *path,uint32_t rate,uint64_t deck_frames,int media,char *error,size_t capacity,
+                                              int (*cancelled)(void *),void *context){
     enum open_failure failure;
     if(media<0||!deck_frames){snprintf(error,capacity,"Unsupported deck reader");return NULL;}
-    return stream_open_kind(path,rate,media,deck_frames,error,capacity,&failure,NULL,NULL);
+    return stream_open_kind(path,rate,media,deck_frames,error,capacity,&failure,cancelled,context);
 }
 struct xz_oc_stream *xz_oc_stream_open(const char *path,uint32_t rate,char *error,size_t capacity){
     enum open_failure failure;return stream_open_once(path,rate,error,capacity,&failure,NULL,NULL);

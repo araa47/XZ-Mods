@@ -82,7 +82,8 @@ struct xz_extra_order *xz_extra_order_create(int source,uint64_t media_generatio
                                              uint32_t count,uint8_t track_kind){
  (void)source;(void)media_generation;(void)ids;(void)kinds;(void)count;(void)track_kind;return NULL;
 }
-int xz_oc_bundle(const char *source,char *folder,size_t capacity){(void)source;(void)folder;(void)capacity;return -1;}
+struct xz_oc_open_options;
+int xz_oc_bundle_with(const char *source,char *folder,size_t capacity, const struct xz_oc_open_options *options) { (void)options;(void)source;(void)folder;(void)capacity;return -1;}
 uint32_t xz_extra_decks_revision(void){return 0;}
 uint32_t xz_extra_decks_control_revision(void){return 0;}
 
