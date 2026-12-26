@@ -3,6 +3,7 @@
 #define _POSIX_C_SOURCE 200809L
 #include "stem_media.h"
 #include "../xz_cloexec.h"
+#include "../xz_mutex.h"
 #include <limits.h>
 #include <fcntl.h>
 #include <sys/stat.h>
@@ -44,8 +45,8 @@ struct xz_stem_media {
     struct xz_media_identity source; /* the file at open; zero when unknown */
     uint64_t source_at; /* file offset after the decoder's last read, plus one; 0 before the first */
     /* Approximately 100 ms between seek points, at most 192 KiB per decoder. */
-    drmp3_seek_point *seek_points;
-    int seek_borrowed; /* seek_points belongs to an xz_media_index */
+    drmp3_seek_point *seek_points; /* index's */
+    struct xz_media_index *index;  /* MP3: what the scan of the file learned, shared with every reader of the same file */
     /* MP3 and AAC: fixed source-PCM tiles, at most 512 KiB. */
     float *pcm_cache;
     uint64_t cache_first[MP3_CACHE_TILES];
@@ -139,6 +140,54 @@ int xz_stem_media_replace_file(struct xz_stem_media *m, const struct xz_media_id
 #endif
 }
 
+/* What an open learns by reading the whole file. Immutable once made, and counted: an MP3's belongs to every reader
+   of that file on that timeline together, whoever scanned it, and to whoever asked for it (xz_stem_media_index). */
+struct xz_media_index {
+    struct xz_media_index *next; /* the list of MP3 indexes, under index_lock */
+    unsigned holders;            /* atomic */
+    int listed, untrimmed;
+    struct xz_media_identity source;
+    int mp3, aac;
+    uint64_t frames;
+    uint32_t points, aac_units, asc_len;
+    unsigned char asc[64];
+    uint32_t *aac_offset;
+    uint16_t *aac_bytes;
+    drmp3_seek_point *point;
+};
+/* A few pointer steps are all that is done under it. Never taken on a real-time thread in ordinary use: opening and
+   closing a reader both ask the stick. */
+static pthread_mutex_t index_lock = XZ_MUTEX_INITIALIZER;
+static struct xz_media_index *index_list;
+static struct xz_media_index *index_hold(struct xz_media_index *x) {
+    if (x) __atomic_add_fetch(&x->holders, 1, __ATOMIC_RELAXED);
+    return x;
+}
+void xz_media_index_free(struct xz_media_index *x) {
+    if (!x) return;
+    /* Under the lock, so that index_find never takes one whose last holder has just gone. */
+    pthread_mutex_lock(&index_lock);
+    int last = !__atomic_sub_fetch(&x->holders, 1, __ATOMIC_ACQ_REL);
+    if (last && x->listed)
+        for (struct xz_media_index **at = &index_list; *at; at = &(*at)->next) if (*at == x) { *at = x->next; break; }
+    pthread_mutex_unlock(&index_lock);
+    if (!last) return;
+    free(x->aac_offset);
+    free(x->aac_bytes);
+    free(x->point);
+    free(x);
+}
+/* The index some reader or holder still has of this very file on this timeline, held for the caller, or NULL. */
+static struct xz_media_index *index_find(const struct xz_media_identity *source, int untrimmed) {
+    struct xz_media_index *x;
+    if (!source->bytes) return NULL;
+    pthread_mutex_lock(&index_lock);
+    for (x = index_list; x; x = x->next) if (x->untrimmed == untrimmed && xz_media_same(&x->source, source)) break;
+    index_hold(x);
+    pthread_mutex_unlock(&index_lock);
+    return x;
+}
+
 void xz_stem_media_close(struct xz_stem_media *m) {
     if (!m) return;
     switch (m->kind) {
@@ -151,7 +200,7 @@ void xz_stem_media_close(struct xz_stem_media *m) {
     }
     if (m->file) fclose(m->file);
     free(m->pcm_cache);
-    if (!m->seek_borrowed) free(m->seek_points);
+    xz_media_index_free(m->index);
     free(m);
 }
 void xz_stem_media_dispose_push(struct xz_stem_media **head, struct xz_stem_media *m) {
@@ -219,31 +268,14 @@ static int raw_adts(FILE *f, const unsigned char *magic) {
     }
     return sync[0] == 255 && (sync[1] & 0xf6) == 0xf0;
 }
-/* What an open learns by reading the whole file. Immutable once made; the seek table follows the struct. */
-struct xz_media_index {
-    struct xz_media_identity source;
-    int mp3, aac;
-    uint64_t frames;
-    uint32_t points, aac_units, asc_len;
-    unsigned char asc[64];
-    uint32_t *aac_offset;
-    uint16_t *aac_bytes;
-    drmp3_seek_point point[];
-};
 struct xz_media_index *xz_stem_media_index(const struct xz_stem_media *m) {
     if (!m || !m->source.bytes) return NULL;
-    uint32_t points = 0;
-    if (m->kind == MEDIA_MP3) {
-        /* Without its table every open would scan the file, and every seek would decode up to its target. */
-        if (!m->seek_points || !(points = m->decoder.mp3.seekPointCount)) return NULL;
-    } else if (m->kind == MEDIA_AAC) {
-        if (!m->decoder.aac || !m->decoder.aac->units || !m->decoder.aac->asc_len) return NULL;
-    }
-    struct xz_media_index *x = calloc(1, sizeof(*x) + points * sizeof(x->point[0]));
+    /* Without its table (no index) every open would scan the file, and every seek would decode up to its target. */
+    if (m->kind == MEDIA_MP3) return index_hold(m->index);
+    if (m->kind == MEDIA_AAC && (!m->decoder.aac || !m->decoder.aac->units || !m->decoder.aac->asc_len)) return NULL;
+    struct xz_media_index *x = calloc(1, sizeof(*x));
     if (!x) return NULL;
-    x->source = m->source; x->mp3 = m->kind == MEDIA_MP3; x->aac = m->kind == MEDIA_AAC;
-    x->frames = m->frames; x->points = points;
-    if (points) memcpy(x->point, m->seek_points, points * sizeof(x->point[0]));
+    x->holders = 1; x->source = m->source; x->aac = m->kind == MEDIA_AAC; x->frames = m->frames;
     if (x->aac) {
         const struct xz_aac *a = m->decoder.aac;
         x->aac_units = a->units; x->asc_len = a->asc_len;
@@ -256,11 +288,34 @@ struct xz_media_index *xz_stem_media_index(const struct xz_stem_media *m) {
     }
     return x;
 }
-void xz_media_index_free(struct xz_media_index *x) {
-    if (!x) return;
-    free(x->aac_offset);
-    free(x->aac_bytes);
-    free(x);
+/* The length and the seek table of an MP3 nobody has open, from one pass over the file. It took two passes for a file
+   whose Xing/Info tag states its length and three for any other, and the stem alignment then opened the same file and
+   did it all again: at the stick's 2.7 MB/s the stems of a three-minute MP3 came about 5 s later than a FLAC's.
+   0: the file has no length. The decoder is at the start of the stream after it. */
+static int mp3_index(struct xz_stem_media *m, int untrimmed) {
+    drmp3 *mp3 = &m->decoder.mp3;
+    drmp3_scan_result scan;
+    int scanned = drmp3_scan(mp3, &scan);
+    /* A length in the tag is taken from there, without its delay and padding; it reads nothing. */
+    m->frames = scanned && mp3->totalPCMFrameCount == UINT64_MAX ? scan.pcmFrameCount : drmp3_get_pcm_frame_count(mp3);
+    uint64_t desired = m->frames / (m->rate / 10u);
+    uint32_t count = desired > 8192u ? 8192u : desired < 2048u ? 2048u : (uint32_t)desired;
+    drmp3_seek_point *points = calloc(count, sizeof(*points));
+    struct xz_media_index *x = points ? calloc(1, sizeof(*x)) : NULL;
+    if (x && (scanned ? drmp3_scan_seek_points(&scan, mp3->streamStartOffset, &count, points) :
+                        drmp3_calculate_seek_points(mp3, &count, points))) {
+        x->holders = 1; x->source = m->source; x->mp3 = 1; x->untrimmed = untrimmed;
+        x->frames = m->frames; x->points = count; x->point = points;
+        drmp3_bind_seek_table(mp3, count, points);
+        m->index = x; m->seek_points = points;
+        if (x->source.bytes && m->frames && !ferror(m->file)) { /* a scan the stick cut short is nobody else's */
+            pthread_mutex_lock(&index_lock);
+            x->listed = 1; x->next = index_list; index_list = x;
+            pthread_mutex_unlock(&index_lock);
+        }
+    } else { free(x); free(points); }
+    if (scanned) drmp3_scan_free(&scan);
+    return m->frames != 0;
 }
 static struct xz_stem_media *media_open(const char *path, int untrimmed, struct xz_media_index *index, int *why) {
     unsigned char magic[8] = {0};
@@ -330,22 +385,23 @@ static struct xz_stem_media *media_open(const char *path, int untrimmed, struct 
         if (untrimmed == XZ_STEM_MEDIA_STOCK_GRID && (m->decoder.mp3.isVBR || m->decoder.mp3.isCBR))
             m->lead = m->decoder.mp3.sampleRate >= 32000 ? 1152u : 576u;
         m->rate = m->decoder.mp3.sampleRate; channels = m->decoder.mp3.channels;
-        if (index) {
-            if (!index->mp3 || !drmp3_bind_seek_table(&m->decoder.mp3, index->points, index->point)) {
+        struct xz_media_index *known = index ? index_hold(index) : index_find(&m->source, untrimmed);
+        if (known) {
+            m->index = known;
+            if (!known->mp3 || !drmp3_bind_seek_table(&m->decoder.mp3, known->points, known->point)) {
                 xz_stem_media_close(m); return NULL;
             }
-            m->frames = index->frames; m->seek_points = index->point; m->seek_borrowed = 1;
+            m->frames = known->frames; m->seek_points = known->point;
+        }
+        if (index) {
             m->position = UINT64_MAX; /* the first read seeks, as the scan's rewind does */
             m->cache_attempted = 1; /* reads whole tiles once: a PCM tile cache would only cost its 512 KiB */
         } else {
-            m->frames = drmp3_get_pcm_frame_count(&m->decoder.mp3);
-            uint64_t desired = m->frames / (m->rate / 10u);
-            uint32_t count = desired > 8192u ? 8192u : desired < 2048u ? 2048u : (uint32_t)desired;
-            m->seek_points = calloc(count, sizeof(*m->seek_points));
-            if (m->seek_points && drmp3_calculate_seek_points(&m->decoder.mp3, &count, m->seek_points))
-                drmp3_bind_seek_table(&m->decoder.mp3, count, m->seek_points);
-            else { free(m->seek_points); m->seek_points = NULL; }
-            if (!drmp3_seek_to_pcm_frame(&m->decoder.mp3, 0)) { xz_stem_media_close(m); return NULL; }
+            /* What the checks below refuse is not scanned first. */
+            if (channels != 2 || m->rate < 32000 || m->rate > 96000 || (!known && !mp3_index(m, untrimmed)) ||
+                !drmp3_seek_to_pcm_frame(&m->decoder.mp3, 0)) {
+                xz_stem_media_close(m); return NULL;
+            }
             allocate_cache(m);
         }
     } else { fclose(f); free(m); return NULL; }
