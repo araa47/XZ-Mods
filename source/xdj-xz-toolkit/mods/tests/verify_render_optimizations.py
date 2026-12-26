@@ -9,7 +9,7 @@ Verifies (using only stdlib Python + zig, plus build.check_float_object when pye
 2. All 7 non-wave MODERN shell TUs compile with 0 float helpers on ARM32 (and -mgeneral-regs-only on x86_64/aarch64);
 3. ARM32 hot-loop codegen has 0 dmb barriers and 0 software divides in shell_wave.c column renderers, 0 software
    divides in layered_wave.c (xz_layered_heights / xz_layered_span_pixels), <= 2 32-bit div setup calls (0 64-bit)
-   in shell_browse.c render_preview_cell, and 0 float/64-bit divide helpers in classic_mixer_runtime.c clock projection;
+   in shell_browse.c render_preview_cell, and 0 float/64-bit divide helpers in classic_mixer_runtime.c;
 4. test_render_optimizations.c passes 100% pixel-parity & mprotect(PROT_NONE) no-rescan checks under UBSan/ASan.
 """
 from pathlib import Path
@@ -270,17 +270,12 @@ def check_arm_hotloop_codegen(zig, tmp):
     if div_calls > 2:
         raise RuntimeError(f'shell_browse.c:render_preview_cell has {div_calls} 32-bit div calls (expected <= 2 row setup)')
 
-    # 4. classic_mixer_runtime.c: native_clock_step & native_projected_ms use 32-bit reciprocal mul, 0 float/64-bit div.
+    # 4. classic_mixer_runtime.c, drawn from on every picture: no float or 64-bit division anywhere in it.
     cmr_s = tmp / 'classic_mixer_runtime.s'
     subprocess.run([*arm_asm_base, str(MODS / 'ui/classic_mixer_runtime.c'), '-o', str(cmr_s)], check=True)
-    cmr_asm = cmr_s.read_text(encoding='utf-8')
-    for fn in ('native_clock_step', 'native_projected_ms'):
-        body = extract_arm_fn_asm(cmr_asm, fn)
-        if not body:
-            raise RuntimeError(f'classic_mixer_runtime.c:{fn} missing from assembly')
-        for helper in ('__aeabi_uldivmod', '__aeabi_ldivmod', '__aeabi_f', '__aeabi_d'):
-            if helper in body:
-                raise RuntimeError(f'classic_mixer_runtime.c:{fn} calls forbidden helper matching {helper}')
+    calls = re.findall(r'\bb[lx]*\s+(__aeabi_(?:uldivmod|ldivmod|[fd]\w+))', cmr_s.read_text(encoding='utf-8'))
+    if calls:
+        raise RuntimeError(f'classic_mixer_runtime.c calls forbidden helpers {sorted(set(calls))}')
 
     print('PASS ARM32 hot-loop codegen gate: 0 wave dmb barriers, 0 column/layered divides, incremental preview step')
 
