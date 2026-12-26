@@ -660,6 +660,7 @@ static void map_deck(struct xz_shell_deck *d, const struct xz_extra_deck *s, con
  }
  if(EK(TOTAL)){d->total_ms=s->total_ms;d->known|=SK(TOTAL);}
  if(EK(PLAYING)){d->playing=!!s->playing;d->known|=SK(PLAYING);}
+ d->held_playing=!!s->held_playing;
  d->needle_locked=s->held_playing&&!s->platter_contact;
  if(EK(MEMORY_CUES)){
   _Static_assert(XZ_EXTRA_MEMORY_CUES==XZ_SHELL_MEMORY_CUES,"cue model capacity");
@@ -787,6 +788,7 @@ enum xz_shrt_extra_route xz_shrt_extra_action(const struct xz_shell_model *m, co
  if((a->kind==XZ_SHELL_ACT_STEM_MUTE||a->kind==XZ_SHELL_ACT_STEM_GAIN||a->kind==XZ_SHELL_ACT_STEM_BYPASS)&&
     (caps&XZ_SHELL_CAP_STEM_MUTE)&&(m->deck[a->deck].known&XZ_SHELL_KNOWN(XZ_SHELL_F_STEM_MUTE)))return XZ_SHRT_EXTRA_NONE;
  if(a->kind==XZ_SHELL_ACT_LOAD&&(caps&XZ_SHELL_CAP_LOAD)&&a->id>0&&(browse_slot>=0&&browse_slot<XZ_EXTRA_MAX_SOURCES)){
+  if(xz_shell_deck_load_locked(m,a->deck))return XZ_SHRT_EXTRA_REFUSE;
   e->kind=XZ_EXTRA_IN_LOAD;e->load.source=browse_slot+1;e->load.track_id=(uint32_t)a->id;
   return XZ_SHRT_EXTRA_INPUT;
  }

@@ -291,16 +291,23 @@ int xz_ur_unmount(struct xz_ur_wrapper *w, const struct xz_ur_env *e, const char
  int slot = target ? xz_ur_slot_of(target) : 0;
  if (!w || !slot) return e->umount2(e->ctx, target, flags);
  struct xz_ur_stop *s = &w->stop[slot - 1];
+ struct xz_ur_mount m[XZ_UR_MOUNTS];
+ int n = e->mounts(e->ctx, slot, m, XZ_UR_MOUNTS), target_mounted = 0;
+ for (int i = 0; i < n; i++) if (!strcmp(m[i].point, target)) target_mounted = 1;
  uint32_t now = e->now_ms(e->ctx);
- if (!s->active || now - s->at_ms > XZ_UR_HIDE_MS) {
+ /* Start a fresh stop if none is active, the 60 s hide window expired, or a new stick/remounted partition on this
+    port is stopped again within 60 s (whereas queued sibling calls in the same stop see target_mounted == 0). */
+ if (!s->active || now - s->at_ms > XZ_UR_HIDE_MS ||
+     (!(flags & MNT_DETACH) && ((ours(s, target) && target_mounted) || (s->clean && n > 0)))) {
   memset(s, 0, sizeof *s);
   s->active = 1; s->at_ms = now; s->clean = 1;
   e->begin(e->ctx, slot);
+  n = e->mounts(e->ctx, slot, m, XZ_UR_MOUNTS);
  }
  /* DECK 3/4 and the stem streams let go on their own threads: give them up to XZ_UR_ANSWER_MS, once per stop. */
  if (!s->settled) {
   s->settled = 1;
-  if (e->settle) { e->settle(e->ctx, slot); now = e->now_ms(e->ctx); } /* the busy retry still gets its full time */
+  if (e->settle) { e->settle(e->ctx, slot); now = e->now_ms(e->ctx); n = e->mounts(e->ctx, slot, m, XZ_UR_MOUNTS); } /* the busy retry still gets its full time */
  }
  if (flags & MNT_DETACH) {
   if (ours(s, target)) return 0;
@@ -308,13 +315,15 @@ int xz_ur_unmount(struct xz_ur_wrapper *w, const struct xz_ur_env *e, const char
   e->sync(e->ctx);
   int rc = e->umount2(e->ctx, target, flags);
   say(e, "USB_RELEASE: lazy unmount of %s: result %d, loops released %d", target, rc, loops);
-  if (!rc) mark(s, e, target);
+  if (!rc) {
+   mark(s, e, target);
+   int left = e->mounts(e->ctx, slot, m, XZ_UR_MOUNTS);
+   s->clean = left == 0;
+  }
   return rc;
  }
  if (ours(s, target)) return s->clean ? 0 : -EBUSY;
  /* Every partition of the slot, the requested one last: stock reports the stick stopped on the first success. */
- struct xz_ur_mount m[XZ_UR_MOUNTS];
- int n = e->mounts(e->ctx, slot, m, XZ_UR_MOUNTS);
  if (n < 0) n = 0;
  e->sync(e->ctx);
  uint32_t deadline = now + XZ_UR_RETRY_MS;
@@ -533,6 +542,95 @@ static int env_notice(void *ctx, int slot, const char *text) {
 static const struct xz_ur_env player_env = {(void *)&player_env, raw_umount2, env_mounts, env_now, env_sleep, env_sync,
                                             env_release_loops, env_holders, log_line, env_begin, env_gone, env_settle};
 
+/* Background detached-mount reaper: when a stick is pulled without USB STOP, udev's single umount fails with EBUSY
+   if rbp, mount.exfat-fuse or Deck 3/4 still had a descriptor open, leaving dead VFS/FUSE mounts forever. After
+   holders settle, reap only mounts whose /sys/block device is detached so newly inserted sticks are untouched. */
+struct reap_job { int slot, from_stock; char stick[XZ_UR_POINT]; };
+static pthread_mutex_t reap_lock = XZ_MUTEX_INITIALIZER;
+static struct reap_job reap_jobs[16];
+static unsigned reap_head, reap_count;
+static int reap_running;
+
+static void reap_one_job(const struct reap_job *job) {
+ xz_ur_board_settle(&board, &player_env, job->slot);
+ struct xz_ur_mount m[XZ_UR_MOUNTS];
+ int n = mounts_now(job->slot, m, XZ_UR_MOUNTS);
+ for (int i = 0; i < n; i++) {
+  if (job->stick[0] && !xz_usb_on_stick(m[i].point, job->stick)) continue;
+  if (xz_ur_source_attached("/sys/block", m[i].source)) continue;
+  env_release_loops(NULL, m[i].point);
+  uint32_t start = mono_ms();
+  int rc = -EBUSY, lazy = 0;
+  for (;;) {
+   if (xz_ur_source_attached("/sys/block", m[i].source)) { rc = -EBUSY; break; }
+   rc = raw_umount2(NULL, m[i].point, 0);
+   if (!rc || rc != -EBUSY || (int32_t)(mono_ms() - (start + 600u)) >= 0) break;
+   env_sleep(NULL, XZ_UR_STEP_MS);
+  }
+  if (rc == -EBUSY && !xz_ur_source_attached("/sys/block", m[i].source)) {
+   rc = raw_umount2(NULL, m[i].point, MNT_DETACH);
+   if (!rc) { lazy = 1; count(&totals.detached); }
+  }
+  if (!rc) {
+   env_gone(NULL, m[i].point);
+   if (!job->from_stock) {
+    char text[XZ_UR_POINT + 8];
+    snprintf(text, sizeof text, "umount %s", m[i].point);
+    (void)env_notice(NULL, job->slot, text);
+   }
+   char line[256];
+   snprintf(line, sizeof line, "USB_RELEASE: reaped dead mount %.160s (%s)", m[i].point, lazy ? "lazy" : "clean");
+   xz_log(line);
+  }
+ }
+}
+
+static void *reap_worker(void *unused) {
+ (void)unused;
+ for (;;) {
+  pthread_mutex_lock(&reap_lock);
+  if (!reap_count) {
+   reap_running = 0;
+   pthread_mutex_unlock(&reap_lock);
+   return NULL;
+  }
+  struct reap_job job = reap_jobs[reap_head];
+  reap_head = (reap_head + 1u) % 16u;
+  reap_count--;
+  pthread_mutex_unlock(&reap_lock);
+  reap_one_job(&job);
+ }
+}
+
+static void reap_enqueue(int slot, const char *stick, int from_stock) {
+ pthread_mutex_lock(&reap_lock);
+ for (unsigned k = 0; k < reap_count; k++) {
+  struct reap_job *existing = &reap_jobs[(reap_head + k) % 16u];
+  if (existing->slot == slot && !strcmp(existing->stick, stick ? stick : "")) {
+   pthread_mutex_unlock(&reap_lock);
+   return;
+  }
+ }
+ if (reap_count < 16u) {
+  struct reap_job *dst = &reap_jobs[(reap_head + reap_count++) % 16u];
+  dst->slot = slot;
+  dst->from_stock = from_stock;
+  snprintf(dst->stick, sizeof dst->stick, "%s", stick ? stick : "");
+ }
+ int need_thread = !reap_running && reap_count > 0;
+ if (need_thread) reap_running = 1;
+ pthread_mutex_unlock(&reap_lock);
+ if (need_thread) {
+  pthread_t t;
+  if (!pthread_create(&t, NULL, reap_worker, NULL)) pthread_detach(t);
+  else {
+   pthread_mutex_lock(&reap_lock);
+   reap_running = 0;
+   pthread_mutex_unlock(&reap_lock);
+  }
+ }
+}
+
 int xz_usb_release_holder(const char *name, xz_ur_ask ask, void *ctx) {
  pthread_mutex_lock(&board_lock);
  int id = xz_ur_board_add(&board, name, ask, ctx);
@@ -566,6 +664,9 @@ void xz_usb_release_begin(int slot) {
  int recent = !n && board.slot[slot - 1].stop && now - board.slot[slot - 1].at_ms < 2000u;
  if (!seen && !recent) xz_ur_board_ask(&board, slot, now);
  pthread_mutex_unlock(&board_lock);
+ for (int i = 0; i < n; i++) {
+  if (!xz_ur_source_attached("/sys/block", m[i].source)) { reap_enqueue(slot, "", 1); break; }
+ }
 }
 
 enum xz_ur_part xz_usb_release_part(int slot, char out[XZ_UR_POINT]) {
@@ -635,6 +736,7 @@ void xz_usb_release_stick_gone(int slot, const char *mount, int from_stock) {
           from_stock ? " (the stock player worked from it)" : "", hidden, slot);
  xz_log(line);
  ask_stick(slot, from_stock ? XZ_UR_PART_STICK : XZ_UR_PART_OTHER, stick);
+ reap_enqueue(slot, stick, from_stock);
 }
 
 int xz_usb_release_eject(const char *mount) {
