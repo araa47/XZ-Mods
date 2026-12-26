@@ -176,6 +176,7 @@ static int file_hash(const char *path,unsigned char sum[32],const struct xz_oc_o
         hash_cache_lookup(path, &st, sum))
         return 1;
 #endif
+    if(hash_cancelled(o))return 0;
     FILE *f=fopen(path,XZ_FOPEN_READ_CLOEXEC);
     if(!f){
 #if defined(__linux__)
@@ -218,6 +219,9 @@ static int file_hash(const char *path,unsigned char sum[32],const struct xz_oc_o
     else hash_cache_evict_path(path);
 #endif
     return 1;
+}
+int xz_oc_file_hash(const char *path,unsigned char sum[32],const struct xz_oc_open_options *options) {
+    return path?file_hash(path,sum,options):0;
 }
 static int file_hash_matches(const char *path,const char *expected,const struct xz_oc_open_options *o) {
     unsigned char sum[32];return file_hash(path,sum,o)&&digest_matches(sum,expected);
@@ -1183,14 +1187,15 @@ int xz_oc_open_with(const char *source,struct xz_oc_assets *a,char *error,size_t
 done:
     oc_index_release(index);document_close(&manifest);if(rc)xz_oc_close(a);return rc;
 }
-int xz_oc_bundle(const char *source,char *folder,size_t capacity){
+int xz_oc_bundle(const char *source,char *folder,size_t capacity){return xz_oc_bundle_with(source,folder,capacity,NULL);}
+int xz_oc_bundle_with(const char *source,char *folder,size_t capacity,const struct xz_oc_open_options *options){
     struct oc_index *index=NULL;char path[4096],root[4096],track[4096],bundle[17]="";int rc=-1;
     if(!source||!folder||strlen(source)>=sizeof(root))return -1;
     strcpy(root,source);for(char *p=root;*p;p++)if(*p=='\\')*p='/';
     char *relative=strstr(root,"/Contents/");if(!relative)return -1;strcpy(track,relative);*relative=0;
     if(path_join(path,root,"CDJMODS/index.json")||!(index=oc_index_acquire(path)))goto done;
     if(!index->schema_ok)goto done;
-    if(oc_index_source_entry(index,track,source,bundle,NULL,NULL)<0)goto done;
+    if(oc_index_source_entry(index,track,source,bundle,options,NULL)<0)goto done;
     if(bundle[0]&&snprintf(folder,capacity,"%s/CDJMODS/stems/%s",root,bundle)<(int)capacity)rc=0;
 done:
     oc_index_release(index);return rc;

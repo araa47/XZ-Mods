@@ -27,7 +27,7 @@ void xz_pc_wave_state(void){}
 int xz_pc_wave_native_stamp(unsigned s,struct xz_pc_wave_stamp *out){(void)s;(void)out;return 0;}
 int xz_pc_wave_load(unsigned a,struct xz_wave_load *b,unsigned *c,uint32_t *d,uint32_t *e){(void)a;(void)b;(void)c;(void)d;(void)e;return -1;}
 int xz_pc_wave_current(unsigned a,unsigned b,uint32_t c,uint32_t d,uint32_t e){(void)a;(void)b;(void)c;(void)d;(void)e;return 0;}
-int xz_wave_load_stems(const char *p,struct xz_wave_load *out){(void)p;(void)out;return -1;}
+int xz_wave_load_stems_with(const char *p,struct xz_wave_load *out,int (*cancelled)(void *),void *context){(void)cancelled;(void)context;(void)p;(void)out;return -1;}
 int xz_wave_load_three_band(const char *p,struct xz_wave_load *out){(void)p;(void)out;return -1;}
 uint32_t xz_wave_normalization(const uint8_t *b,uint32_t n,unsigned k){(void)b;(void)n;(void)k;return 1;}
 uint32_t xz_wave_normalization_masked(const uint8_t *b,uint32_t n,unsigned k,const uint8_t *d,uint32_t c,uint32_t s){
