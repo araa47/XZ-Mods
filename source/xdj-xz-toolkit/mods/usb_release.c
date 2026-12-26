@@ -31,6 +31,10 @@ int xz_ur_source_attached(const char *sysblock, const char *source) {
                        snprintf(node, sizeof node, "%s/%s/%s", sysblock, disk, source + 5);
  return len > 0 && (size_t)len < sizeof node && !stat(node, &st);
 }
+int xz_ur_all_pulled(const char *sysblock, const struct xz_ur_mount *mounts, int count) {
+ for (int i = 0; i < count; i++) if (xz_ur_source_attached(sysblock, mounts[i].source)) return 0;
+ return count >= 0;
+}
 
 int xz_ur_slot_of(const char *point) {
  static const char media[] = "/media/usb";
@@ -192,6 +196,7 @@ uint32_t xz_ur_board_ask_stick(struct xz_ur_board *b, int slot, enum xz_ur_part 
   __atomic_store_n(&a->asked[h], n, __ATOMIC_RELEASE);
   __atomic_add_fetch(&a->waiting[h], (int)n, __ATOMIC_ACQ_REL);
  }
+ b->pulled = 0;
  return stop;
 }
 
@@ -544,7 +549,7 @@ void xz_usb_release_answer(int holder, int slot, uint32_t stop) { xz_ur_board_an
 void xz_usb_release_begin(int slot) {
  if (slot != 1 && slot != 2) return;
  struct xz_ur_mount m[XZ_UR_MOUNTS];
- int n = mounts_now(slot, m, XZ_UR_MOUNTS);
+ int n = mounts_now(slot, m, XZ_UR_MOUNTS), pulled = xz_ur_all_pulled("/sys/block", m, n);
  if (n < 0) n = 0;
  uint32_t now = mono_ms();
  pthread_mutex_lock(&hide_lock);
@@ -555,7 +560,8 @@ void xz_usb_release_begin(int slot) {
  pthread_mutex_unlock(&hide_lock);
  count(&totals.begun);
  char line[160];
- snprintf(line, sizeof line, "USB_RELEASE: USB STOP on slot %d: %d partition(s) hidden from the mods", slot, n);
+ snprintf(line, sizeof line, "USB_RELEASE: %s on slot %d: %d partition(s) hidden from the mods",
+          pulled ? "every stick pulled" : "USB STOP", slot, n);
  xz_log(line);
  if (xz_shell_runtime_usb_pulled) xz_shell_runtime_usb_pulled(slot, 0); /* every stick of the port goes: none takes over */
  if (xz_shell_runtime_usb_stopping) xz_shell_runtime_usb_stopping(slot);
@@ -564,7 +570,7 @@ void xz_usb_release_begin(int slot) {
     pulled stick may have no mount left to compare: it is asked again unless asked moments ago. */
  pthread_mutex_lock(&board_lock);
  int recent = !n && board.slot[slot - 1].stop && now - board.slot[slot - 1].at_ms < 2000u;
- if (!seen && !recent) xz_ur_board_ask(&board, slot, now);
+ if (!seen && !recent) { board.pulled = pulled; xz_ur_board_ask(&board, slot, now); }
  pthread_mutex_unlock(&board_lock);
 }
 
@@ -573,6 +579,8 @@ enum xz_ur_part xz_usb_release_part(int slot, char out[XZ_UR_POINT]) {
  snprintf(out, XZ_UR_POINT, "%s", board.stick);
  return board.part;
 }
+
+int xz_usb_release_pulled(void) { return board.pulled; } /* as above */
 
 /* The mounts of one stick now, hidden from the mods. */
 static int hide_stick(int slot, const char *stick) {
@@ -591,9 +599,10 @@ static int stick_mounted(int slot, const char *stick) {
  for (int i = 0; i < n; i++) if (xz_usb_on_stick(m[i].point, stick) && xz_ur_source_attached("/sys/block", m[i].source)) return 1;
  return n < 0; /* unreadable: not seen gone */
 }
-static void ask_stick(int slot, enum xz_ur_part part, const char *stick) {
+static void ask_stick(int slot, enum xz_ur_part part, int pulled, const char *stick) {
  if (xz_shell_runtime_usb_stopping) xz_shell_runtime_usb_stopping(slot);
  pthread_mutex_lock(&board_lock);
+ board.pulled = pulled;
  xz_ur_board_ask_stick(&board, slot, part, stick, mono_ms());
  pthread_mutex_unlock(&board_lock);
 }
@@ -634,7 +643,7 @@ void xz_usb_release_stick_gone(int slot, const char *mount, int from_stock) {
  snprintf(line, sizeof line, "USB_RELEASE: %s was pulled%s; %d dead mount(s) hidden; other sticks on USB %d stay", stick,
           from_stock ? " (the stock player worked from it)" : "", hidden, slot);
  xz_log(line);
- ask_stick(slot, from_stock ? XZ_UR_PART_STICK : XZ_UR_PART_OTHER, stick);
+ ask_stick(slot, from_stock ? XZ_UR_PART_STICK : XZ_UR_PART_OTHER, 1, stick);
 }
 
 int xz_usb_release_eject(const char *mount) {
@@ -643,7 +652,7 @@ int xz_usb_release_eject(const char *mount) {
  if (!slot) return -EINVAL;
  if (!hide_stick(slot, stick)) return -ENOENT;
  count(&totals.begun);
- ask_stick(slot, XZ_UR_PART_OTHER, stick);
+ ask_stick(slot, XZ_UR_PART_OTHER, 0, stick);
  int rc = xz_ur_eject(&player_env, slot, stick, env_notice);
  if (rc) { /* what is still mounted is shown again */
   struct xz_ur_mount m[XZ_UR_MOUNTS];
