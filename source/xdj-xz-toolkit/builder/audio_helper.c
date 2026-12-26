@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT
  * Uses the pinned dr_libs in mods/audio/vendor; their licenses remain in headers. AAC is read by the player's own
  * mods/audio/aac_reader.h (MIT) and vendor/faad3 (LGPL-2.1-or-later, sources and COPYING in that folder).
- * This is a desktop helper, not XZ firmware. Output PCM is streamed in 4096 frames.
+ * This is a desktop helper, not XZ firmware. Output PCM is streamed in 65536 frames.
  *
  * inspect INPUT          -> JSON describing the decoded stream
  * convert INPUT NEW.wav  -> 16-bit stereo WAV at the source sample rate
@@ -67,6 +67,10 @@
 #define MAX_FRAMES_44100 ((UINT64_C(4096) * 131072 / 4) * 147 / 320)
 #define MIN_RATE 8000u
 #define MAX_RATE 192000u
+#define STREAM_FRAMES 65536u
+#define IO_BUF_BYTES 262144u
+
+static int16_t pcm[STREAM_FRAMES * 2];
 
 #ifdef _WIN32
 static wchar_t *wide(const char *text) {
@@ -151,10 +155,10 @@ static long flac_after_id3(FILE *input) {
 }
 
 /* The next frames as the decoder made them: its own 16-bit samples, one access unit at a time. */
-static uint64_t read_aac(struct xz_aac *aac, uint64_t first, uint64_t total, int16_t *pcm) {
+static uint64_t read_aac(struct xz_aac *aac, uint64_t first, uint64_t total, int16_t *out) {
     float one[2];
     if (first >= total || xz_aac_read(aac, first, 1, one) != 1) return 0;
-    memcpy(pcm, aac->pcm, sizeof aac->pcm);
+    memcpy(out, aac->pcm, sizeof aac->pcm);
     return XZ_AAC_FRAME;
 }
 
@@ -172,11 +176,11 @@ static int run(int argc, char **argv) {
     unsigned char magic[8] = {0};
     uint64_t frames = 0, expected = 0, mp3_delay = 0, mp3_padding = 0;
     unsigned rate = 0, channels = 0, bits = 0;
-    int16_t pcm[4096*2];
     const char *format = NULL;
     char problem[112] = "";
 #define FAIL(...) do { snprintf(problem, sizeof(problem), __VA_ARGS__); goto done; } while (0)
     if (!input) FAIL("open: the file cannot be opened");
+    setvbuf(input, NULL, _IOFBF, IO_BUF_BYTES);
     if (fread(magic, 1, 8, input) < 4 || fseek(input, 0, SEEK_SET)) FAIL("empty: the file is too short to hold audio");
     if (!memcmp(magic, "ID3", 3) && (flac_base = flac_after_id3(input)) < 0) FAIL("damaged: the file cannot be read");
     if (!memcmp(magic, "fLaC", 4) || flac_base > 0) {
@@ -229,6 +233,7 @@ static int run(int argc, char **argv) {
         /* An existing output is never removed: open_path failed, so output stays NULL. */
         output = open_path(argv[3], 1);
         if (!output) FAIL("output: the converted file already exists or cannot be created");
+        setvbuf(output, NULL, _IOFBF, IO_BUF_BYTES);
         /* Header sizes are patched after the last frame; MP3 has no reliable count up front. */
         unsigned char header[44] = "RIFF\0\0\0\0WAVEfmt \x10\0\0\0\x01\0\x02\0";
         le32(header+4, 0); le32(header+24,rate); le32(header+28,rate*4);
@@ -236,10 +241,10 @@ static int run(int argc, char **argv) {
         if (fwrite(header,1,44,output)!=44) FAIL("write: the converted file cannot be written");
     }
     for (;;) {
-        uint64_t got = flac ? drflac_read_pcm_frames_s16(flac,4096,pcm)
-                     : wav_open ? drwav_read_pcm_frames_s16(&wav,4096,pcm)
+        uint64_t got = flac ? drflac_read_pcm_frames_s16(flac,STREAM_FRAMES,pcm)
+                     : wav_open ? drwav_read_pcm_frames_s16(&wav,STREAM_FRAMES,pcm)
                      : aac ? read_aac(aac,frames,expected,pcm)
-                     : drmp3_read_pcm_frames_s16(&mp3,4096,pcm);
+                     : drmp3_read_pcm_frames_s16(&mp3,STREAM_FRAMES,pcm);
         if (!got) break;
         if (channels == 1 && !aac) { /* the AAC reader has duplicated it already */
             for (uint64_t i = got; i-- > 0;) { pcm[i*2] = pcm[i]; pcm[i*2+1] = pcm[i]; }

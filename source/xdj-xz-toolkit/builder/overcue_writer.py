@@ -7,6 +7,7 @@ acceptance reader, so the manifest carries every field it requires.
 """
 from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import nullcontext
 import copy
 import hashlib
 import json
@@ -664,7 +665,7 @@ def copy_with_progress(pairs, job, block=1024 * 1024):
 
 
 def publish(usb_root, file_path, track_id, source_sha256, source_codec, roles_dir, separation, version, job, page_python=None,
-            source=None):
+            source=None, commit_lock=None):
     """``source`` describes the original file: ``{'sample_rate': int, 'mp3': helper mp3 object or None, 'size': int}``.
     ``size`` is its length in bytes when ``source_sha256`` was taken; without it the index entry has no source_size.
 
@@ -672,9 +673,11 @@ def publish(usb_root, file_path, track_id, source_sha256, source_codec, roles_di
     ``cdj2000-44k1/1`` bundle, 96 kHz roles the CDJ-3000 profile. 44.1 kHz needs FLAC pages (``page_python``).
     """
     rate = _read_roles(roles_dir)[0]["sample_rate"]
+    guard = commit_lock if commit_lock is not None else nullcontext()
     if page_python is None:
-        return _publish(usb_root, file_path, track_id, source_sha256, source_codec, roles_dir, separation, version, job,
-                        source=source)
+        with guard:
+            return _publish(usb_root, file_path, track_id, source_sha256, source_codec, roles_dir, separation, version, job,
+                            source=source)
     with tempfile.TemporaryDirectory(prefix='xz-flac-pages-') as temporary:
         packed = Path(temporary) / 'pages'
         script = cache._regular(Path(os.environ['XZ_BUILDER_RESOURCES']) / 'inference/overcue_flac_pack.py')
@@ -686,8 +689,9 @@ def publish(usb_root, file_path, track_id, source_sha256, source_codec, roles_di
             wave_future = pool.submit(render_waveforms, page_python, ['--roles', roles_dir], Path(temporary) / 'waveforms', job)
             pack_future.result()
             waves, error = wave_future.result()
-        receipt = _publish(usb_root, file_path, track_id, source_sha256, source_codec, roles_dir,
-                           separation, version, job, packed, waves, source=source)
+        with guard:
+            receipt = _publish(usb_root, file_path, track_id, source_sha256, source_codec, roles_dir,
+                               separation, version, job, packed, waves, source=source)
         return {**receipt, 'waveform_error': error} if error else receipt
 
 
