@@ -337,14 +337,14 @@ def _unchanged_size(usb_root, stems, entry):
         return None
 
 
-def add_source_sizes(usb_root, stems, index, job):
+def add_source_sizes(usb_root, stems, index, job, skip=None):
     """Give XZ Mods entries written before source_size existed their size; return how many got one.
 
     One entry without a size is enough to make the player read a whole track (5-30 s) on every load of a track that has
     no stems: any entry could name its content. Entries of other writers are never touched.
     """
     missing = [entry for name in ("tracks", "tracks_onelibrary") for entry in index.get(name, {}).values()
-               if entry.get("source_sha256") and "source_size" not in entry]
+               if entry is not skip and entry.get("source_sha256") and "source_size" not in entry]
     added = 0
     for number, entry in enumerate(missing):
         job.check()
@@ -698,6 +698,7 @@ def publish(usb_root, file_path, track_id, source_sha256, source_codec, roles_di
 def _publish(usb_root, file_path, track_id, source_sha256, source_codec, roles_dir, separation, version, job,
              packed=None, waves=None, source=None):
     """Pack, verify, and index one track. Returns the receipt fields shared by both entry points."""
+    explicit_no_size = isinstance(source, dict) and "size" in source and source["size"] is None
     source_size = (source or {}).get("size")
     if source_size is not None and (type(source_size) is not int or source_size <= 0):
         raise ValueError("Source size is invalid")
@@ -816,7 +817,9 @@ def _publish(usb_root, file_path, track_id, source_sha256, source_codec, roles_d
         entry["separation"] = separation
         merged, replaced = merge(index, track_id, entry, is_replaceable)
         if merged is not None:
-            add_source_sizes(usb_root, stems, merged, job)
+            table, key = index_slot(track_id)
+            skip_entry = merged.get(table, {}).get(key) if explicit_no_size else None
+            add_source_sizes(usb_root, stems, merged, job, skip=skip_entry)
         v2 = cache._safe_path(mods / "index-v2")
         prepared_v2 = overcue_index_v2.prepare(merged if merged is not None else index) if v2.is_dir() else None
         with _INDEX_LOCK:

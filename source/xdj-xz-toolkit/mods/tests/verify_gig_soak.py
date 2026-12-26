@@ -62,7 +62,7 @@ SUPPRESSED = ('race:xz_oc_stream_diag\nrace:drflac__init_cpu_caps\nrace:xz_track
 
 
 def build(folder, sanitizer, jobs):
-    flags = ['-std=gnu11', '-g', '-O1', '-UNDEBUG', '-pthread', '-fno-omit-frame-pointer', '-DMINIZ_NO_ARCHIVE_APIS',
+    flags = ['-std=gnu11', '-U_FORTIFY_SOURCE', '-g', '-O1', '-UNDEBUG', '-pthread', '-fno-omit-frame-pointer', '-DMINIZ_NO_ARCHIVE_APIS',
              '-DMINIZ_NO_DEFLATE_APIS', '-I' + str(MODS), '-I' + str(MODS / 'audio'), '-I' + str(MODS / 'ram')]
     if sanitizer != 'none':
         flags += ['-fsanitize=' + sanitizer, '-fno-sanitize-recover=all']

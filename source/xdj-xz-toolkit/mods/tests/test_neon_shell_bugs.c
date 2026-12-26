@@ -110,15 +110,22 @@ int main(int argc, char **argv) {
  assert(!strcmp(mys_job.done, "SAVED TO USB 1B"));
  browse_source = 0;
 
- /* A3-3 (shell_runtime half): stick_seen reports a pulled hub drive even when !stock_stick[phys].known. */
+ /* A3-3 (shell_runtime half): stick_seen reports a pulled hub drive even when !stock_stick[phys].known,
+  * and also when a pulled stick in slot 0 is replaced in the same scan by a folder-only sibling. */
  stock_stick[0].known = 0;
  __atomic_store_n(&handover_due[0], 0, __ATOMIC_RELEASE);
  stick_gone_calls = 0;
- struct xz_shmedia m_present = {0}, m_gone = {0};
+ struct xz_shmedia m_present = {0}, m_sibling = {0}, m_gone = {0};
  snprintf(m_present.root, sizeof m_present.root, "/media/usb1/sdd1");
+ snprintf(m_sibling.root, sizeof m_sibling.root, "/media/usb1/sdc1");
  stick_seen(2, 1, &m_present);
  stick_seen(2, 0, &m_gone);
  assert(stick_gone_calls == 1 && last_gone_slot == 1 && !strcmp(last_gone_mount, "/media/usb1/sdd1"));
+ stick_seen(0, 1, &m_present);
+ stick_seen(0, 1, &m_sibling);
+ assert(stick_gone_calls == 2 && last_gone_slot == 1 && !strcmp(last_gone_mount, "/media/usb1/sdd1"));
+ stick_seen(0, 0, &m_gone);
+ assert(stick_gone_calls == 3 && last_gone_slot == 1 && !strcmp(last_gone_mount, "/media/usb1/sdc1"));
  __atomic_store_n(&media_hub_ports, 0u, __ATOMIC_RELEASE);
 
  /* Bug 6 (shell_runtime half): publish_util_flags_locked forwards LOAD LOCK to extra_decks

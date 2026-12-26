@@ -119,7 +119,7 @@ def make_wavs():
 
 
 # ---- builds ----
-flags = ['gcc', '-O1', '-g', '-std=gnu11', '-Wall', '-Wextra', '-Werror', '-UNDEBUG', '-Wno-misleading-indentation', '-pthread',
+flags = ['gcc', '-O1', '-U_FORTIFY_SOURCE', '-g', '-std=gnu11', '-Wall', '-Wextra', '-Werror', '-UNDEBUG', '-Wno-misleading-indentation', '-pthread',
          '-fno-sanitize-recover=all', '-fsanitize=' + args.sanitizer, '-DXZ_XP_TEST_RENDER_HOOK', '-DXZ_OC_FLAT_FLOOR=3',
          '-DMINIZ_NO_ARCHIVE_APIS', '-DMINIZ_NO_DEFLATE_APIS', '-fno-pie', '-no-pie',
          '-I' + str(ROOT), '-I' + str(ROOT / 'audio'), '-I' + str(ROOT / 'ram')]

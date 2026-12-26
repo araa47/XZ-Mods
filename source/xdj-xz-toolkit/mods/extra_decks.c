@@ -634,6 +634,10 @@ static int route_root_file(const char *path) {
  struct stat st;
  return !lstat(path,&st)&&S_ISREG(st.st_mode)&&!st.st_uid&&!(st.st_mode&022);
 }
+static __attribute__((noinline)) int route_max_fd(void) {
+ long open_max=sysconf(_SC_OPEN_MAX);
+ return open_max>3&&open_max<65536?(int)open_max:1024;
+}
 static void route_bridge_retry(void) {
  int fd=open(XZ_EXTRA_SHM_DIR "/xz-four-deck/retry",O_WRONLY|O_CREAT|O_NOFOLLOW|O_CLOEXEC,0600);
  if(fd>=0)close(fd);
@@ -646,7 +650,7 @@ static void route_bridge_retry(void) {
  /* detach does not close descriptors and the helper lives for the whole power-on: give it none of the
     player's (a track or export.pdb on a stick would stay open and USB STOP could not unmount it). Also drop
     connector's SCHED_RR 60 / Core 2 RT placement so xz-auto-bridge never starves RR 59 deck workers. */
- long open_max=sysconf(_SC_OPEN_MAX);int last=open_max>3&&open_max<65536?(int)open_max:1024;
+ const int last=route_max_fd();
  struct sched_param normal_sched={0};
  cpu_set_t worker_cpus;CPU_ZERO(&worker_cpus);CPU_SET(0,&worker_cpus);CPU_SET(2,&worker_cpus);
  pid_t child=vfork();

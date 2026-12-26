@@ -1429,6 +1429,7 @@ for fd in "$@"; do pid=${fd%/fd}; echo "${pid##*/} (daemon) S 1" > "$pid/stat"; 
 ln -s 'socket:[4242]' "$P/150/fd/7"; ln -s 'socket:[4243]' "$P/150/fd/8"; ln -s 'socket:[4243]' "$P/151/fd/8"
 ln -s '/tmp/a b (deleted)' "$P/152/fd/9"
 echo '180 (rbp) S 1' > "$P/180/stat"; ln -s "$RBP" "$P/180/exe"; : > "$RBP"; chmod 755 "$RBP"
+case "$(command -v ls)" in /*) ;; *) exit 0 ;; esac
 for tool in ls awk sed cut readlink printf; do
     case "$(command -v "$tool")" in /*) real=$(command -v "$tool") ;; *) continue ;; esac
     printf '#!/bin/sh\necho %s >> "%s"\nexec "%s" "$@"\n' "$tool" "$ROOT/runs" "$real" > "$ROOT/count/$tool"

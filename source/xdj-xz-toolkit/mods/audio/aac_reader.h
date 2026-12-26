@@ -284,7 +284,7 @@ static int xz_aac_init(struct xz_aac *a, FILE *file, int *why) {
     return 0;
 }
 
-static int xz_aac_init_indexed(struct xz_aac *a, FILE *file, uint32_t units, const unsigned char *asc,
+static inline int xz_aac_init_indexed(struct xz_aac *a, FILE *file, uint32_t units, const unsigned char *asc,
                                uint32_t asc_len, uint32_t *offset, uint16_t *bytes, int *why) {
     a->file = file; a->held = a->next = XZ_AAC_NONE; a->at = UINT64_MAX;
     if (!units || !asc || !asc_len || !offset || !bytes || !xz_aac_open_config(a, asc, asc_len, why)) return 0;

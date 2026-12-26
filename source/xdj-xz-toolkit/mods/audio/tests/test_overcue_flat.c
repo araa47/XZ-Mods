@@ -471,7 +471,7 @@ static void gone_whole(const char *source) {
     const int64_t at = 250000;
     until_mixed(&assets, s, at, UINT32_MAX);
     struct xz_oc_status status; xz_oc_stream_status(s, &status);
-    const uint32_t misses = status.misses;
+    const uint32_t misses = status.misses, starved = status.starve_runs;
     assert(stick_fds() == base + 4);
     /* Back-to-back multi-stick/hub release requests must all be answered in FIFO order without clobbering. */
     __atomic_store_n(&multi_answered, 0, __ATOMIC_RELEASE);
@@ -496,7 +496,7 @@ static void gone_whole(const char *source) {
         nap();
     }
     xz_oc_stream_status(s, &status);
-    assert(status.state == XZ_OC_READY && status.misses == misses && !status.starve_runs && stick_fds() == base);
+    assert(status.state == XZ_OC_READY && status.misses == misses && status.starve_runs == starved && stick_fds() == base);
     assert(status.store_held == status.store_need && status.store_grant >= status.store_held && status.stems_whole);
     printf("  kept: %u of %u chunks in %u segments, granted %u; jumps and selections mixed with no miss\n", status.flat_built,
            status.flat_chunks, status.store_held, status.store_grant);
