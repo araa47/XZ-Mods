@@ -214,7 +214,7 @@ struct sync_clock {
 struct queued_control { struct xz_extra_deck_event event; uint32_t epoch, at, master_choice, operator_epoch; struct xz_performance_settings settings; int jump_beats;
  unsigned gone; };
 /* A port ("/media/usbN/", every stick on it) or one stick (usb_stick.h) that goes. */
-struct gone_stick { int slot, port; uint32_t stop; char stick[192]; };
+struct gone_stick { int slot, port, pulled; uint32_t stop; char stick[192]; }; /* pulled: nobody asked for it */
 static unsigned release_bit(const struct xz_extra_deck_event *e) {
  if(e->kind==XZ_EXTRA_IN_HOT_CUE)
   return e->hot_cue>=0&&e->hot_cue<XZ_EXTRA_HOT_CUES?1u<<(4u+(unsigned)e->hot_cue):0u;
@@ -713,7 +713,7 @@ void xz_xp_set_source_generation(struct xz_xp_players *p,uint64_t (*generation)(
 void xz_xp_set_release_answer(struct xz_xp_players *p,xz_xp_release_answer answer,void *context){
  if(p&&!p->threads){p->release_answer=answer;p->release_context=context;}
 }
-static unsigned release_stick(struct xz_xp_players *p,int slot,int port,const char *stick,uint32_t stop){
+static unsigned release_stick(struct xz_xp_players *p,int slot,int port,int pulled,const char *stick,uint32_t stop){
  if(!p||(slot!=1&&slot!=2)||!stick||!*stick||strlen(stick)>=sizeof ((struct gone_stick *)0)->stick)return 0;
  unsigned asked=0;
  for(int i=0;i<XZ_EXTRA_DECKS;i++){
@@ -728,7 +728,8 @@ static unsigned release_stick(struct xz_xp_players *p,int slot,int port,const ch
    /* A newer stop of the same port or stick takes the older one's place: only the newest is waited for. */
    unsigned at=0;while(at<d->gone_count&&(d->gone[at].slot!=slot||strcmp(d->gone[at].stick,stick)))at++;
    if(at<XZ_XP_GONE_STICKS){
-    d->gone[at]=(struct gone_stick){.slot=slot,.port=port,.stop=stop};
+    int was_pulled=at<d->gone_count&&d->gone[at].pulled;
+    d->gone[at]=(struct gone_stick){.slot=slot,.port=port,.pulled=pulled||was_pulled,.stop=stop};
     snprintf(d->gone[at].stick,sizeof d->gone[at].stick,"%s",stick);
     if(at==d->gone_count)d->gone_count++;
     asked++;
@@ -739,10 +740,13 @@ static unsigned release_stick(struct xz_xp_players *p,int slot,int port,const ch
  return asked;
 }
 unsigned xz_xp_release_source(struct xz_xp_players *p,int slot,uint32_t stop){
- return release_stick(p,slot,1,slot==1?"/media/usb1/":"/media/usb2/",stop);
+ return release_stick(p,slot,1,0,slot==1?"/media/usb1/":"/media/usb2/",stop);
 }
 unsigned xz_xp_release_stick(struct xz_xp_players *p,int slot,const char *stick,uint32_t stop){
- return release_stick(p,slot,0,stick,stop);
+ return release_stick(p,slot,0,0,stick,stop);
+}
+unsigned xz_xp_stick_pulled(struct xz_xp_players *p,int slot,const char *stick,uint32_t stop){
+ return release_stick(p,slot,!stick,1,stick?stick:slot==1?"/media/usb1/":"/media/usb2/",stop);
 }
 static void prefault_pages(void *base, size_t bytes) {
  volatile unsigned char *p = (volatile unsigned char *)base;
@@ -1515,8 +1519,10 @@ static void jump_keeping(struct deck *d, uint64_t frame, uint32_t now) {
  if(keep)xz_stretch_seed(&d->stretch,carry);
 }
 static void jump(struct deck *d, uint64_t frame, uint32_t now) {
- if(!d->emergency.active)d->emergency.count=0;
  if (frame > d->r->frames) frame = d->r->frames;
+ if(!d->emergency.active)d->emergency.count=0;
+ else if(frame>=d->loop.in&&frame<d->loop.out) /* PLAY after a pause goes on from what was heard last */
+  d->emergency.read=(unsigned)((frame-d->loop.in)*d->emergency.length/(d->loop.out-d->loop.in));
  d->scratch.releasing=0;d->ramp.active=0;d->ramp.scratch_brake=0;
  d->pos = frame << 32; d->need_flush = 1; d->pending = 0; d->submitted = d->completed = 0;
  d->segment_count=0;d->motion_head=d->motion_count=0;output_reset(&d->output);key_history_reset(d);
@@ -2154,7 +2160,7 @@ static int load_inner(struct xz_xp_players *p, struct deck *d, const struct xz_e
    xz_stem_media_close(prepared);xz_xp_notice(p,stale?"SOURCE CHANGED / NEXT REFUSED":"ROUTE CHANGED / NEXT REFUSED");return 0;
   }
  }
- if (d->r->media&&!next) { jump(d, 0, now); flush(p, d); }
+ if ((d->r->media||d->emergency.active)&&!next) { jump(d, 0, now); flush(p, d); }
  if(d->key.engaged)d->master_tempo=d->key.mt_before;
  atomic_fetch_and(&p->key_active,~(1u<<d->index));
  memset(&d->render_load,0,sizeof d->render_load);
@@ -2704,7 +2710,7 @@ static void commit_async_load(struct xz_xp_players *p, struct deck *d, uint32_t 
   return;
  }
  if (p->ram.invalidate) p->ram.invalidate(p->ram.context, (unsigned)d->index);
- if (d->r->media && !res->next) { jump(d, 0, now); flush(p, d); }
+ if ((d->r->media || d->emergency.active) && !res->next) { jump(d, 0, now); flush(p, d); }
  if (d->key.engaged) d->master_tempo = d->key.mt_before;
  atomic_fetch_and(&p->key_active, ~(1u << d->index));
  memset(&d->render_load, 0, sizeof d->render_load);
@@ -2775,7 +2781,7 @@ static void commit_async_load(struct xz_xp_players *p, struct deck *d, uint32_t 
 }
 /* Cancel any queued/ready/in-flight background load for this deck without blocking the RT deck worker.
    Completed or retired descriptors are closed asynchronously on loader_worker before release_answer fires. */
-static void cancel_loader_async(struct xz_xp_players *p, struct deck *d) {
+static void cancel_loader(struct xz_xp_players *p, struct deck *d) {
  if (!p->loader_running) return;
  d->load_seq++;
  if (!d->load_seq) d->load_seq = 1;
@@ -2795,6 +2801,10 @@ static void cancel_loader_async(struct xz_xp_players *p, struct deck *d) {
  pthread_mutex_unlock(&p->loader_lock);
  if (drop_order) xz_extra_order_release(drop_order);
  xz_wake_set(&p->loader_wake);
+}
+static void cancel_and_drain_loader(struct xz_xp_players *p, struct deck *d) {
+ (void)d;
+ if (p->loader_running) xz_wake_set(&p->loader_wake);
 }
 static void loader_flush_releases(struct xz_xp_players *p) {
  for (;;) {
@@ -5118,19 +5128,26 @@ static int shared_position(struct xz_xp_players *p,uint32_t route,xz_usb_positio
  }
  pthread_mutex_unlock(&p->publish_lock);return observed;
 }
-static int emergency_loop(struct xz_xp_players *p,struct deck *d,uint32_t now){
- if(d->state!=XZ_XP_PLAYING||d->emergency.active||reversed(d)||d->search)return 0;
- double rate=speed(d,now);uint64_t source_length=(uint64_t)llround(4.*beat_frames(d,d->emergency.after));
- if(rate<=0||!source_length||d->emergency.after<source_length)return 0;
+/* The last four beats of accepted PCM again, from memory, when the track cannot be read any more: a read failed, or
+   its stick was pulled. The accepted output ends where those four beats end, so the loop's first sample follows it
+   without a flush: nothing already queued is dropped and the beat goes on. 0: the deck was not playing forward
+   normally, or fewer than four beats of it are held. */
+static int emergency_loop(struct xz_xp_players *p,struct deck *d){
+ if(d->state!=XZ_XP_PLAYING||d->emergency.active||reversed(d)||d->search||d->ramp.active||d->need_flush)return 0;
+ /* The deck's tempo, without a side nudge or SYNC's trim of this moment: they are not in the whole of the four beats. */
+ double rate=nominal(d);uint64_t source_length=(uint64_t)llround(4.*beat_frames(d,d->emergency.after));
+ if(rate<=0||!source_length||source_length>d->r->frames)return 0;
  double frames=(double)source_length*XZ_USB_RATE/(d->r->rate*rate);
  if(frames<1||frames>EMERGENCY_FRAMES||frames>d->emergency.count)return 0;
  unsigned length=(unsigned)llround(frames);if(!length||length>d->emergency.count)return 0;
  d->emergency.active=1;d->emergency.length=length;d->emergency.read=0;
  d->emergency.start=(d->emergency.head+EMERGENCY_FRAMES-length)%EMERGENCY_FRAMES;
- d->loop.in=d->emergency.after-source_length;d->loop.out=d->emergency.after;
+ /* Looping near the track start, four beats were heard although fewer lie behind: show the first four. */
+ d->loop.out=d->emergency.after<source_length?source_length:d->emergency.after;d->loop.in=d->loop.out-source_length;
  d->loop.has_in=d->loop.valid=d->loop.active=1;d->loop.edit=0;
  d->sync_have_master=0;d->sync.locked=0;d->sync_trim=0;d->ramp.active=0;
- jump(d,d->loop.in,now);xz_xp_notice(p,"EMERGENCY LOOP / LOAD NEXT TRACK");return 1;
+ d->pos=d->loop.in<<32;d->pending=0; /* a block rendered and not accepted is not in the ring: the loop has its place */
+ xz_xp_notice(p,"EMERGENCY LOOP / LOAD NEXT TRACK");return 1;
 }
 static void stream(struct xz_xp_players *p, struct deck *d, uint32_t now) {
  const struct xz_xp_sink *s = &p->env.sink;
@@ -5262,7 +5279,7 @@ render_ready:
    }
    d->trace_render=1;
    if (!render(d, d->trace_rate)) {
-    if(emergency_loop(p,d,now))return;
+    if(emergency_loop(p,d))continue;
     pause_at_heard(d, now); xz_xp_notice(p, "TRACK CANNOT BE READ");
     return;
    }
@@ -5344,14 +5361,47 @@ static int preread_goes(const struct deck *d,const struct gone_stick *g){
  if(!t)return 0;
  return (g->port&&t->source==g->slot)||xz_usb_on_stick(t->path,gone_prefix(g));
 }
+/* Before a drain: the loader has closed the track when that returns, and opens it again only without the hold. */
+static int preread_hold(struct deck *d,const struct gone_stick *g){
+ if(!preread_goes(d,g))return 0;
+ atomic_store_explicit(&d->preread.track->hold,1,memory_order_release);
+ return 1;
+}
+/* The deck plays on as an Emergency Loop: it was in one (a read of the going stick failed first), or the stick was
+   pulled under a playing deck that has no complete RAM copy. The loop is in memory, so every file of the track goes
+   as at a LOAD. Audio runs: nothing here waits for the loader, whose open files on a pulled stick end by themselves;
+   at a USB STOP or an eject the unmount waits for them, so there the deck does too. */
+static int loops_on(struct xz_xp_players *p,struct deck *d,const struct gone_stick *g){
+ if(!d->r->media||!track_goes(d,g))return 0;
+ if(!d->emergency.active){
+  if(!g->pulled)return 0;
+  if(p->ram.status){
+   struct xz_ram_status copy;p->ram.status(p->ram.context,(unsigned)d->index,&copy);
+   if(copy.retained_assets&XZ_RAM_AUDIO)return 0;
+  }
+  if(!emergency_loop(p,d))return 0;
+ }
+ (void)preread_hold(d,g);
+ if(load_goes(p,d,g))cancel_loader(p,d); /* a LOAD from another stick goes on: it ends this loop */
+ if(p->ram.invalidate)p->ram.invalidate(p->ram.context,(unsigned)d->index);
+ stem_track(d,0); /* the loop holds the stems as they were mixed */
+ retire_reader(p,d);
+ if(!g->pulled)cancel_and_drain_loader(p,d);
+ return 1;
+}
 static void source_gone(struct xz_xp_players *p,struct deck *d,uint32_t now){
  int scheduling[2]={0,0},dropped=0;
  for(unsigned i=0;i<d->going_count;i++){
   const struct gone_stick *g=&d->going[i];
-  int hold_this=preread_goes(d,g);
-  if(hold_this)atomic_store_explicit(&d->preread.track->hold,1,memory_order_release);
-  int cancel_load=hold_this||load_goes(p,d,g);
-  if(cancel_load)cancel_loader_async(p,d);
+ int hold_this=preread_goes(d,g);
+ int load_this=load_goes(p,d,g);
+ if(loops_on(p,d,g)){
+  loader_defer_or_answer_release(p,d->index,g->slot,g->stop,XZ_XP_RELEASE_LOOPED,hold_this||load_this,NULL);
+  continue;
+ }
+ if(preread_hold(d,g))hold_this=1;
+ int cancel_load=hold_this||load_this;
+ if(cancel_load)cancel_loader(p,d);
   enum xz_xp_release what=XZ_XP_RELEASE_NOTHING;
   int kept_this=0;
   if(d->r->media&&track_goes(d,g)){
