@@ -24,6 +24,8 @@ int xz126_deck_source_read(xz126_read_fn r,void *c,uint32_t e,unsigned d,struct 
 int xz_wave_load_three_band(const char *path,struct xz_wave_load *out){(void)path;(void)out;usb_loads++;return -1;}
 int xz_wave_load_stems(const char *path,struct xz_wave_load *out){(void)path;(void)out;usb_loads++;return -1;}
 void xz_wave_load_free(struct xz_wave_load *out){if(out->bands){free(out->bands);frees++;}memset(out,0,sizeof(*out));}
+uint32_t xz_wave_normalization(const uint8_t *b,uint32_t n,unsigned k){(void)b;(void)n;(void)k;return 1;}
+uint32_t xz_wave_normalization_masked(const uint8_t *b,uint32_t n,unsigned k,const uint8_t *m,uint32_t c,uint32_t w){(void)b;(void)n;(void)k;(void)m;(void)c;(void)w;return 1;}
 void xz_log(const char *line){(void)line;}
 int xz_hook_arm(uint32_t a,const unsigned char guard[8],void *fn,void **old){(void)a;(void)guard;(void)fn;(void)old;return -1;}
 static void fixture_column(unsigned d,unsigned x,unsigned f,unsigned e,unsigned bg,float zoom){(void)d;(void)x;(void)f;(void)e;(void)bg;(void)zoom;}
@@ -42,15 +44,15 @@ int main(void){
  stamp.busy=1;assert(!still_current(live[0]));stamp.busy=0;
  unsigned before=loads;deck_tick(0,XZ_WAVE_STOCK,2507);assert(!live[0]&&loads==before);
  assert(usb_reads==0&&usb_loads==0);sweep(now_ms()+RETIRE_MS+1);assert(frees==5);
- /* Native zoom for the four-deck lanes: the longer side of the playhead wins, so a clamped track
-    start or end cannot shrink it; a frame missing a probe column changes nothing. */
- stock_column=fixture_column;uint32_t us;unsigned bg;
- xz_layered_wave_view(&us,&bg);assert(us==0&&bg==1);
- column(0,0,0,1,1,1.0f);column(0,268,268,269,1,1.0f);column(0,535,535,536,1,1.0f);xz_layered_wave_end();
- xz_layered_wave_view(&us,&bg);assert(us==6666&&bg==1);
- column(1,535,1070,1072,0,1.0f);column(1,268,536,538,0,1.0f);column(1,0,100,101,0,1.0f);xz_layered_wave_end();
- xz_layered_wave_view(&us,&bg);assert(us==13333&&bg==0);
- column(0,0,5,6,1,1.0f);column(0,535,9,10,1,1.0f);xz_layered_wave_end();
- xz_layered_wave_view(&us,NULL);assert(us==13333);
+ /* The native zoom for the DECK 3/4 lanes is the scale stock passes with every column, each deck its own: a clamped
+    track start or end cannot shrink it, and a deck that drew no lane this frame has none. */
+ stock_column=fixture_column;uint32_t us[2];unsigned bg;
+ xz_layered_wave_view(us,&bg);assert(us[0]==0&&us[1]==0&&bg==1);
+ for(unsigned x=0;x<WIDTH;x++)column(0,x,x,x+1,1,1.0f);xz_layered_wave_end();
+ xz_layered_wave_view(us,&bg);assert(us[0]==6667&&us[1]==0&&bg==1);
+ column(0,300,300,301,0,1.0f);column(1,535,1010,1012,0,1.89f);xz_layered_wave_end();
+ xz_layered_wave_view(us,&bg);assert(us[0]==6667&&us[1]==12600&&bg==0);
+ column(1,0,5,21,1,16.0f);xz_layered_wave_end();
+ xz_layered_wave_view(us,NULL);assert(us[0]==0&&us[1]==106667);
  puts("PASS PC renderer source isolation, stock toggle, mode reload, native invalidation and retry acceptance");return 0;
 }

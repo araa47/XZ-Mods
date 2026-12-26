@@ -62,7 +62,7 @@ int xz_layered_wave_enabled(void){return 0;}
 int xz_layered_wave_active(void){return 0;}
 void xz_layered_wave_begin(uint16_t *p){(void)p;}
 void xz_layered_wave_end(void){}
-void xz_layered_wave_view(uint32_t *column_us,unsigned *background){*column_us=0;*background=1;}
+void xz_layered_wave_view(uint32_t column_us[2],unsigned *background){column_us[0]=column_us[1]=0;*background=1;}
 const struct xz_layered_col *xz_layered_wave_drawn(unsigned deck,struct xz_layered_data *look){(void)deck;(void)look;return NULL;}
 void xz_layered_wave_protect(const uint16_t *p){xz_layered_wave_protect_decks(p,3u);}
 void xz_layered_wave_protect_decks(const uint16_t *p,unsigned decks){(void)p;protect_masks[protects++&7]=decks;}

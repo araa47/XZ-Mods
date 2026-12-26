@@ -80,6 +80,24 @@ static inline int xz_extra_project_display_us(const struct xz_extra_deck *d,uint
  if(age_us< -250000)return 0;
  return xz_extra_project_age(d,(double)age_us/1000.,XZ_EXTRA_DISPLAY_HORIZON_MS,out);
 }
+/* The same position lag_us earlier, for a view that stands beside a picture taken that long before now_us (CLASSIC's
+   lanes beside stock's, ui/lane_axis.h). A deck that does not move is where it is; inside an active loop the step back
+   stops at the edge it would leave by, where the wrap just was. */
+static inline int xz_extra_project_lagged_us(const struct xz_extra_deck *d,uint64_t now_us,uint32_t lag_us,double *out){
+ if(!xz_extra_project_display_us(d,now_us,out))return 0;
+ const struct xz_extra_timeline *t=&d->timeline;
+ int moving=t->flags&XZ_EXTRA_TIMELINE_MOTION?t->moving:
+  ((d->known&XZ_EXTRA_KNOWN(XZ_EXTRA_F_PLAYING))&&d->playing);
+ if(!lag_us||!moving||!(t->flags&XZ_EXTRA_TIMELINE_RATE))return 1;
+ double at=*out,p=at-(double)lag_us/1000.*(t->rate_ppm/1000000.);
+ if((d->known&XZ_EXTRA_KNOWN(XZ_EXTRA_F_LOOP))&&d->loop.active&&d->loop.out_ms>d->loop.in_ms&&
+    at>=d->loop.in_ms&&at<d->loop.out_ms){
+  if(p<d->loop.in_ms)p=d->loop.in_ms;
+  if(p>d->loop.out_ms)p=d->loop.out_ms;
+ }
+ if(p<0)p=0;
+ *out=p;return 1;
+}
 static inline int xz_extra_project_ms_precise(const struct xz_extra_deck *d,uint32_t now,double *out){
  return xz_extra_project_ms_limit(d,now,50u,out);
 }

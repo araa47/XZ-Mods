@@ -24,9 +24,10 @@
 
 struct xz_extra_lane_view {
  uint32_t now_ms;      /* the players' monotonic clock (elapsed_at_ms) */
- uint32_t column_us;   /* audio per column, the native lanes' zoom */
+ uint32_t column_us;   /* audio per column of this lane: the native lanes' zoom at its TEMPO (lane_axis.h) */
  unsigned background;  /* the native column background mode: 1 grey, otherwise blue */
  int lit;              /* left_on_3 / right_on_4: the deck controls drive this deck */
+ uint32_t lag_us;      /* the lane shows where the deck was this long before now_ms, as stock's lanes do */
 };
 /* What a lane drew in layer colours, for the theme pass. */
 struct xz_extra_lane_marks { struct xz_layered_data look; struct xz_layered_col col[XZ_WAVE_WIDTH]; };
@@ -34,6 +35,8 @@ struct xz_extra_lane_marks { struct xz_layered_data look; struct xz_layered_col 
 /* The playing position: elapsed_ms moved on by the time since elapsed_at_ms at the tempo, at most
    one second, inside the track. 0 when ELAPSED is unknown. */
 int xz_extra_lane_position_ms(const struct xz_extra_deck *,uint32_t now_ms,int32_t *out);
+/* The same lag_us before now_ms (extra_timeline_projection.h xz_extra_project_lagged_us). */
+int xz_extra_lane_position_lagged(const struct xz_extra_deck *,uint32_t now_ms,uint32_t lag_us,int32_t *out);
 /* Draws deck number 3 or 4 into rows lane_y..lane_y+63 of a surface 536 pixels wide. Every lane
    pixel is written. NULL deck draws as unloaded. marks may be NULL. */
 int xz_extra_lane_draw(uint16_t *pixels,size_t stride,size_t count,unsigned lane_y,unsigned number,
@@ -183,6 +186,7 @@ struct xz_two_frame {
  unsigned pair;             /* nonzero: bit 0 left on DECK 3, bit 1 right on DECK 4 */
  uint32_t now_ms, column_us;
  unsigned background;       /* the native column background mode */
+ uint32_t lane_column_us[XZ_EXTRA_DECKS],lane_lag_us[XZ_EXTRA_DECKS]; /* DECK 3 and 4's own (lane_axis.h); column 0: column_us */
 };
 /* Draws every half pair names, before the theme (the stock halves of the other sides are left alone).
    marks: two, by side, cleared first (a side not in pair stays clear), or NULL. */

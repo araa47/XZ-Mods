@@ -36,7 +36,7 @@ static struct xz_extra_deck deck(void){
  d.wave=(struct xz_extra_wave){columns,3000,20000,150};
  return d;
 }
-static const struct xz_extra_lane_view view={500,XZ_EXTRA_LANE_COLUMN_US,1,0};
+static const struct xz_extra_lane_view view={500,XZ_EXTRA_LANE_COLUMN_US,1,0,0};
 static uint16_t at(unsigned lane_y,unsigned r,unsigned x){return pixels[(lane_y+r)*STRIDE+x];}
 /* Lane rows 4..9 are beat-tick rows; the playhead covers 268 and 269. */
 static int tick_at(unsigned lane_y,unsigned x){return at(lane_y,6,x)==0xce59||at(lane_y,6,x)==0xf800;}
@@ -278,7 +278,7 @@ static void two_deck_halves(void){
  struct xz_extra_decks x;memset(&x,0,sizeof x);x.route_up=1;x.deck[0]=d;x.deck[1]=d;
  for(unsigned pair=0;pair<4;pair++){
   for(unsigned i=0;i<536*268;i++)s[i]=before[i]=(uint16_t)(0x2222+i%5);
-  struct xz_two_frame f={&x,pair,500,XZ_EXTRA_LANE_COLUMN_US,1};
+  struct xz_two_frame f={&x,pair,500,XZ_EXTRA_LANE_COLUMN_US,1,{0},{0}};
   assert(xz_two_frame_draw(s,536*268,&f,halves)==(pair!=0));
   for(unsigned i=0;i<536*268;i++){
    unsigned row=i/536;int side=row>=132;
@@ -287,11 +287,11 @@ static void two_deck_halves(void){
   }
   for(unsigned side=0;side<2;side++)if(!(pair&(1u<<side)))for(unsigned c=0;c<536;c++)assert(!halves[side].col[c].valid);
  }
- struct xz_two_frame bad={&x,4,500,XZ_EXTRA_LANE_COLUMN_US,1};
+ struct xz_two_frame bad={&x,4,500,XZ_EXTRA_LANE_COLUMN_US,1,{0},{0}};
  assert(!xz_two_frame_draw(s,536*268,&bad,halves));bad.pair=1;bad.decks=NULL;assert(!xz_two_frame_draw(s,536*268,&bad,halves));
  bad.decks=&x;assert(!xz_two_frame_draw(s,536*268-1,&bad,halves));
  /* Theme pass over both halves: layer pixels exact, everything else themed. */
- struct xz_two_frame both={&x,3,500,XZ_EXTRA_LANE_COLUMN_US,1};
+ struct xz_two_frame both={&x,3,500,XZ_EXTRA_LANE_COLUMN_US,1,{0},{0}};
  memset(s,0,sizeof s);assert(xz_two_frame_draw(s,536*268,&both,halves));memcpy(drawn,s,sizeof drawn);
  xz_two_protect(3,halves,s,keep);for(unsigned i=0;i<536*268;i++)s[i]=(uint16_t)~s[i];xz_two_restore(3,halves,s,keep);
  unsigned kept[2]={0,0},themed=0;

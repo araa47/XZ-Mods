@@ -344,8 +344,9 @@ int xz_four_frame_draw(uint16_t *pixels,size_t count,const struct xz_four_frame 
   return 1;
  }
  const struct xz_extra_decks *s=f->decks;
- struct xz_extra_lane_view view={f->now_ms,f->column_us,f->background,0};
+ struct xz_extra_lane_view view={f->now_ms,f->column_us,f->background,0,0};
  for(unsigned i=0;i<XZ_EXTRA_DECKS;i++){
+  view.column_us=f->lane_column_us[i]?f->lane_column_us[i]:f->column_us;view.lag_us=f->lane_lag_us[i];
   view.lit=i?s->right_on_4:s->left_on_3;
   xz_extra_lane_draw_wave(pixels,XZ_WAVE_WIDTH,count,g.lane_y[2+i],3+i,&s->deck[i],&view,marks?&marks[i]:NULL);
  }

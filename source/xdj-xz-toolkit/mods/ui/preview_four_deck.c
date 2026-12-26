@@ -68,7 +68,7 @@ static void synced(struct xz_extra_deck *d,int master_deck,enum xz_extra_sync_re
 static void render(const struct xz_extra_decks *decks,int order,int detail,int notice){
  memcpy(surface,native,sizeof(surface));
  xz_four_layout_pixels(surface,PIXELS,XZ_WAVE_WIDTH,order);
- struct xz_four_frame frame={decks,order,NOW,XZ_EXTRA_LANE_COLUMN_US,1,detail,notice,0};
+ struct xz_four_frame frame={decks,order,NOW,XZ_EXTRA_LANE_COLUMN_US,1,detail,notice,0,{0},{0}};
  xz_four_frame_draw(surface,PIXELS,&frame,marks);
  struct xz_four_layout g;xz_four_layout_get(order,&g);
  struct xz_four_marks m={0};
@@ -104,12 +104,12 @@ int main(int argc,char **argv){
    for(int i=0;i<frames;i++){memcpy(surface,native,sizeof(surface));xz_four_layout_pixels(surface,PIXELS,XZ_WAVE_WIDTH,XZ_FOUR_ORDER);}
    double step[9]={copy,seconds()-t0-copy,0,0,0,0,0,0,0};t0=seconds();
    for(int i=0;i<frames;i++){
-    struct xz_four_frame frame={&full,XZ_FOUR_ORDER,NOW+(uint32_t)i*16,XZ_EXTRA_LANE_COLUMN_US,1,-1,0,0};
+    struct xz_four_frame frame={&full,XZ_FOUR_ORDER,NOW+(uint32_t)i*16,XZ_EXTRA_LANE_COLUMN_US,1,-1,0,0,{0},{0}};
     xz_four_frame_draw(surface,PIXELS,&frame,marks);
    }
    step[2]=seconds()-t0;t0=seconds();
    for(int i=0;i<frames;i++){
-    struct xz_four_frame frame={&full,XZ_FOUR_ORDER,NOW+(uint32_t)i*16,XZ_EXTRA_LANE_COLUMN_US,1,0,0,0};
+    struct xz_four_frame frame={&full,XZ_FOUR_ORDER,NOW+(uint32_t)i*16,XZ_EXTRA_LANE_COLUMN_US,1,0,0,0,{0},{0}};
     xz_four_frame_draw(surface,PIXELS,&frame,marks);
    }
    step[3]=seconds()-t0;
@@ -123,7 +123,7 @@ int main(int argc,char **argv){
       after the theme, its pulse moving: copied from its cached still, and drawn whole every frame. */
    t0=seconds();
    for(int i=0;i<frames;i++){
-    struct xz_four_frame frame={NULL,XZ_FOUR_ORDER,NOW+(uint32_t)i*16,XZ_EXTRA_LANE_COLUMN_US,1,-1,0,1};
+    struct xz_four_frame frame={NULL,XZ_FOUR_ORDER,NOW+(uint32_t)i*16,XZ_EXTRA_LANE_COLUMN_US,1,-1,0,1,{0},{0}};
     xz_four_frame_draw(surface,PIXELS,&frame,NULL);
    }
    step[6]=seconds()-t0;t0=seconds();
@@ -225,7 +225,7 @@ int main(int argc,char **argv){
   if(reason==XZ_EXTRA_SYNC_WAIT_MASTER)d->sync.master_deck=-1;
   char name[80];
   render(&scene,XZ_FOUR_STACKED,-1,0);
-  struct xz_extra_lane_view lane={NOW,XZ_EXTRA_LANE_COLUMN_US,1,0};
+  struct xz_extra_lane_view lane={NOW,XZ_EXTRA_LANE_COLUMN_US,1,0,0};
   xz_extra_lane_draw(surface,XZ_WAVE_WIDTH,PIXELS,136,3,d,&lane,NULL);
   snprintf(name,sizeof name,"sync-%02d-f%d-lane",reason,matched);save(argv[2],name);
   render(&scene,XZ_FOUR_STACKED,0,0);snprintf(name,sizeof name,"sync-%02d-f%d-detail",reason,matched);save(argv[2],name);
@@ -246,7 +246,7 @@ int main(int argc,char **argv){
   }
   char name[80];
   render(&scene,XZ_FOUR_STACKED,-1,0);
-  struct xz_extra_lane_view lane={NOW,XZ_EXTRA_LANE_COLUMN_US,1,0};
+  struct xz_extra_lane_view lane={NOW,XZ_EXTRA_LANE_COLUMN_US,1,0,0};
   xz_extra_lane_draw(surface,XZ_WAVE_WIDTH,PIXELS,136,3,d,&lane,NULL);
   snprintf(name,sizeof name,"sync-variant-%d-lane",variant);save(argv[2],name);
   render(&scene,XZ_FOUR_STACKED,0,0);snprintf(name,sizeof name,"sync-variant-%d-detail",variant);save(argv[2],name);

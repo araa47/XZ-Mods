@@ -3,6 +3,7 @@
 #include "native_wave_runtime.h"
 #include "layout_cycle.h"
 #include "extra_lane.h"
+#include "lane_axis.h"
 #include "extra_detail.h"
 #include "classic_mixer_runtime.h"
 #include "route_card.h"
@@ -67,6 +68,8 @@ struct wave_buffers {
  uint16_t scratch[XZ_NATIVE_WAVE_PIXELS],footer[300*34];
  struct xz_extra_decks extra;                       /* the snapshot taken at the wave lock */
  struct xz_extra_lane_marks marks[XZ_EXTRA_DECKS];
+ struct {uint32_t transport,load,since_ms;} lane_from[XZ_EXTRA_DECKS]; /* lane_axis: when this lane's motion began */
+ uint32_t rest_us,lag_us;                           /* lane_axis: the axis and stock's lag last measured */
  uint8_t four_keep[XZ_FOUR_KEEP_BYTES];
 };
 XZ_DRAW_SLOT_POOL(struct wave_buffers,wave_buffers)
@@ -326,23 +329,92 @@ static void card_prepare(uint32_t now){
  /* The picture steps at 30 fps here: the wave surface's own rate is not known, so it is never asked for 60. */
  card_frame.step_ms=33u;
 }
+/* Stock's per-deck status frame, the one shell_model.c reads: its getter's code is checked once. */
+static int status_frames(uint32_t frame[2]){
+ static const unsigned char guard[16]={0x0c,0x30,0x90,0xe5,0x00,0x00,0x53,0xe3,0x03,0x00,0xa0,0x01,0x1e,0xff,0x2f,0x01};
+ static int checked; /* 0 not yet, 1 as expected, -1 other code */
+ int state=__atomic_load_n(&checked,__ATOMIC_RELAXED);
+ if(!state){
+  unsigned char code[16];if(xz_read_memory(0x249820,code,sizeof code))return 0;
+  state=memcmp(code,guard,sizeof code)?-1:1;__atomic_store_n(&checked,state,__ATOMIC_RELAXED);
+ }
+ uint32_t ui,watcher;
+ return state>0&&!word(0x1c8981c,&ui)&&ui&&!word(ui+0x38,&watcher)&&watcher&&!xz_read_memory(watcher+0xc,frame,8);
+}
+/* The player's sample position of a native deck that plays by itself (arcade/native_clock.c has the full reader). */
+static int engine_frames(unsigned deck,uint32_t *out){
+ uint32_t engine,range[2],player;unsigned char state[0x44];int32_t at;
+ if(word(0x010e9688,&engine)||!engine||xz_read_memory(engine+12,range,8)||range[1]<range[0]||(range[1]-range[0])/4<=deck||
+    word(range[0]+deck*4,&player)||!player||xz_read_memory(player+0xe64,state,sizeof state)||!state[0x13]||state[0x40])return 0;
+ memcpy(&at,state+(state[0x18]?0x1c:0x14),4);
+ if(at<0)return 0;
+ *out=(uint32_t)at;return 1;
+}
+/* The time axis of this frame's DECK 3/4 lanes (lane_axis.h): each lane's own column from the native lane it stands
+   beside, and how old the positions in stock's lanes are. Some eleven guarded reads, only in a frame that draws a
+   software lane. hidden: the native decks whose half a 2 DECKS frame gives to a software deck; the one still on screen
+   sets the axis then. An unreadable deck leaves the lane on the native zoom, drawn at now, as before. */
+static void lane_axis(struct wave_buffers *b,unsigned hidden,uint32_t column_us[XZ_EXTRA_DECKS],uint32_t lag_us[XZ_EXTRA_DECKS],unsigned *background){
+ uint32_t drawn[2]={0,0},frame[2]={0,0},lag=0;struct xz_lane_native native[2]={{0,0,0,0},{0,0,0,0}};
+ xz_layered_wave_view(drawn,background);
+ for(unsigned d=0;d<2;d++)if(hidden==1u<<d&&drawn[1-d])drawn[d]=0;
+ int active=-1;
+ if(drawn[0]||drawn[1]){
+  active=xz_native_focus_deck();
+  int frames=status_frames(frame);
+  for(int d=0;d<2;d++){
+   native[d].column_us=drawn[d];
+   unsigned char s[16]; /* +0x14 BPM, +0x18 BPM as analysed, +0x22 TEMPO (shell_model.c frame_fields) */
+   if(!drawn[d]||!frames||!frame[d]||xz_read_memory(frame[d]+0x14,s,sizeof s))continue;
+   int16_t tempo;memcpy(&native[d].bpm_x100,s,4);memcpy(&tempo,s+14,2);native[d].tempo_x100=tempo;native[d].known=1;
+  }
+  int playing=0;
+  for(int i=0;i<2&&!lag;i++){
+   int d=active==1?1-i:i;uint32_t shown,at; /* ui_PlayTrackTime: what ui_Playmode_Wave_ST_Init places the lane by */
+   if(native[d].known&&!word(0x3c6fc58u+(uint32_t)d*16u+12u,&shown)&&engine_frames((unsigned)d,&at)){
+    playing=1;lag=xz_lane_axis_lag_us(at,shown,native[d].tempo_x100);
+   }
+  }
+  /* The deck jumped between stock's reading and this one (a loop's end, a cue): no measure, the last one stands. */
+  if(playing&&!lag)lag=b->lag_us;
+  b->lag_us=lag;
+  int beside=xz_lane_axis_native(native,active,0);
+  if(beside>=0&&native[beside].known)b->rest_us=xz_lane_axis_scaled(native[beside].column_us,0,native[beside].tempo_x100);
+ }
+ uint32_t now=monotonic_ms();
+ for(unsigned i=0;i<XZ_EXTRA_DECKS;i++){
+  const struct xz_extra_deck *x=&b->extra.deck[i];
+  int bpm=(x->known&XZ_EXTRA_KNOWN(XZ_EXTRA_F_BPM))!=0,tempo=(x->known&XZ_EXTRA_KNOWN(XZ_EXTRA_F_TEMPO))!=0;
+  column_us[i]=xz_lane_axis_column(native,active,b->rest_us,bpm?x->bpm_x100:0,tempo?x->tempo_x100:0);
+  /* PLAY, a cue or a seek: nothing was heard at the new place before it, so the lane never steps back behind it. A
+     deck already running when its lane is first drawn has been there long enough. */
+  int moving=x->timeline.flags&XZ_EXTRA_TIMELINE_MOTION?x->timeline.moving:x->playing,seen=b->lane_from[i].since_ms!=0;
+  if(!seen||!moving||b->lane_from[i].transport!=x->timeline.transport_generation||b->lane_from[i].load!=x->timeline.load_revision){
+   b->lane_from[i].transport=x->timeline.transport_generation;b->lane_from[i].load=x->timeline.load_revision;
+   b->lane_from[i].since_ms=(seen||!moving?now:now-1000u)|1u;
+  }
+  int32_t since=(int32_t)(now-b->lane_from[i].since_ms);if(since<0)since=0; /* the odd millisecond */
+  lag_us[i]=(uint32_t)since<lag/1000u?(uint32_t)since*1000u:lag;
+ }
+}
 /* Both DECK 3/4 lanes, the native lanes' deck tags and the open detail panel (extra_detail.h), before the
    theme. Decks 3 and 4 down: the native tags and a dark tint in their lanes; the card comes after the theme. */
 static void draw_extra(uint16_t *pixels,uint32_t count){
  struct wave_buffers *b=wave_buffers_held();if(!b)return;
+ struct xz_four_frame frame={&b->extra,four_frame_order,0,0,1,-1,0,!four_frame_live,{0},{0}};
+ if(four_frame_live)lane_axis(b,0,frame.lane_column_us,frame.lane_lag_us,&frame.background);
  uint32_t now=monotonic_ms();
  four_frame_detail=four_frame_live?__atomic_load_n(&detail_deck,__ATOMIC_ACQUIRE):-1;
  card_prepare(now);
- struct xz_four_frame frame={&b->extra,four_frame_order,now,0,1,four_frame_detail,detail_notice_now(now),!four_frame_live};
- xz_layered_wave_view(&frame.column_us,&frame.background);
+ frame.now_ms=now;frame.detail=four_frame_detail;frame.notice=detail_notice_now(now);
  xz_four_frame_draw(pixels,count,&frame,b->marks);
 }
 /* 2 DECKS with a side on DECK 3 or 4: its half before the theme, the one theme pass with the native decks'
    and the software halves' layer pixels kept, then the banner over the finished surface. */
 static void draw_two(uint16_t *pixels,uint32_t count){
  struct wave_buffers *b=wave_buffers_held();if(!b)return;
- struct xz_two_frame f={&b->extra,two_frame_pair,monotonic_ms(),0,1};
- xz_layered_wave_view(&f.column_us,&f.background);
+ struct xz_two_frame f={&b->extra,two_frame_pair,0,0,1,{0},{0}};
+ lane_axis(b,two_frame_pair,f.lane_column_us,f.lane_lag_us,&f.background);f.now_ms=monotonic_ms();
  xz_two_frame_draw(pixels,count,&f,b->marks);
 }
 static void style_two(uint16_t *pixels,uint32_t count){
@@ -373,7 +445,7 @@ static void style_four(uint16_t *pixels,uint32_t count){
   xz_native_skin_wave_pixels(pixels,536,268,-1);
   xz_four_restore(&g,&m,pixels,b->four_keep);
   /* The deck badges keep their own colours in every theme (deck_colour.h). */
-  struct xz_four_frame frame={&b->extra,four_frame_order,0,0,0,four_frame_detail,0,!four_frame_live};
+  struct xz_four_frame frame={&b->extra,four_frame_order,0,0,0,four_frame_detail,0,!four_frame_live,{0},{0}};
   xz_four_identity_draw(pixels,count,&frame);
  }
  ram_four(pixels);

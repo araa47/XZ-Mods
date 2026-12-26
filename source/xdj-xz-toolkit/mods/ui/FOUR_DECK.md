@@ -271,11 +271,24 @@ waiting and blocked reasons. A software master reads `3/4 MASTER`; it does
 not claim to drive native DECK 1 or DECK 2. HOT CUE CALL is separate from pads
 off. The detail panel also shows the complete pad bank and deck modes.
 
-Zoom matches the native lanes: the layered column hook records the first
-sample the stock drew at columns 0, 268 and 535 each frame and takes the longer
-side of the playhead, since a clamped track start or end only shortens one side
-(`xz_layered_wave_view`). Before any native column is seen the lanes use one
-PWV7 sample per column, the zoom measured on the device capture. The position
+Every lane is on one time axis (`lane_axis.h`). Stock scales each native deck by
+itself: the active deck's column is the zoom, and while both decks play at one
+BPM the other's is the zoom times its speed over the active deck's, so beats that
+sound together stand together. The column hook passes on both scales
+(`xz_layered_wave_view`), and a software lane takes the column of the native lane
+whose BPM is nearest times its own speed over that deck's. The two lanes shared
+DECK 2's column (DECK 1's without it) until 2026-12-27: at 130.0 BPM with TEMPO
++5.65, 0, 0 and +6.60 DECK 4's beats were up to 19 pixels out. In 2 DECKS with one
+side on DECK 3 or 4 the stock lane left on screen sets the axis. With no native
+lane the last axis stays, at first one PWV7 sample per column.
+
+Stock also reads its positions on another task (10 ms cycle) and draws them later
+in the frame. The software lanes step back by the same time, measured each frame
+as the engine's position now against the position stock drew (`lane_axis` in
+`native_wave_runtime.c`), so they do not run some 2 pixels ahead; a deck that has
+just started or jumped never steps back behind where it began.
+`verify_classic_wave_align.py` reads every beat back from the surface over a model
+of stock's drawing. The position
 uses the existing qualified timeline with bounded extrapolation, including
 reverse and loop wrap. Legacy snapshots use `elapsed_ms` advanced from
 `elapsed_at_ms` at the tempo, for at most one second.

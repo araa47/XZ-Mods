@@ -250,10 +250,10 @@ int main(void){
     (playheads, waveforms, marks) as closed. */
  for(int order=XZ_FOUR_STACKED;order<=XZ_FOUR_MIXER;order++){
   struct xz_four_layout g;assert(xz_four_layout_get(order,&g));
-  struct xz_four_frame frame={&s,order,1000,XZ_EXTRA_LANE_COLUMN_US,1,-1,0,0};
+  struct xz_four_frame frame={&s,order,1000,XZ_EXTRA_LANE_COLUMN_US,1,-1,0,0,{0},{0}};
   for(size_t i=0;i<PIXELS;i++)closed[i]=manual[i]=(uint16_t)(0x1357+i%5);
   assert(xz_four_frame_draw(closed,PIXELS,&frame,marks));
-  struct xz_extra_lane_view lv={1000,XZ_EXTRA_LANE_COLUMN_US,1,0};
+  struct xz_extra_lane_view lv={1000,XZ_EXTRA_LANE_COLUMN_US,1,0,0};
   for(unsigned i=0;i<2;i++){lv.lit=i?s.right_on_4:s.left_on_3;assert(xz_extra_lane_draw_wave(manual,XZ_WAVE_WIDTH,PIXELS,g.lane_y[2+i],3+i,&s.deck[i],&lv,NULL));}
   assert(xz_four_badge_draw(manual,XZ_WAVE_WIDTH,PIXELS,g.lane_y[0],1,1)&&xz_four_badge_draw(manual,XZ_WAVE_WIDTH,PIXELS,g.lane_y[1],2,1));
   assert(!memcmp(closed,manual,sizeof closed));
@@ -277,7 +277,7 @@ int main(void){
  for(int order=XZ_FOUR_STACKED;order<=XZ_FOUR_MIXER;order++)for(int state=0;state<4;state++){
   struct xz_four_layout g;assert(xz_four_layout_get(order,&g));
   int detail=state==1?0:state==2?1:-1,down=state==3;
-  struct xz_four_frame frame={&s,order,1000,XZ_EXTRA_LANE_COLUMN_US,1,detail,0,down};
+  struct xz_four_frame frame={&s,order,1000,XZ_EXTRA_LANE_COLUMN_US,1,detail,0,down,{0},{0}};
   for(size_t i=0;i<PIXELS;i++)closed[i]=(uint16_t)(0x1357+i%5);
   assert(xz_four_frame_draw(closed,PIXELS,&frame,marks));
   for(size_t i=0;i<PIXELS;i++)open[i]=(uint16_t)~closed[i];
@@ -293,7 +293,7 @@ int main(void){
   }
   assert(kept==(detail>=0?22u*22u+4u*10u*11u:(down?2u:4u)*XZ_FOUR_NUMBER_BOX*XZ_FOUR_NUMBER_BOX));
  }
- struct xz_four_frame bad={&s,7,1000,0,1,-1,0,0};
+ struct xz_four_frame bad={&s,7,1000,0,1,-1,0,0,{0},{0}};
  assert(!xz_four_frame_draw(closed,PIXELS,&bad,marks));bad.order=XZ_FOUR_STACKED;
  assert(!xz_four_frame_draw(closed,PIXELS-1,&bad,marks)&&!xz_four_frame_draw(NULL,PIXELS,&bad,marks));
  bad.decks=NULL;assert(!xz_four_frame_draw(closed,PIXELS,&bad,marks));

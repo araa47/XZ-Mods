@@ -23,7 +23,7 @@ int main(void){
   if(round%11==0)d.elapsed_ms=0;
   if(round%4==0){d.known|=K(LOOP);d.loop.active=1;d.loop.in_ms=d.elapsed_ms;d.loop.out_ms=d.elapsed_ms+1+rand()%3000;}
   uint32_t zoom=round%6==0?1u+(uint32_t)rand()%200000u:round%2?6667u:3333u*(1u+(uint32_t)rand()%8u);
-  struct xz_extra_lane_view view={1000,zoom,(unsigned)(round&1),1};int full=round%3==1;unsigned height=full?FULL:LANE,y=full?XZ_TWO_LANE_Y(1):68u*(unsigned)(round%3);
+  struct xz_extra_lane_view view={1000,zoom,(unsigned)(round&1),1,0};int full=round%3==1;unsigned height=full?FULL:LANE,y=full?XZ_TWO_LANE_Y(1):68u*(unsigned)(round%3);
   assert((full?xz_extra_lane_draw_full:xz_extra_lane_draw_wave)(pixels,WIDTH,WIDTH*XZ_WAVE_HEIGHT,y,3u+(unsigned)(round&1),&d,&view,&marks));
   int32_t pos;assert(xz_extra_lane_position_ms(&d,1000,&pos));
   struct xz_layered_data look={(const uint8_t *)wave,count,381,XZ_LAYERED_THREE_BAND,{0,0,0}};int64_t span_us=(int64_t)span*1000;

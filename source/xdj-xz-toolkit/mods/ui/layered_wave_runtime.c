@@ -82,22 +82,17 @@ __attribute__((visibility("default"))) uint32_t xz_layered_wave_proof_v1[12]={2}
 /* Columns stock drew itself, any waveform mode (column below); 0 a second while both decks show 3-BAND or STEMS. */
 __attribute__((visibility("default"),used)) uint32_t xz_layered_stock_columns_v1;
 static _Thread_local long frame_began;
-/* Native zoom: the first sample a frame drew at columns 0, 268 (the playhead) and 535, per deck.
-   Near a track's start or end the stock clamps one side, which only shortens that side's span, so
-   the zoom is the longer side. Background mode 1 (grey) until a frame is seen. */
-static const unsigned zoom_x[3]={0,268,WIDTH-1};
-static _Thread_local struct {uint32_t first[2][3];uint8_t seen[2];} zoom;
-static uint32_t zoom_column_us,zoom_background=1;
+/* The scale stock drew each deck's columns with this frame, samples of 1/150 s a column: the hooked function's own
+   argument (s0), a hundredth fine and different on the two decks (lane_axis.h). Until 2026-12-27 it was measured from
+   the first samples of three columns, a third of a percent coarse, and one value stood for both decks. Background
+   mode 1 (grey) until a frame is seen. */
+static _Thread_local float zoom_scale[2];
+static uint32_t zoom_column_us[2],zoom_background=1;
 static void zoom_fold(void){
  for(unsigned d=0;d<2;d++){
-  const uint32_t *f=zoom.first[d];
-  if(zoom.seen[d]!=7||f[1]<f[0]||f[2]<f[1]||f[2]-f[0]>150u*600u)continue;
-  uint32_t a=(uint32_t)((uint64_t)(f[1]-f[0])*1000000u/150u/(zoom_x[1]-zoom_x[0]));
-  uint32_t b=(uint32_t)((uint64_t)(f[2]-f[1])*1000000u/150u/(zoom_x[2]-zoom_x[1]));
-  if(a<b)a=b;
-  if(a)__atomic_store_n(&zoom_column_us,a,__ATOMIC_RELAXED);
+  float samples=zoom_scale[d];zoom_scale[d]=0;
+  __atomic_store_n(&zoom_column_us[d],samples>=.01f&&samples<=64.f?(uint32_t)(samples*(1000000.f/150.f)+.5f):0u,__ATOMIC_RELAXED);
  }
- memset(&zoom,0,sizeof(zoom));
 }
 static long now_us(void){struct timeval t;gettimeofday(&t,NULL);return t.tv_sec*1000000L+t.tv_usec;}
 
@@ -358,8 +353,8 @@ void xz_layered_wave_end(void){
  }
  memset(&frame,0,sizeof(frame));
 }
-void xz_layered_wave_view(uint32_t *column_us,unsigned *background){
- if(column_us)*column_us=__atomic_load_n(&zoom_column_us,__ATOMIC_RELAXED);
+void xz_layered_wave_view(uint32_t column_us[2],unsigned *background){
+ if(column_us)for(unsigned d=0;d<2;d++)column_us[d]=__atomic_load_n(&zoom_column_us[d],__ATOMIC_RELAXED);
  if(background)*background=__atomic_load_n(&zoom_background,__ATOMIC_RELAXED);
 }
 const struct xz_layered_col *xz_layered_wave_drawn(unsigned deck,struct xz_layered_data *look){
@@ -441,9 +436,8 @@ static void XZ_WAVE_ABI column(unsigned deck,unsigned x,unsigned first,unsigned 
   __atomic_fetch_add(&xz_layered_stock_columns_v1,1,__ATOMIC_RELAXED);
  }
  if(deck<2&&end>first&&native_columns[deck]<WIDTH)native_columns[deck]++;
- if(deck<2)for(unsigned k=0;k<3;k++)if(x==zoom_x[k]){
-  zoom.first[deck][k]=first;zoom.seen[deck]|=(uint8_t)(1u<<k);
-  __atomic_store_n(&zoom_background,bg,__ATOMIC_RELAXED);
+ if(deck<2&&zoom_scale[deck]!=scale){
+  zoom_scale[deck]=scale;__atomic_store_n(&zoom_background,bg,__ATOMIC_RELAXED);
  }
 }
 void xz_layered_wave_protect(const uint16_t *pixels){xz_layered_wave_protect_decks(pixels,3u);}

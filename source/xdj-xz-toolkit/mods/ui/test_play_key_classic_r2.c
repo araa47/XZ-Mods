@@ -11,7 +11,7 @@ static uint16_t rendered[800*480],before[800*480],popup[800*480];
 static int render_order;
 static void extra_draw(uint16_t *pixels,uint32_t count){
  struct xz_four_layout g;assert(xz_four_layout_get(render_order,&g));
- struct xz_extra_lane_view view={1000,XZ_EXTRA_LANE_COLUMN_US,1,0};
+ struct xz_extra_lane_view view={1000,XZ_EXTRA_LANE_COLUMN_US,1,0,0};
  for(int d=0;d<2;d++)assert(xz_extra_lane_draw(pixels,536,count,g.lane_y[d+2],(unsigned)d+3,&fixture_extra.deck[d],&view,NULL));
 }
 static void classic_scene(int theme,int order){

@@ -111,6 +111,7 @@ struct xz_four_frame {
  int detail, notice;        /* open panel (-1 none) and its enum xz_extra_detail_notice */
  int placeholders;          /* DECK 3 and 4 not connected: native tags lit, their lanes a dark tint (route_card.h
                                covers them after the theme); decks may be NULL */
+ uint32_t lane_column_us[XZ_EXTRA_DECKS],lane_lag_us[XZ_EXTRA_DECKS]; /* DECK 3 and 4's own (lane_axis.h); column 0: column_us */
 };
 int xz_four_frame_draw(uint16_t *pixels,size_t count,const struct xz_four_frame *,struct xz_extra_lane_marks *marks);
 /* After a theme pass over the drawn frame: the deck number boxes (deck_colour.h) again, in their own colours,

@@ -109,15 +109,18 @@ static int tick_row(unsigned s){return (s>=4&&s<=13)||(s>=118&&s<=127);}
 static int64_t floor_div(int64_t a,int64_t b){return a>=0?a/b:-((-a+b-1)/b);}
 
 int xz_extra_lane_position_ms(const struct xz_extra_deck *d,uint32_t now_ms,int32_t *out){
+ return xz_extra_lane_position_lagged(d,now_ms,0,out);
+}
+int xz_extra_lane_position_lagged(const struct xz_extra_deck *d,uint32_t now_ms,uint32_t lag_us,int32_t *out){
  if(!d||!out)return 0;
  int have=(d->known&K(ELAPSED))!=0;
  int64_t p=have?d->elapsed_ms:0;
  if(d->known&K(TIMELINE)){
   /* The frame's own instant, with the drawing horizon (ledger 1e): the 50 ms one stopped the lanes short. */
   double projected;
-  if(xz_extra_project_display_us(d,(uint64_t)now_ms*1000u+500u,&projected)){p=(int64_t)projected;have=1;}
+  if(xz_extra_project_lagged_us(d,(uint64_t)now_ms*1000u+500u,lag_us,&projected)){p=(int64_t)projected;have=1;}
  }else if((d->known&K(PLAYING))&&d->playing&&d->elapsed_at_ms){
-  int32_t age=(int32_t)(now_ms-d->elapsed_at_ms);
+  int32_t age=(int32_t)(now_ms-d->elapsed_at_ms)-(int32_t)(lag_us/1000u);
   if(age<0)age=0;else if(age>1000)age=1000;
   int64_t speed=10000+((d->known&K(TEMPO))?d->tempo_x100:0);
   if(speed>0)p+=(int64_t)age*speed/10000;
@@ -311,7 +314,7 @@ static int draw_lane(uint16_t *pixels,size_t stride,size_t count,unsigned lane_y
  uint16_t *lane=pixels+(size_t)lane_y*stride;
  unsigned rows[FULL];for(unsigned r=0;r<height;r++)rows[r]=xz_wave_lane_row(r,height);
  int loaded=d&&d->loaded;
- int32_t pos=0;int placed=loaded&&xz_extra_lane_position_ms(d,view->now_ms,&pos);
+ int32_t pos=0;int placed=loaded&&xz_extra_lane_position_lagged(d,view->now_ms,view->lag_us,&pos);
  uint32_t column_us=view->column_us?view->column_us:XZ_EXTRA_LANE_COLUMN_US;
  struct xz_layered_data look={0};
  int wave=placed&&(d->known&K(WAVE))&&d->wave.columns&&d->wave.count&&d->wave.span_ms;
@@ -440,11 +443,12 @@ static const unsigned two_lane_y[2]={XZ_TWO_LANE_Y(0),XZ_TWO_LANE_Y(1)};
 int xz_two_frame_draw(uint16_t *pixels,size_t count,const struct xz_two_frame *f,struct xz_extra_lane_marks marks[2]){
  if(marks)memset(marks,0,2*sizeof *marks);
  if(!pixels||!f||!f->decks||count<(size_t)WIDTH*XZ_WAVE_HEIGHT||!(f->pair&3u)||(f->pair&~3u))return 0;
- struct xz_extra_lane_view view={f->now_ms,f->column_us,f->background,1};
+ struct xz_extra_lane_view view={f->now_ms,f->column_us,f->background,1,0};
  for(unsigned side=0;side<2;side++){
   if(!(f->pair&(1u<<side)))continue;
   /* The right half starts at the separator rows above native DECK 2's lane; they stay black, as stock leaves them. */
   if(side)memset(pixels+(size_t)XZ_TWO_HALF_Y(1)*WIDTH,0,(size_t)(XZ_TWO_LANE_Y(1)-XZ_TWO_HALF_Y(1))*WIDTH*sizeof *pixels);
+  view.column_us=f->lane_column_us[side]?f->lane_column_us[side]:f->column_us;view.lag_us=f->lane_lag_us[side];
   xz_extra_lane_draw_full(pixels,WIDTH,count,two_lane_y[side],3+side,&f->decks->deck[side],&view,marks?&marks[side]:NULL);
  }
  return 1;

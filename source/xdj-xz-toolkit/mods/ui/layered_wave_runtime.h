@@ -15,9 +15,9 @@ int xz_layered_wave_active(void);
 void xz_layered_wave_configure(int mode,const uint32_t stem_rgb[3]);
 void xz_layered_wave_begin(uint16_t *pixels);
 void xz_layered_wave_end(void);
-/* The native lanes' zoom (audio microseconds per column, 0 before any lane is drawn) and column
-   background mode. Any thread. */
-void xz_layered_wave_view(uint32_t *column_us,unsigned *background);
+/* What one column of each native deck's lane showed in the last frame (track microseconds, 0 for a deck that drew no
+   lane) and the column background mode. Stock scales each deck by itself (lane_axis.h). Draw thread, after _end. */
+void xz_layered_wave_view(uint32_t column_us[2],unsigned *background);
 /* Draw thread, after _end: how many columns the player drew from waveform data for native deck (0 or 1) since
    _begin, capped at 536; -1 when the column hook is not installed (nothing is known). */
 int xz_layered_wave_native_columns(unsigned deck);
