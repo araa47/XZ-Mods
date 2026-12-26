@@ -31,7 +31,8 @@ struct xz_aac {
     uint32_t *offset;
     uint16_t *bytes;
     int borrowed;
-    uint32_t units, rate, asc_len;
+    int cut;                      /* the file ends before the units its table lists */
+    uint32_t units, rate, channels, asc_len; /* channels: of the file; the reader gives two */
     unsigned char asc[64];
     uint32_t held, next;          /* the unit in pcm, and the unit the decoder's history is ready for */
     uint64_t at;                  /* file position after the last read, or UINT64_MAX */
@@ -134,7 +135,7 @@ static int xz_aac_open_config(struct xz_aac *a, const unsigned char *config, uin
     if (info.object_type != FAAD_OBJ_LC) { *why = XZ_MEDIA_HE_AAC; return 0; }
     if (info.frame_samples != XZ_AAC_FRAME || !info.channels || info.channels > 2 || info.sample_rate < 32000 ||
         info.max_output_bytes > sizeof a->pcm) return 0;
-    a->rate = info.sample_rate;
+    a->rate = info.sample_rate; a->channels = info.channels;
     if (length <= sizeof a->asc) { memcpy(a->asc, config, length); a->asc_len = length; }
     *why = XZ_MEDIA_UNREADABLE;
     return 1;
@@ -204,7 +205,7 @@ static int xz_aac_index(struct xz_aac *a, const struct xz_mp4_box *stbl, uint64_
         uint64_t at = xz_mp4_u32(entry);
         if (chunks.width == 8) at = at << 32 | xz_mp4_u32(entry + 4);
         for (uint32_t n = 0; n < per_chunk && i < units; ++n, ++i) {
-            if (at > UINT32_MAX || at + a->bytes[i] > file_bytes) { units = i; break; }
+            if (at > UINT32_MAX || at + a->bytes[i] > file_bytes) { a->cut = 1; units = i; break; }
             a->offset[i] = (uint32_t)at; at += a->bytes[i];
         }
     }

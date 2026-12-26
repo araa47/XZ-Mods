@@ -51,6 +51,7 @@ SAMPLE_RATES = tuple(sorted(PROFILES))
 DEFAULT_SAMPLE_RATE = 44100
 UNLABELLED_RATE = 96000  # an index entry or manifest without sample_rate
 WRITER = "XZ Mods"
+AAC_SUFFIXES = ("m4a", "mp4", "aac")
 REFUSAL = "OverCue already prepared this track. XZ Mods left it unchanged."
 ID_TAKEN = ("Another OverCue entry already uses this track id from the exported library for a different file. "
             "XZ Mods left it unchanged.")
@@ -576,6 +577,9 @@ def source_record(file_path, source_sha256, source_codec, source=None):
     source = source or {}
     record = {"file_path": file_path, "sha256": source_sha256, "codec": source_codec,
               "sample_rate": int(source.get("sample_rate") or 44100)}
+    if source_codec in AAC_SUFFIXES:
+        # The stems keep the encoder's delay, as all four decks of the player do: nothing is trimmed or padded.
+        record.update(codec="aac", aac={"timeline": "player"})
     mp3 = source.get("mp3")
     if source_codec == "mp3" and isinstance(mp3, dict):
         record["mp3"] = {"lame_tag": bool(mp3.get("lame_tag")), "delay_frames": int(mp3.get("delay_frames", 0)),
