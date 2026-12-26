@@ -8,8 +8,15 @@
 #include <stdint.h>
 static uint32_t probe_generation_add(uint32_t *,uint32_t,int);
 #define __atomic_add_fetch probe_generation_add
+#define xz_oc_stream_unproven probe_unproven /* the stream's own rule: test_stem_jump.c */
 #include "../runtime.c"
+#undef xz_oc_stream_unproven
 #undef __atomic_add_fetch
+static unsigned unproven_calls;static int64_t unproven_position;static float unproven_levels[4];
+size_t probe_unproven(struct xz_oc_stream *s,float *pcm,size_t frames,int64_t position,const float levels[4]){
+ (void)s;unproven_calls++;unproven_position=position;memcpy(unproven_levels,levels,sizeof(unproven_levels));
+ memset(pcm,0,frames*2*sizeof(float));return frames;
+}
 #include <sys/mman.h>
 #include "../../ram/budget.h"
 /* Stock common::PcmReader layout, firmware 1.26, from the disassembly, for this test's
@@ -485,6 +492,9 @@ static void jump_case_run(unsigned char *memory, const struct publication *p, co
     printf("jump case %s: %s\n", c->name, c->expect == EXPECT_MIXED ? "mixed" : "left as stock");
 }
 
+static int noop_live_have(void *ctx, unsigned role, uint32_t first, uint32_t count);
+static int noop_live_page(void *ctx, unsigned role, uint32_t idx, struct xz_oc_page *entry,
+                          unsigned char *compressed, uint32_t cap);
 static void jump_ring_test(void)
 {
     unsigned char *memory = low_native_fixture();
@@ -523,6 +533,19 @@ static void jump_ring_test(void)
         {"stale base after a reset", 30000, 0, 20000, 0, 1, UINT32_MAX, 0, 0, -1, EVENT_NONE, 0, 0, 30000, EXPECT_STALE, 3},
     };
     for (unsigned i = 0; i < sizeof(cases) / sizeof(cases[0]); ++i) jump_case_run(memory, &p, &cases[i]);
+    /* The same stale block with prepared stems and one of them muted: the stream takes the muted stem's share out. */
+    {
+        static const struct xz_oc_page_source src = {.have = noop_live_have, .page = noop_live_page};
+        struct xz_oc_live desc = {.source = &src, .codec = 1, .frames = 32768, .page_count = 1, .deck_frames = 32768};
+        char err[160] = ""; float block[JUMP_BLOCK * 2];
+        p.prepared = xz_oc_stream_open_live(&desc, 44100, "/media/usb1/track.mp3", err, sizeof err); assert(p.prepared);
+        assert(!unproven_calls); /* without prepared stems the block stays as stock */
+        assert(stream_hook(memory, 30000, block, JUMP_BLOCK) == JUMP_BLOCK);
+        assert(unproven_calls == 1 && unproven_position == 30000 && unproven_levels[0] == 1 && unproven_levels[1] == 1 && unproven_levels[2] == 0);
+        for (unsigned i = 0; i < JUMP_BLOCK * 2; ++i) assert(block[i] == 0);
+        xz_oc_stream_close(p.prepared); p.prepared = NULL;
+        puts("PASS an unproven block with a stem muted is not left as the full mix");
+    }
     stock_model = NULL; stock_event = EVENT_NONE;
     __atomic_store_n(&decks[0].published, NULL, __ATOMIC_SEQ_CST);
     __atomic_store_n(&running, 0, __ATOMIC_RELEASE);

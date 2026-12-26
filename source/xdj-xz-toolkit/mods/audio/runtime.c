@@ -665,7 +665,8 @@ static uint32_t stream_hook(void *self, int32_t position, void *buffer, uint32_t
             /* Left as stock, but with every stem at one level the stems add nothing to the deck's own audio: that
                level may go on any audio, silence too. The first blocks after PLAY from a position set while paused
                (a seek, not CUE) are not proven (unit, r202: 15 blocks, 2.7 ms of the full mix at -42 dBFS with
-               every stem at 0). */
+               every stem at 0). With the stems at different levels, the lowest is the share of the block that no stem
+               exceeds: a muted stem is not heard through it. */
             if (current && p->prepared) {
                 struct xz_stem_levels levels = get_levels(deck);
                 uint32_t bass_bits = __atomic_load_n(&deck->levels[3], __ATOMIC_RELAXED);
@@ -675,6 +676,9 @@ static uint32_t stream_hook(void *self, int32_t position, void *buffer, uint32_t
                     (xz_oc_stream_stem_count(p->prepared) < 4 || bass == level)) {
                     float *pcm = (float *)buffer + span.skip * 2;
                     for (uint32_t k = 0; k < span.frames * 2; ++k) pcm[k] *= level;
+                } else {
+                    const float values[4] = {levels.drums, levels.harmonics, levels.vocals, bass};
+                    xz_oc_stream_unproven(p->prepared, (float *)buffer + span.skip * 2, span.frames, span.source_position, values);
                 }
             }
             if(native_started){
