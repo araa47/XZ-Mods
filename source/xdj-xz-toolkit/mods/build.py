@@ -251,7 +251,7 @@ AUDIO_OBJECTS = {
 # multiply/add contraction. Without these flags zig 0.14 and later make a library call of every operation.
 DISPLAY_MATH_SOURCES = (
     "shell/shell_wave.c", "shell_runtime.c", "shell_runtime_core.c", "arcade/native_clock.c",
-    "ui/cable_anim.c", "ui/extra_lane.c", "jog_display_runtime.c", "ui_runtime.c",
+    "ui/cable_anim.c", "ui/extra_lane.c", "ui/native_wave_runtime.c", "jog_display_runtime.c", "ui_runtime.c",
     "ui/stem_rows.c", "ui/ui.c", "ui/ui_draw.c", "ui/native_skin_runtime.c",
 )
 
@@ -501,7 +501,7 @@ def main() -> None:
                str(ROOT / "ui/stem_pads.c"), str(ROOT / "ui/beat_jump.c"),
                str(ROOT / "ui/native_led.c"),
                str(ROOT / "ui/native_wave.c"),
-               str(ROOT / "ui/native_wave_runtime.c"),
+               src_or_vfp("ui/native_wave_runtime.c"),
                src_or_vfp("ui/extra_lane.c"), str(ROOT / "ui/extra_detail.c"),
                str(ROOT / "ui/classic_mixer.c"), str(ROOT / "ui/classic_mixer_runtime.c"), str(ROOT / "ui/classic_column.c"),
                str(ROOT / "ui/layered_wave.c"), str(ROOT / "ui/layered_wave_source.c"), str(layered_object),
