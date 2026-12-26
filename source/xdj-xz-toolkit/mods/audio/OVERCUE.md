@@ -69,7 +69,13 @@ read files, lock a mutex, or wait. Unchanged full-mix playback retains the nativ
 samples. A pending new selection keeps a covered previous mix or native
 audio until its cache is ready. Once a mute is applied, a cache miss cannot
 restore that stem. If all matching cache coverage is lost, the remaining
-native-source contribution is retained and prepared contributions wait for data.
+native-source contribution is retained and prepared contributions wait for data,
+however long the stick takes: with a stem fully muted the deck is quiet until its
+part is decoded, and it never plays the full mix instead. A jump of 16,384 frames
+or more to a part that is not decoded puts a still pending selection in force the
+same way (a loop's wrap does not count). The full mix comes back by itself only when
+the stems end for the track, or after 1.5 s while a RAM copy of the stem files is
+refused. `tests/verify_stem_jump.py` holds these rules.
 Any selection reads at most two singles, because the quietest stem is carried by
 the native source. Windows follow the playing direction. Four consecutive backward
 blocks place new windows behind the playhead, so reverse playback refills about as
@@ -193,7 +199,7 @@ Their stems (`extra_stems.c`) use the same stream and store as above through `xz
   Its claim is ENGAGED while a level is off unity and for two minutes after, as on decks 1 and 2, and the first deck to
   engage keeps its store. (Until 2026-12-27 it stayed PRELOAD, and a deck 1 or 2 that began to use its stems took
   segments from a deck 3 or 4 in the middle of a mix.)
-- With no windows, a block the store does not hold is played as a prepared stream plays one with no window: the levels
+- With no windows, a block the store does not hold is played with the levels
   held for up to 1.5 s (quiet, with a stem fully muted), then the whole track. So the store takes the segment after the
   playhead without the slide margin (`overcue_flat.h` `next_first`): with the margin a deck reached the last segment of
   a track longer than its grant before the store had taken it. `tests/verify_extra_stems.py` plays a muted deck across
