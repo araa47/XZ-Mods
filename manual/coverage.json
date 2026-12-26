@@ -458,6 +458,11 @@
    "why": "software deck SYNC engage, tempo and beat alignment"
   },
   {
+   "path": "source/xdj-xz-toolkit/mods/shell_runtime_core.c",
+   "chapter": "browse",
+   "why": "TRACK SEARCH over MODERN's list on decks 1 and 2: next, previous, and held with the jog (xz_shrt_ts_*)"
+  },
+  {
    "path": "source/xdj-xz-toolkit/mods/extra_stems.c",
    "chapter": "stems",
    "why": "prepared stems on decks 3 and 4: mutes, levels, BYPASS and what a new track resets"
