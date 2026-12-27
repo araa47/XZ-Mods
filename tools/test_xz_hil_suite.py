@@ -1,322 +1,428 @@
 #!/usr/bin/env python3
-"""Unit tests for tools/xz_hil_suite.py over a stand-in XZDV/XZDR TCP server."""
+"""Tests of tools/xz_hil_suite.py without a unit: python3 -m unittest tools/test_xz_hil_suite.py
+
+The checks run against a stand-in player that keeps decks, LOAD LOCK, a playlist and a recorder, and can be told to fail
+the way a real one did. Its screen is drawn from the same geometry the suite reads."""
 from __future__ import annotations
 
-import hashlib
+import array
+import contextlib
 import io
 import json
 import math
 from pathlib import Path
-import socket
-import struct
 import sys
 import tempfile
-import threading
 import unittest
+from unittest import mock
 import wave
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import xz_hil_suite as hil  # noqa: E402
-import xz_hw_test as hw     # noqa: E402
 
+hw = hil.hw
 TOKEN = 'hil-test-token-1234567890'
 
 
-def make_clean_wav(seconds: float = 3.2, freq: float = 220.0) -> bytes:
-    buf = io.BytesIO()
-    nframes = int(hw.RATE * seconds)
-    samples = bytearray()
-    for i in range(nframes):
-        v = int(10000 * math.sin(2.0 * math.pi * freq * i / hw.RATE))
-        samples += struct.pack('<hh', v, v)
-    with wave.open(buf, 'wb') as w:
+def sound(seconds: float, hole: bool = False) -> bytes:
+    out = array.array('h')
+    for i in range(int(hw.RATE * seconds)):
+        v = int(9000 * math.sin(2 * math.pi * 220 * i / hw.RATE) + 2000 * math.sin(2 * math.pi * 331.7 * i / hw.RATE))
+        if hole and hw.RATE < i < hw.RATE + 400:
+            v = 0
+        out.extend((v, v))
+    buffer = io.BytesIO()
+    with wave.open(buffer, 'wb') as w:
         w.setnchannels(2)
         w.setsampwidth(2)
         w.setframerate(hw.RATE)
-        w.writeframes(bytes(samples))
-    return buf.getvalue()
+        w.writeframes(out.tobytes())
+    return buffer.getvalue()
 
 
-class FakeXZServer:
-    """Implements the binary XZDV/XZDR v1 Developer Bridge protocol for all 6 HIL checks."""
+class Canvas:
+    def __init__(self):
+        self.words = array.array('H', [0]) * (hw.WIDTH * hw.HEIGHT)
 
-    def __init__(self, wedge_sfs: bool = False, bad_wav: bool = False):
-        self.wedge_sfs = wedge_sfs
-        self.bad_wav = bad_wav
-        self.pid = 1412
-        self.reload_id = 0
-        self.last_reload = None
-        self.load_lock = 0
-        self.interface_modern = 0
-        self.screen_id = 0  # 0=PLAY, 1=BROWSE
-        self.tracks = [101, 102, 103, 104]
-        self.decks = {
-            0: {'id': 0, 'playing': 0, 'elapsed': 1000, 'load_state': 4, 'sub_state': 0},
-            1: {'id': 0, 'playing': 0, 'elapsed': 1000, 'load_state': 4, 'sub_state': 0},
-            2: {'rev': 1, 'loaded': 0, 'playing': 0, 'elapsed': 1000},
-            3: {'rev': 1, 'loaded': 0, 'playing': 0, 'elapsed': 1000},
-        }
-        self.route_up = 1
-        self.track_next_held = False
-        self.sfs_loads = 0
-        self.rec_active = 0
-        self.rec_gen = 1
-        self.arm_token = 77
-        self.recordings = {}
-        self.uploads = {}
+    def box(self, x, y, w, h, colour):
+        for j in range(y, y + h):
+            self.words[j * hw.WIDTH + x:j * hw.WIDTH + x + w] = array.array('H', [colour]) * w
 
-        self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        self.sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-        self.sock.bind(('127.0.0.1', 0))
-        self.sock.listen(4)
-        self.port = self.sock.getsockname()[1]
-        self._stop = False
-        self._thread = threading.Thread(target=self._serve, daemon=True)
-        self._thread.start()
+    def caption(self, name, x, y, colour):
+        width, rows, _ = hil.CAPTIONS[name]
+        for j, bits in enumerate(rows):
+            for i in range(width):
+                if bits >> i & 1:
+                    self.words[(y + j) * hw.WIDTH + x + i] = colour
 
+    def picture(self):
+        return hil.Picture(self.words.tobytes())
+
+
+class Clock:
+    """Time that passes only when somebody sleeps, plus 10 ms for each request."""
+
+    def __init__(self):
+        self.now = 1000.0
+
+    def sleep(self, seconds):
+        self.now += seconds
+
+    def monotonic(self):
+        return self.now
+
+
+class Player:
+    """Stands in for hw.Bridge. Tracks 101..110 are the matrix playlist: five formats with stems, five without."""
+    NAMES = [f'QA{i + 1:02d}_{kind}_{"STEMS" if i < 5 else "NOSTEM"}_x.{ext}' for i, (kind, ext) in
+             enumerate([('FLAC', 'flac'), ('AAC', 'm4a'), ('MP3', 'mp3'), ('WAV', 'wav'), ('AIFF', 'aiff')] * 2)]
+
+    def __init__(self, clock, **faults):
+        self.clock, self.faults = clock, faults
+        self.host, self.port, self.token, self.timeout = 'unit', 1, TOKEN, 1
+        self.tracks = list(range(101, 111))
+        self.lock, self.locks_written, self.is_modern, self.layout, self.wave = 1, [], True, 2, 3
+        self.on, self.category, self.depth, self.cursor, self.on_rail = hil.PLAY, hil.CAT_PLAYLIST, 0, 0, True
+        self.deck = [{'id': 0, 'rev': 0, 'play': False, 'ms': 0.0, 'at': 0.0, 'load': 1, 'mixed': 0.0, 'muted': 0, 'level': 100} for _ in range(4)]
+        self.asked, self.held = 0, None
+        self.rec, self.rec_at, self.rec_gen, self.files_ = False, 0.0, 0, {}
+
+    # hw.Bridge's side
     def close(self):
-        self._stop = True
-        self.sock.close()
-        self._thread.join(timeout=2.0)
+        pass
 
-    def _tick_decks(self):
-        for d in range(4):
-            if self.decks[d]['playing']:
-                self.decks[d]['elapsed'] += 180
+    def screen(self):
+        c = Canvas()
+        for y in range(0, hw.HEIGHT, 16):
+            c.box(0, y, 40, 4, hil.rgb(0x010101 * (y // 2)))
+        if self.on == hil.PLAY:
+            for d in range(4):
+                if self.deck[d]['id'] and self.has_stems(d) == bool(self.faults.get('badge')):
+                    c.caption('NO STEMS', 660, hil.LANE_Y[d] + 53, hil.rgb(0xa4a4a4))
+        elif self.on == hil.BROWSE:
+            c.box(0, hil.RAIL_Y, hil.RAIL_W, hil.RAIL_ITEM, hil.BLUE if self.on_rail else hil.RAIL_SELECTED)
+        return c.words.tobytes()
 
-    def _exact(self, conn: socket.socket, n: int) -> bytes:
-        out = bytearray()
-        while len(out) < n:
-            part = conn.recv(n - len(out))
-            if not part:
-                raise EOFError
-            out += part
-        return bytes(out)
+    def status(self):
+        self.clock.now += .01
+        self.tick()
+        decks = [self.engine(d) for d in range(4)]
+        return {'pid': 7, 'interface_answers': True, 'busy': any(d['play'] for d in self.deck) or self.faults.get('busy', False),
+                'stick': '/media/usb2/sda1', 'reload_running': False, 'reload': None,
+                'runtime': {'build': 'test', 'boot_runtime': 'feedbeef00', 'decks': decks[:2], 'software': decks[2:],
+                            'recorder': {'recording': self.rec},
+                            'browser': {'tracks': [0, 10], 'source': 1, 'browse_list': [self.category, self.depth, 3 if not self.depth else 10]}}}
 
-    def _reply(self, conn: socket.socket, cmd: int, req_id: int, status: int, payload: bytes = b''):
-        hdr = struct.pack('<4sHHIiQ', b'XZDR', hw.VERSION, cmd, req_id, status, len(payload))
-        tail = hashlib.sha256(payload).digest() if payload else b''
-        conn.sendall(hdr + payload + tail)
+    def files(self):
+        return [{'name': n, 'bytes': len(v), 'modified': 0} for n, v in self.files_.items()]
 
-    def _serve(self):
-        while not self._stop:
-            try:
-                conn, _ = self.sock.accept()
-            except OSError:
-                return
-            with conn:
-                while not self._stop:
-                    try:
-                        hdr = self._exact(conn, 152)
-                    except (EOFError, OSError):
-                        break
-                    magic, ver, cmd, req_id, _flags, length = struct.unpack('<4sHHIIQ', hdr[:24])
-                    tok = hdr[24:152].rstrip(b'\0').decode('ascii', 'replace')
-                    payload = self._exact(conn, length) if length else b''
-                    if magic != b'XZDV' or ver != hw.VERSION:
-                        break
-                    if tok != TOKEN:
-                        self._reply(conn, cmd, req_id, -13, b'')
-                        break
-                    self._tick_decks()
-                    status, body = self._handle(cmd, payload)
-                    self._reply(conn, cmd, req_id, status, body)
+    def get(self, name, sink):
+        sink.write(self.files_.get(name, b'log\n'))
+        return 1
 
-    def _handle(self, cmd: int, payload: bytes) -> tuple[int, bytes]:
-        if cmd == hw.STATUS:
-            return 0, json.dumps({
-                'pid': self.pid,
-                'interface_answers': True,
-                'reload_running': False,
-                'reload': self.last_reload,
-            }).encode()
-        if cmd == hw.SCREEN:
-            # Multi-color gradient RGB565 800x480
-            row = struct.pack('<' + 'H' * hw.WIDTH, *((x * 37) & 0xffff for x in range(hw.WIDTH)))
-            return 0, row * hw.HEIGHT
-        if cmd == hw.FILES:
-            recs = [{'name': k, 'bytes': len(v), 'modified': idx} for idx, (k, v) in enumerate(self.recordings.items())]
-            return 0, json.dumps({'recordings': recs}).encode()
-        if cmd == hw.GET:
-            name = payload.decode('ascii')
-            if name == 'session':
-                return 0, b'XZ_MODS_SESSION_OK\n'
-            if name in self.recordings:
-                return 0, self.recordings[name]
-            return -2, b'not found'
-        if cmd == hw.OTA_PUT:
-            kind, _zero = struct.unpack_from('<II', payload, 0)
-            sha = payload[8:40]
-            self.uploads[(kind, sha)] = payload[40:]
-            return 0, b''
-        if cmd == hw.OTA_APPLY:
-            kind, _flags = struct.unpack_from('<II', payload, 0)
-            sha = payload[8:40]
-            if (kind, sha) not in self.uploads:
-                return -2, b'missing upload'
-            self.reload_id += 1
-            self.pid += 101
-            self.last_reload = {'id': self.reload_id, 'state': 'ok', 'detail': 'reloaded in test'}
-            return 0, json.dumps({'reload': self.reload_id}).encode()
-        if cmd == hw.OP:
-            op_num, deck, a0, a1, a2, a3 = struct.unpack('<II4i', payload)
-            return 0, struct.pack('<5i', *self._op(op_num, deck, a0, a1, a2, a3))
-        return -95, b'unsupported'
+    def key(self, code, how, channel, value=0):
+        return self.op(hw.OP_RAW_KEY, 4, code, how, channel, value)
 
-    def _op(self, op_num: int, d: int, a0: int, a1: int, a2: int, a3: int) -> tuple[int, int, int, int, int]:
-        if op_num == 20 and d == 4:
-            return 0, 0x1ff, 0, 0, 0
-        if op_num == 13 and d == 4:
-            if a0 == 4:
-                self.interface_modern = a1
-            return 0, self.interface_modern, 1, 0, 0
-        if op_num == 21 and d == 4:
-            if a0 == 1:
-                self.screen_id = 1
-            return 0, 2, 0, 0, 0
-        if op_num == 31 and d == 4 and a0 >= 0:
-            tid = self.tracks[a0] if a0 < len(self.tracks) else 0
-            return 0, len(self.tracks), tid, 0, self.screen_id
-        if op_num == 31 and d < 2 and a0 == 0:
-            return 0, 0, 1, (self.sfs_loads << 16) | 1, 1
-        if op_num == 22 and d == 4 and a0 == 0:
-            if a1 != -1:
-                self.load_lock = a1
-            return 0, 1, self.load_lock, 5, 3
-        if op_num == 9:
-            if d < 2:
-                dk = self.decks[d]
-                return 0, dk['id'], 1 if dk['playing'] else 0, 2, dk['elapsed']
-            if d in (2, 3):
-                dk = self.decks[d]
-                return 0, dk['rev'], dk['loaded'], self.route_up, dk['elapsed']
-            return 0, 0, 2, 1, 1
-        if op_num == 2:
-            if d < 2:
-                if self.load_lock and self.decks[d]['playing']:
-                    return -16, 0, 0, 0, 0
-                self.decks[d]['id'] = a0
-                return 0, a0, 0, 0, 0
-            self.decks[d]['rev'] += 1
-            self.decks[d]['loaded'] = 1
-            return 0, self.decks[d]['rev'], 1, 0, 0
-        if op_num == 1:
-            self.decks[d]['playing'] = a1
-            return 0, 0, 0, 0, 0
-        if op_num == 3:
-            self.decks[d]['elapsed'] = a1
-            return 0, 0, 0, 0, 0
-        if op_num == 29 and d < 2:
-            dk = self.decks[d]
-            packed = (dk['load_state'] & 0xff) | ((dk['sub_state'] & 0xff) << 8)
-            return 0, 1, len(self.tracks), dk['playing'], packed
-        if op_num == hw.OP_RAW_KEY:
+    def tap(self, x, y, hold_ms=80):
+        for d, at in hil.STEM_ROW_Y.items():
+            if self.on == hil.PLAY and y == at and x == hil.VOCAL_X and d > 1:
+                self.tick()
+                self.deck[d]['muted'] ^= 4
+        if self.on == hil.BROWSE and x == 30:
+            self.on = hil.SOURCE
+        elif self.on == hil.SOURCE and x == 103 + 198:
+            self.on, self.depth, self.on_rail = hil.BROWSE, 0, True
+
+    # the player's side
+    def has_stems(self, d):
+        return self.deck[d]['id'] in self.tracks[:5]
+
+    def tick(self):
+        for i, d in enumerate(self.deck):
+            past = self.clock.now - d['at']
+            if d['play']:
+                d['ms'] += past * 1000
+                if self.has_stems(i) and (d['muted'] or d['level'] < 100):
+                    d['mixed'] += past * 80
+            d['at'] = self.clock.now
+
+    def engine(self, d):
+        k, stems = self.deck[d], self.has_stems(d)
+        name = self.NAMES[self.tracks.index(k['id'])] if k['id'] in self.tracks else ''
+        same = {'state': 9 if stems else 3 if d < 2 else 4, 'prepared': stems, 'mixed_blocks': int(k['mixed']), 'stream_miss_blocks': 0}
+        if d < 2:
+            return {**same, 'path': f'/media/usb2/{name}', 'error': '' if stems else 'NO MATCHING PREPARED STEMS',
+                    'miss_blocks': 0, 'skipped_blocks': 0, 'store': {'lead_ms': 9000}}
+        return {**same, 'muted': k['muted'], 'store': [12, 12, 12, 9000, 0]}
+
+    def put(self, d, track):
+        if self.faults.get('wedge') == (d, track):
+            self.deck[d].update(id=track, load=7)
+            return
+        self.deck[d].update(id=track, ms=0.0, load=hil.LOADED, muted=0, level=100, rev=self.deck[d]['rev'] + 1)
+
+    def op(self, number, d=4, *a):
+        self.clock.now += .01
+        self.tick()
+        a = [*a, 0, 0, 0, 0][:4]
+        r = self.answer(number, d, *a)
+        if r is None:
+            raise AssertionError(f'the stand-in has no operation {number} on deck {d} with {a}')
+        if isinstance(r, int):
+            raise hw.Refused(r, '')
+        return [*r, 0, 0, 0, 0][:4]
+
+    def step(self, way):
+        """TRACK SEARCH on DECK 1."""
+        d = self.deck[0]
+        at = self.tracks.index(d['id']) + way
+        if 0 <= at < len(self.tracks):
+            self.asked += 1
+            if self.faults.get('sfs_wedge') and d['play'] and self.lock:
+                d['load'] = 7
+            else:
+                self.put(0, self.tracks[at])
+
+    def answer(self, number, d, a0, a1, a2, a3):
+        k = self.deck[d] if d < 4 else None
+        if number == 9:
             if d == 4:
-                code, how, ch = a0, a1, a2
-                if code == hw.DECK_KEYS['LOAD'] and ch == 1:
-                    if not (self.load_lock and self.decks[0]['playing']):
-                        self.decks[0]['id'] = self.tracks[1]
-                elif code == hw.DECK_KEYS['TRACK_NEXT'] and ch == 1:
-                    self.track_next_held = (how == hw.PRESS)
-                elif code == hw.GLOBAL_KEYS['BACK'] and how == hw.HOLD_KEY:
-                    self.screen_id = 0
-                return 0, 1, 0, 0, 0
-            # OP_JOG on deck 0/1
-            if d == 0 and self.track_next_held:
-                if self.wedge_sfs:
-                    self.decks[0]['load_state'] = 7
-                    self.decks[0]['sub_state'] = 14
-                else:
-                    self.sfs_loads += 1
-                    cur = self.decks[0]['id']
-                    nxt = next(t for t in self.tracks if t != cur)
-                    self.decks[0]['id'] = nxt
-                    self.decks[0]['load_state'] = 4
-                    self.decks[0]['sub_state'] = 0
-            return 0, 1, 0, 0, 0
-        if op_num == 19 and d == 4:
-            self.arm_token += 1
-            flags = 1 | (2 if self.rec_active else 0) | (4 if a0 == 1 else 0)
-            return 0, flags, 3500 if self.rec_active else 0, self.rec_gen, self.arm_token
-        if op_num == 18 and d == 4:
-            if a3 != hil.REC_MAGIC or a0 != 1:
-                return -22, 0, 0, 0, 0
-            if a2 == 0 and not self.rec_active:
-                self.rec_active = 1
+                return [self.wave, 0, self.layout, 1]
+            return [k['id'], k['load'], 3, int(k['ms'])] if d < 2 else [k['rev'], int(k['id'] > 0), 1, int(k['ms'])]
+        if number == 29 and d < 2:
+            return [1, 1, 2 if k['play'] else 4, k['load'] | k['load'] << 8]
+        if number == 2:
+            if d < 2 and k['play'] and self.lock:
+                return -16
+            self.put(d, a0)
+            return [0]
+        if number == 1:
+            k['play'] = bool(a1)
+            return [0]
+        if number == 3:
+            k['ms'] = a1
+            return [0]
+        if number == 7:
+            k['level'] = min(a1, a2, a3)
+            return [0]
+        if number == 22:
+            if a1 != -1:
+                self.lock = a1
+                self.locks_written.append(a1)
+            return [1, self.lock, 5, int(self.is_modern)]
+        if number == 13:
+            self.is_modern = bool(a1)
+            return [0]
+        if number == 34:
+            return [1, 2]
+        if number == 20:
+            return [0x1ff]
+        if number == 31 and d == 4 and a0 >= 0:
+            rows = self.tracks if self.depth else [0, 0, 0]
+            return [len(rows), rows[a0] if a0 < len(rows) else 0, 1, self.on]
+        if number == 31 and d == 4:
+            return [0, 0, 0, 0]
+        if number == 31 and a0 == 0:
+            return [0, 0, self.asked << 16, 3]
+        if number == 21:
+            return self.browse(a0, a1)
+        if number == hw.OP_RAW_KEY and d == 4:
+            if a0 == hw.DECK_KEYS['LOAD'] and not (self.deck[0]['play'] and self.lock and not self.faults.get('no_lock')):
+                self.put(0, self.tracks[self.cursor])
+            elif a0 == hw.DECK_KEYS['TRACK_NEXT']:
+                self.step(1)
+            return [1]
+        if number == hw.OP_JOG:
+            self.step(3 if a0 > 0 else -3)
+            return [1]
+        if number == 19:
+            return [1 | 2 * self.rec | 4 * a0, int((self.clock.now - self.rec_at) * 1000) if self.rec else 0, self.rec_gen, 55]
+        if number == 18:
+            if a3 != hil.REC_MAGIC or a1 != 55 or a2 != int(self.rec):
+                return -22
+            if self.rec:
                 self.rec_gen += 1
-            elif a2 == 1 and self.rec_active:
-                self.rec_active = 0
-                wav = b'RIFF' + b'\0' * 100 if self.bad_wav else make_clean_wav(3.2)
-                if self.bad_wav:
-                    # Silent valid WAV triggers DSP failure
-                    buf = io.BytesIO()
-                    with wave.open(buf, 'wb') as w:
-                        w.setnchannels(2)
-                        w.setsampwidth(2)
-                        w.setframerate(hw.RATE)
-                        w.writeframes(b'\x00\x00\x00\x00' * hw.RATE)
-                    wav = buf.getvalue()
-                self.recordings[f'rec:usb1/sda1/REC{self.rec_gen:03d}.WAV'] = wav
-            return 0, self.rec_gen, self.rec_active, 0, 0
-        return -22, 0, 0, 0, 0
+                self.files_[f'rec:usb2/sda1/REC{self.rec_gen:03d}.WAV'] = sound(min(4, self.clock.now - self.rec_at), self.faults.get('hole', False))
+            self.rec, self.rec_at = not self.rec, self.clock.now
+            return [0]
+        return None
+
+    def browse(self, key, value):
+        """BROWSE's selector: the side bar, the playlists, the rows of the one playlist."""
+        if key == hil.KEY_BROWSE:
+            self.on = hil.BROWSE if self.on == hil.PLAY else hil.PLAY
+        elif key == hil.KEY_BACK:
+            if self.on == hil.SOURCE:
+                self.on = hil.BROWSE
+            elif self.depth:
+                self.depth = 0
+            elif not self.on_rail:
+                self.on_rail = True
+            else:
+                self.on = hil.PLAY
+        elif key == hil.KEY_TURN and self.depth:
+            self.cursor = max(0, min(9, self.cursor + value))
+        elif key == hil.KEY_PUSH and self.on == hil.BROWSE:
+            if self.on_rail:
+                self.on_rail = False
+            elif not self.depth:
+                self.depth, self.cursor = 1, 0
+        return [1]
 
 
-class HilSuiteTests(unittest.TestCase):
-    def test_full_suite_pass_with_ota(self):
-        srv = FakeXZServer()
-        try:
-            with tempfile.TemporaryDirectory() as td:
-                td_path = Path(td)
-                tok_file = td_path / 'token'
-                tok_file.write_text(TOKEN + '\n', encoding='ascii')
-                ota_so = td_path / 'libxz-mods-development.so'
-                # Minimal valid ARM32 ET_DYN ELF header (e_type=3, e_machine=40)
-                elf_hdr = b'\x7fELF\x01\x01\x01' + b'\x00' * 9 + struct.pack('<HH', 3, 40) + b'\x00' * 64
-                ota_so.write_bytes(elf_hdr)
-                out_dir = td_path / 'artifacts'
+class SuiteTest(unittest.TestCase):
+    def run_checks(self, only, *more, **faults):
+        clock = Clock()
+        self.player = Player(clock, **faults)
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        args = hil.build_parser().parse_args(['--host', 'unit', '--out-dir', self.dir.name, '--only', only, '--rec-seconds', '3', *more])
+        with mock.patch.object(hil.time, 'sleep', clock.sleep), mock.patch.object(hil.time, 'monotonic', clock.monotonic), \
+                contextlib.redirect_stderr(io.StringIO()):
+            code, report = hil.run_suite(self.player, args)
+        self.report = report
+        return code, {r['id']: (r['status'], r['detail']) for r in report['checks']}
 
-                code = hil.main([
-                    '--host', '127.0.0.1',
-                    '--port', str(srv.port),
-                    '--token-file', str(tok_file),
-                    '--ota-file', str(ota_so),
-                    '--force',
-                    '--rec-seconds', '0.1',
-                    '--out-dir', str(out_dir),
-                ])
-                self.assertEqual(code, 0)
-                self.assertTrue((out_dir / 'hil-screen.png').is_file())
-                self.assertTrue(any(out_dir.glob('REC*.WAV')))
-        finally:
-            srv.close()
+    def left_clean(self):
+        p = self.player
+        self.assertFalse(any(d['play'] for d in p.deck))
+        self.assertFalse(p.rec)
+        self.assertEqual((p.is_modern, p.layout, p.wave, p.on), (True, 2, 3, hil.PLAY))
+        self.assertNotIn(0, p.locks_written, 'LOAD LOCK was switched off')
 
-    def test_sfs_wedge_and_silent_rec_fail_cleanly(self):
-        srv = FakeXZServer(wedge_sfs=True, bad_wav=True)
-        try:
-            with tempfile.TemporaryDirectory() as td:
-                td_path = Path(td)
-                tok_file = td_path / 'token'
-                tok_file.write_text(TOKEN + '\n', encoding='ascii')
-                out_dir = td_path / 'artifacts'
-                with hw.Bridge('127.0.0.1', TOKEN, srv.port) as bridge:
-                    args = hil.build_parser().parse_args([
-                        '--host', '127.0.0.1',
-                        '--port', str(srv.port),
-                        '--token-file', str(tok_file),
-                        '--skip-ota',
-                        '--only', 'sfs-load-lock,master-rec-dsp',
-                        '--rec-seconds', '0.1',
-                        '--out-dir', str(out_dir),
-                    ])
-                    # Fast fail timeout check on master-rec-dsp + sfs-load-lock
-                    code, report = hil.run_suite(bridge, args)
-                self.assertEqual(code, 1)
-                statuses = {c['id']: c['status'] for c in report['checks']}
-                self.assertEqual(statuses['sfs-load-lock'], 'FAIL')
-                self.assertEqual(statuses['master-rec-dsp'], 'FAIL')
-                self.assertEqual(statuses['ota-reload'], 'SKIP')
-        finally:
-            srv.close()
+    def test_matrix_loads_every_track_on_every_deck(self):
+        code, r = self.run_checks('qa-format-matrix')
+        self.assertEqual((code, r['qa-format-matrix'][0]), (0, 'PASS'), r)
+        self.assertIn('40 loads: 10 of 10 kinds', r['qa-format-matrix'][1])
+        self.assertTrue(all(v == [1, 2, 3, 4] for v in self.report['matrix'].values()))
+        self.left_clean()
+
+    def test_quick_matrix_takes_half_the_loads(self):
+        _, r = self.run_checks('qa-format-matrix', '--quick')
+        self.assertIn('20 loads: 10 of 10 kinds', r['qa-format-matrix'][1])
+        self.assertTrue(all(len(v) == 2 for v in self.report['matrix'].values()))
+
+    def test_matrix_sees_a_wrong_badge(self):
+        code, r = self.run_checks('qa-format-matrix', '--quick', badge=True)
+        self.assertEqual(code, 1)
+        self.assertIn('NO STEMS shown on a deck with stems', r['qa-format-matrix'][1])
+
+    def test_a_stuck_load_is_named_and_the_unit_is_still_cleaned_up(self):
+        code, r = self.run_checks('qa-format-matrix', wedge=(0, 103))
+        self.assertEqual(code, 1)
+        self.assertIn('DECK 1 is stuck in load state 7/7 on track 103', r['qa-format-matrix'][1])
+        self.assertEqual(r['leave-clean'][0], 'FAIL')
+        self.assertIn('restart the player', r['leave-clean'][1])
+        self.left_clean()
+
+    def test_search_under_load_lock(self):
+        code, r = self.run_checks('sfs-load-lock')
+        self.assertEqual((code, r['sfs-load-lock'][0]), (0, 'PASS'), r)
+        self.left_clean()
+
+    def test_search_that_wedges(self):
+        code, r = self.run_checks('sfs-load-lock', sfs_wedge=True)
+        self.assertEqual((code, r['sfs-load-lock'][0]), (1, 'FAIL'))
+        self.assertIn('load state 7', r['sfs-load-lock'][1])
+
+    def test_load_that_ignores_load_lock(self):
+        code, r = self.run_checks('sfs-load-lock', no_lock=True)
+        self.assertEqual(code, 1)
+        self.assertIn('got past LOAD LOCK', r['sfs-load-lock'][1])
+
+    def test_recording(self):
+        code, r = self.run_checks('master-rec-dsp')
+        self.assertEqual((code, r['master-rec-dsp'][0]), (0, 'PASS'), r)
+        self.assertIn('4 decks', r['master-rec-dsp'][1])
+        self.left_clean()
+
+    def test_recording_with_a_hole(self):
+        code, r = self.run_checks('master-rec-dsp', hole=True)
+        self.assertEqual(code, 1)
+        self.assertIn('1 holes', r['master-rec-dsp'][1])
+        self.left_clean()
+
+    def test_a_unit_in_use_is_left_alone(self):
+        with self.assertRaises(hil.InUse):
+            self.run_checks('screenshot', busy=True)
+        self.assertEqual(self.player.locks_written, [])
+
+    def test_skips(self):
+        with mock.patch.object(hil.Unit, 'four', lambda u: False):
+            code, r = self.run_checks('qa-format-matrix')
+            self.assertEqual((code, r['qa-format-matrix'][0]), (0, 'SKIP'))
+            code, r = self.run_checks('qa-format-matrix', '--strict')
+            self.assertEqual((code, r['qa-format-matrix'][0]), (1, 'FAIL'))
+
+    def test_reports_are_written(self):
+        code, r = self.run_checks('screenshot')
+        self.assertEqual(code, 0, r)
+        out = Path(self.report['out'])
+        self.assertEqual(out.parent, Path(self.dir.name))
+        self.assertTrue(json.loads((out / 'report.json').read_text())['ok'])
+        self.assertIn('RESULT: PASS', (out / 'report.txt').read_text())
+        self.assertEqual((out / 'hil-screen.png').read_bytes()[:4], b'\x89PNG')
+
+    def test_unknown_check(self):
+        with self.assertRaises(ValueError):
+            self.run_checks('no-such-check')
+
+
+class ScreenTest(unittest.TestCase):
+    def test_captions(self):
+        c = Canvas()
+        c.box(0, 0, hw.WIDTH, hw.HEIGHT, hil.BLUE)
+        c.caption('ADD TO PLAYLIST', 550, 293, 0xffff)
+        self.assertEqual(c.picture().find('ADD TO PLAYLIST', 540, 286, 190, 30), 1)
+        self.assertLess(c.picture().find('NO STEMS', 540, 286, 190, 30), .8)
+        self.assertEqual(c.picture().find('ADD TO PLAYLIST', 540, 86, 190, 30), 0)
+
+    def test_side_bar_focus_and_green_rows(self):
+        c = Canvas()
+        c.box(0, hil.RAIL_Y + 2 * hil.RAIL_ITEM, hil.RAIL_W, hil.RAIL_ITEM, hil.RAIL_SELECTED)
+        c.box(hil.RAIL_W, hil.LIST_Y + hil.ROW_H, 600, hil.ROW_H, hil.KEY_ROW)
+        c.box(hil.RAIL_W, hil.LIST_Y, 600, hil.ROW_H, hil.BLUE)
+        c.box(hil.RAIL_W, hil.LIST_Y, 4, hil.ROW_H, hil.rgb(hil.KEY_GREEN))
+        u = hil.Unit(None, hil.build_parser().parse_args(['--host', 'x']))
+        self.assertFalse(u.rail_focused(c.picture()))
+        self.assertEqual(u.green_rows(c.picture(), 3), [True, True, False])
+        c.box(0, hil.RAIL_Y + 2 * hil.RAIL_ITEM, hil.RAIL_W, hil.RAIL_ITEM, hil.BLUE)
+        self.assertTrue(u.rail_focused(c.picture()))
+
+    def test_classic_lanes(self):
+        c = Canvas()
+        for x in (200, 275, 350, 500, 575, 650):
+            c.box(x, 22, 2, 4, 0xf800)
+        c.box(400, 22, 2, 4, 0xf800)                # the playhead
+        spacing, phase = hil.lane_grid(hil.bar_marks(c.picture(), 20, 30))
+        self.assertAlmostEqual(spacing, 75, places=3)
+        self.assertAlmostEqual(phase, 25, places=3)
+        self.assertIsNone(hil.lane_grid([200, 275, 350]))
+        drift, errors = hil.lane_errors([1.3, 0, -1.7, -2.9])       # measured on a unit: the capture's own drift
+        self.assertAlmostEqual(drift, -1.43, places=2)
+        self.assertLess(max(map(abs, errors)), .3)
+        self.assertGreater(max(map(abs, hil.lane_errors([0, 0, 5, 0])[1])), 1.5)
+        self.assertIsNone(hil.lane_grid([200, 275, 380, 425, 500]))
+
+    def test_names(self):
+        self.assertEqual(hil.label_of('/m/QA06_FLAC_NOSTEM_a.flac'), ('FLAC', False))
+        self.assertEqual(hil.label_of('/m/QA04_WAV_STEMS_b.wav'), ('WAV', True))
+        self.assertEqual(hil.label_of('/m/A - B.m4a'), ('AAC', None))
+
+
+class CommandTest(unittest.TestCase):
+    def test_wrong_use(self):
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            for argv in ([], ['--host', 'x', '--ota-file', '/no/such/file']):
+                with mock.patch.dict(hil.os.environ, {}, clear=True), self.assertRaises(SystemExit) as stop:
+                    hil.main(argv)
+                self.assertEqual(stop.exception.code, 2)
+        self.assertIn('no such file', err.getvalue())
+
+    def test_list(self):
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(hil.main(['--list']), 0)
+        self.assertEqual(out.getvalue().split(), list(hil.ALL_CHECKS))
 
 
 if __name__ == '__main__':

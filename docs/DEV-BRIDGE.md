@@ -5,9 +5,8 @@ restart it with a new build, without carrying a USB stick back and forth. For de
 
 **It is off on every unit.** It exists only while the player runs from a stick that holds a token file you made.
 
-On 2026-12-27 it ran on a real unit for the first time: screen, buttons, logs, recordings and the upload work.
-`ota-reload` did not: see [Reload](#reload). The fix is checked against the unit's own C library and BusyBox on a
-computer, not on a unit yet.
+It has run on a real unit since 2026-12-27: screen, buttons, taps, logs, recordings, and reloads of a library and of an
+image. `ota-reload` cannot work from the very first build: see [Reload](#reload).
 
 ## Turn it on
 
@@ -24,10 +23,10 @@ python3 tools/xz_hw_test.py self-test
 python3 tools/xz_hil_suite.py
 ```
 
-`tools/xz_hil_suite.py` runs the repeatable six-stage hardware-in-the-loop suite in one command (bridge self-test, OTA
-reload & Decks 3/4 handoff check, MODERN Super Fast Track Search v2 on a playing deck with `LOAD LOCK = ON`,
-`QA-FORMAT-MATRIX` / 4-deck playback check, live `MASTER REC` WAV download & DSP dropout/hole/click check, and `800 x 480`
-screenshot capture) and prints a `PASS`/`FAIL` summary table (`--json` for CI).
+`tools/xz_hil_suite.py` is the end-to-end test: one command that takes a unit through reload, MODERN's browser, a USB hub,
+every audio format with and without stems on all four decks, TRACK SEARCH under LOAD LOCK, four-deck beat alignment and
+MASTER REC, says PASS, FAIL or SKIP for each, and puts the unit back. What it needs and what each PASS means:
+[HIL-SKILL.md](HIL-SKILL.md).
 
 Delete the file from the stick to turn the bridge off: the port closes within about two seconds, and the next start never
 opens it. **Never put a token on a stick you play with, lend or hand out.** Whoever has the token and is on the unit's
