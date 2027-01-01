@@ -14,7 +14,7 @@ static char text[20000];
 static const char *read_all(const char *path) { size_t n = tail_of(path, text, sizeof text - 1); text[n] = 0; return text; }
 static void put(const char *path, const char *what) { FILE *f = fopen(path, "w"); assert(f); fputs(what, f); fclose(f); }
 static void clean(void) { unlink("shm-crash.log"); unlink("media/usb1/sda1/XZ_CRASH.TXT"); unlink("media/usb2/sdb1/XZ_CRASH.TXT"); }
-static int status_of(void (*child)(void)) { pid_t p = fork(); int s; assert(p >= 0); if (!p) { child(); _exit(0); } assert(waitpid(p, &s, 0) == p); return s; }
+static int status_of(void (*child)(void)) { pid_t p = fork(); int s; assert(p >= 0); if (!p) { alarm(10); child(); _exit(0); } /* a broken copy faults for ever: nothing may be left running */ assert(waitpid(p, &s, 0) == p); return s; }
 static char said[240];
 static void fault(void) { *(volatile int *)(uintptr_t)16 = 1; }
 static void dies(void) { signal(SIGSEGV, SIG_DFL); xz_crash_record_start(); xz_crash_record_tick(said, sizeof said); fault(); }
