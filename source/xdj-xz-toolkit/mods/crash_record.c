@@ -7,7 +7,17 @@
  * checks) has no stock handler. Deaths of the Link file service left no kernel line and no log, so the record is
  * the evidence: signal, code, fault address, pc, lr, sp, r0-r12, 16 stack words, the thread id and its name.
  * The handler uses only async-signal-safe calls (open, write, read, close, syscall). It chains to whatever was
- * installed before it; xz_crash_record_service re-arms (normal-priority worker) when stock replaces it later. */
+ * installed before it; xz_crash_record_service re-arms (normal-priority worker) when stock replaces it later.
+ *
+ * /dev/shm is gone with the next power cycle, and after a dead player there is no other way on. Seen on 2027-01-02: the
+ * player ended 0.1 s after a LOAD and its record could not be had. So a fatal signal also writes the record and the end of
+ * the mods' log to XZ_CRASH.TXT on the stick the mods came from (any writable one else), known beforehand from a look at
+ * the mounts about every 5 s (xz_crash_record_tick). Nothing is written there on a normal exit.
+ *
+ * Stock puts its four handlers in with sigaction at the begin of every call of its database and takes them out at the end,
+ * so a fault in there left no record at all: only the window "Device library is corrupted." and two decks that load for
+ * ever. Those calls go through this library's sigaction below: with stock's handler (0x12af38) on_database is installed,
+ * which writes the record ("DATABASE") and then calls stock's own, with the same outcome. */
 #define _GNU_SOURCE
 #include "crash_record.h"
 #include <fcntl.h>
@@ -15,6 +25,8 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
+#include <sys/stat.h>
 #include <sys/syscall.h>
 #include <ucontext.h>
 #include <unistd.h>
@@ -22,6 +34,15 @@
 #ifndef CRASH_LOG
 #define CRASH_LOG "/dev/shm/xz-crash.log"
 #endif
+#ifndef CRASH_MODS_LOG
+#define CRASH_MODS_LOG "/dev/shm/xz-mods.log"
+#define CRASH_MOUNTS "/proc/mounts"
+#define CRASH_MEDIA "/media/usb"
+#endif
+#define KEEP_MOST (256 * 1024) /* XZ_CRASH.TXT is not added to beyond this */
+/* Two places, so that a crash never reads one that is being written. */
+static struct stick { char folder[128], file[160]; dev_t device; } sticks[2];
+static int stick_now = -1;
 static const int watched[] = {SIGSEGV, SIGBUS, SIGILL, SIGTRAP, SIGABRT, SIGFPE};
 #define WATCHED (int)(sizeof watched / sizeof watched[0])
 static struct sigaction previous[WATCHED];
@@ -68,9 +89,10 @@ static char *dec(char *p, long v)
 }
 static char *str(char *p, const char *s) { while (*s) *p++ = *s++; return p; }
 
+static size_t last_record(char *to, size_t room);
 static void write_record(const char *what, int sig, const siginfo_t *si, const ucontext_t *uc)
 {
-    char line[640], *p = line;
+    char line[1024], *p = line;
     long tid = syscall(SYS_gettid);
     p = str(p, what); p = str(p, " sig="); p = dec(p, sig);
     p = str(p, " tid="); p = dec(p, tid); p = str(p, " pid="); p = dec(p, (long)getpid());
@@ -96,6 +118,12 @@ static void write_record(const char *what, int sig, const siginfo_t *si, const u
             p = str(p, "stack=");
             for (int i = 0; i < 16; i++) { p = hex(p, words[i]); *p++ = i < 15 ? ',' : ' '; }
         }
+        /* and every word of its next 2 KiB that may be a way back into the player's code */
+        p = str(p, "calls=");
+        for (unsigned k = 0, found = 0; mem >= 0 && k < 32 && found < 28; k++) {
+            if (pread(mem, words, sizeof words, (off_t)(m->arm_sp + k * sizeof words)) != (ssize_t)sizeof words) break;
+            for (int i = 0; i < 16 && found < 28; i++) if (words[i] >= 0xe8c8u && words[i] < 0x3d5000u && !(words[i] & 3u)) { p = hex(p, words[i]); *p++ = ','; found++; }
+        }
         if (mem >= 0) close(mem);
     }
 #else
@@ -104,6 +132,80 @@ static void write_record(const char *what, int sig, const siginfo_t *si, const u
     *p++ = '\n';
     int fd = open(CRASH_LOG, O_WRONLY | O_CREAT | O_APPEND, 0644);
     if (fd >= 0) { ssize_t w = write(fd, line, (size_t)(p - line)); (void)w; close(fd); }
+}
+
+/* The last bytes of a file. */
+static size_t tail_of(const char *path, char *to, size_t room)
+{
+    int fd = open(path, O_RDONLY);
+    if (fd < 0) return 0;
+    off_t end = lseek(fd, 0, SEEK_END);
+    ssize_t n = end > 0 ? pread(fd, to, room, end > (off_t)room ? end - (off_t)room : 0) : 0;
+    close(fd);
+    return n > 0 ? (size_t)n : 0;
+}
+static size_t last_record(char *to, size_t room) { return tail_of(CRASH_LOG, to, room); }
+static int keep(const char *bytes, size_t n, const char *more, size_t m)
+{
+    const int now = __atomic_load_n(&stick_now, __ATOMIC_ACQUIRE);
+    struct stat there;
+    if (now < 0 || stat(sticks[now].folder, &there) || there.st_dev != sticks[now].device) return -1; /* gone: its folder is no stick's now */
+    int fd = open(sticks[now].file, O_WRONLY | O_CREAT | O_APPEND, 0644), done = -1;
+    if (fd < 0) return -1;
+    if (lseek(fd, 0, SEEK_END) < KEEP_MOST && write(fd, bytes, n) == (ssize_t)n && (!m || write(fd, more, m) == (ssize_t)m)) done = fdatasync(fd);
+    close(fd);
+    return done;
+}
+static void keep_all(void)
+{
+    static char record[2048], log[12288]; /* not on a stack that may be what failed */
+    static int once;
+    if (__atomic_exchange_n(&once, 1, __ATOMIC_ACQ_REL)) return;
+    keep(record, last_record(record, sizeof record), log, tail_of(CRASH_MODS_LOG, log, sizeof log));
+}
+static void find_stick(void)
+{
+    struct stick best = {{0}, {0}, 0};
+    int own = 0;
+    char line[512], folder[128], options[160], try[160];
+    FILE *mounts = fopen(CRASH_MOUNTS, "re");
+    if (!mounts) return;
+    while (!own && fgets(line, sizeof line, mounts)) {
+        struct stat at;
+        char *end;
+        /* device, folder, type, options */
+        char *word = strtok_r(line, " ", &end), *where = word ? strtok_r(NULL, " ", &end) : NULL, *type = where ? strtok_r(NULL, " ", &end) : NULL,
+             *how = type ? strtok_r(NULL, " ", &end) : NULL;
+        if (!how || strncmp(where, CRASH_MEDIA, sizeof CRASH_MEDIA - 1) || strlen(where) >= sizeof folder || strlen(how) >= sizeof options) continue;
+        strcpy(folder, where); strcpy(options, how);
+        if (strncmp(options, "rw", 2) || (options[2] && options[2] != ',') || strchr(folder, '\\') || stat(folder, &at)) continue;
+        snprintf(try, sizeof try, "%s/autoexec.bin", folder);
+        own = !access(try, R_OK);
+        if (!own && best.folder[0]) continue;
+        strcpy(best.folder, folder); snprintf(best.file, sizeof best.file, "%s/XZ_CRASH.TXT", folder); best.device = at.st_dev;
+    }
+    fclose(mounts);
+    const int now = __atomic_load_n(&stick_now, __ATOMIC_RELAXED);
+    if (!best.folder[0]) { __atomic_store_n(&stick_now, -1, __ATOMIC_RELEASE); return; }
+    if (now >= 0 && !strcmp(sticks[now].file, best.file) && sticks[now].device == best.device) return;
+    const int next = now == 0;
+    sticks[next] = best;
+    __atomic_store_n(&stick_now, next, __ATOMIC_RELEASE);
+}
+static int database_faults;
+int xz_crash_record_tick(char *line, size_t room)
+{
+    static unsigned looks;
+    static int told;
+    if (looks++ % 5u == 0) find_stick();
+    const int faults = __atomic_load_n(&database_faults, __ATOMIC_ACQUIRE);
+    if (faults == told) return 0;
+    told = faults;
+    static char record[1024];
+    size_t n = last_record(record, sizeof record);
+    const int kept = keep(record, n, NULL, 0);
+    snprintf(line, room, "DATABASE FAULT %d: stock's database failed in the middle of a call; the record is in %s%s", faults, CRASH_LOG, kept ? "" : " and in XZ_CRASH.TXT on the stick");
+    return 1;
 }
 
 static void on_signal(int sig, siginfo_t *si, void *context)
@@ -132,8 +234,40 @@ static void on_signal(int sig, siginfo_t *si, void *context)
     __atomic_store_n(&fatal_latch, 1, __ATOMIC_RELEASE);
     struct sigaction def; memset(&def, 0, sizeof def); def.sa_handler = SIG_DFL; sigemptyset(&def.sa_mask);
     sigaction(sig, &def, NULL);
+    keep_all();
     if (sig == SIGABRT || sig == SIGTRAP || sig == SIGFPE || (si && si->si_code <= 0)) raise(sig);
 }
+
+/* A fault inside a call of stock's database. Stock's handler leaves the call when the fault is its task's, and returns
+ * when it is another thread's: the instruction is then run again, and fails again. That is stock's own behaviour and
+ * stays; the record is written at most 8 times in all. */
+static void (*stock_handler)(int);
+static void on_database(int sig, siginfo_t *si, void *context)
+{
+    if (__atomic_add_fetch(&records, 1, __ATOMIC_RELAXED) <= 8) {
+        write_record("DATABASE", sig, si, context);
+        __atomic_add_fetch(&database_faults, 1, __ATOMIC_RELEASE);
+    }
+    stock_handler(sig);
+}
+/* What the library's sigaction installs in the place of `asked`: 1 and `mine` for stock's database handler, else 0. */
+int xz_crash_record_replace(const struct sigaction *asked, uintptr_t stock, struct sigaction *mine)
+{
+    if (!asked || asked->sa_flags & SA_SIGINFO || (uintptr_t)asked->sa_handler != stock) return 0;
+    *mine = *asked;
+    stock_handler = asked->sa_handler;
+    mine->sa_sigaction = on_database;
+    mine->sa_flags |= SA_SIGINFO;
+    return 1;
+}
+#if defined(__arm__) && defined(__linux__) && !defined(CRASH_RECORD_TEST)
+extern int __sigaction(int, const struct sigaction *, struct sigaction *);
+__attribute__((visibility("default"))) int sigaction(int sig, const struct sigaction *act, struct sigaction *old)
+{
+    struct sigaction mine;
+    return __sigaction(sig, xz_crash_record_replace(act, 0x12af38u, &mine) ? &mine : act, old);
+}
+#endif
 
 static void on_exit_record(void) { write_record("EXIT", 0, NULL, NULL); }
 
