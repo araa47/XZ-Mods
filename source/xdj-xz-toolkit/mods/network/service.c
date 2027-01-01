@@ -43,6 +43,7 @@ extern void xz_anlz_stat_service(void) __attribute__((weak));
 extern void xz_slab_orders_service(void) __attribute__((weak));
 extern void xz_recorder_ring_service(void) __attribute__((weak));
 extern int xz_crash_record_tick(char *, size_t) __attribute__((weak));
+extern void xz_log(const char *) __attribute__((weak));
 extern void xz_stock_gap_service(void) __attribute__((weak));
 
 struct xz_net_service {
