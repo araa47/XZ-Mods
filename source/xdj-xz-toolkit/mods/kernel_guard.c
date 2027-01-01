@@ -38,12 +38,19 @@
  * this process's real-time threads with their processor time, and the guard compares against it.
  *
  * Core 3 carries only the audio threads and is never watched or touched; threads at priority 90 and above
- * (control surface, network clock) are never lowered. A stock track load keeps normal-priority work off a core
- * for up to 320 ms, so the guard waits 600 ms: it acts only in a state that otherwise ends in a frozen unit. */
+ * (control surface, network clock) are never lowered.
+ *
+ * Lowering is not free: the stock player counts on its tasks running one at a time by priority on core 0. Its database
+ * keeps one exception frame for all of them (0x1ad53f8, 0x1ad5400), and at normal priority two of them share the core
+ * in turns. A load in a busy set can keep core 0 for over 600 ms, and the guard used to act there, in the middle of
+ * database calls. So it waits XZ_GUARD_STARVED_US, several times as long as any load: it acts only in a state that
+ * otherwise ends in a frozen unit. */
 #define XZ_GUARD_CORES 3u
 #define XZ_GUARD_CANARY_US 10000u
 #define XZ_GUARD_PERIOD_US 25000u
-#define XZ_GUARD_STARVED_US 600000u
+#ifndef XZ_GUARD_STARVED_US
+#define XZ_GUARD_STARVED_US 3000000u
+#endif
 #define XZ_GUARD_GRACE_US 60000000u /* the player's own start-up starves core 0 for over a second */
 #define XZ_GUARD_RELIEF_US 4000u
 #define XZ_GUARD_PRIORITY 40
@@ -66,6 +73,7 @@ static volatile uint32_t blocked[XZ_GUARD_CORES];          /* late canary that w
 static volatile int canary_tid[XZ_GUARD_CORES];
 static int canary_stat[XZ_GUARD_CORES] = {-1, -1, -1};     /* guard thread only */
 static volatile uint32_t acting = 1, stopping, started;
+static volatile uint32_t relief_steps; /* odd while threads are lowered; a roster read across a change is dropped */
 static volatile int guard_tid;
 static uint64_t guard_began_us;
 static volatile uint64_t kept_us;      /* when housekeeping last ran */
@@ -111,6 +119,10 @@ static void roster_refresh(void)
 {
     const struct roster *old = &rosters[__atomic_load_n(&roster_live, __ATOMIC_ACQUIRE) & 1u];
     struct roster *next = &rosters[(__atomic_load_n(&roster_live, __ATOMIC_ACQUIRE) + 1u) & 1u];
+    /* The canary that reads this table gets its core at the very moment the real-time threads are lowered. A table read
+     * then holds none of them, and the next relief would lower next to nothing. */
+    const uint32_t steps = __atomic_load_n(&relief_steps, __ATOMIC_ACQUIRE);
+    if (steps & 1u) return;
     DIR *tasks = opendir("/proc/self/task");
     if (!tasks) return;
     unsigned count = 0;
@@ -149,6 +161,7 @@ static void roster_refresh(void)
         count++;
     }
     closedir(tasks);
+    if (__atomic_load_n(&relief_steps, __ATOMIC_ACQUIRE) != steps) return;
     next->count = count;
     __atomic_fetch_add(&roster_live, 1u, __ATOMIC_RELEASE);
 }
@@ -280,8 +293,14 @@ static void relieve(unsigned cpu, uint64_t starved_us)
         count = 0;
     }
     unsigned lowered = 0;
+    __atomic_fetch_add(&relief_steps, 1u, __ATOMIC_ACQ_REL);
     for (unsigned i = 0; i < count; i++) {
         if (held[i].policy != SCHED_FIFO && held[i].policy != SCHED_RR) continue;
+        /* What it has now, not what the table said up to a second ago: the player raises a thread for a moment. */
+        struct sched_param own;
+        int policy = sched_getscheduler(held[i].tid);
+        if ((policy != SCHED_FIFO && policy != SCHED_RR) || sched_getparam(held[i].tid, &own)) continue;
+        held[i].policy = policy; held[i].priority = own.sched_priority;
         if (held[i].priority < 1 || held[i].priority >= XZ_GUARD_CEILING) continue;
         if (sched_setscheduler(held[i].tid, SCHED_OTHER, &(struct sched_param){0})) continue;
         held[lowered] = held[i]; used_us[lowered] = used_us[i]; lowered++;
@@ -293,8 +312,10 @@ static void relieve(unsigned cpu, uint64_t starved_us)
         while (now_us() < limit && __atomic_load_n(&beat_us[cpu], __ATOMIC_ACQUIRE) < began) nap_us(250);
         nap_us(1000);
         for (unsigned i = 0; i < count; i++)
-            sched_setscheduler(held[i].tid, held[i].policy, &(struct sched_param){.sched_priority = held[i].priority});
+            if (sched_getscheduler(held[i].tid) == SCHED_OTHER) /* else the player has given it a priority meanwhile */
+                sched_setscheduler(held[i].tid, held[i].policy, &(struct sched_param){.sched_priority = held[i].priority});
     }
+    __atomic_fetch_add(&relief_steps, 1u, __ATOMIC_ACQ_REL);
     /* Whatever happened, do not measure the same episode again at once. */
     __atomic_store_n(&beat_us[cpu], now_us(), __ATOMIC_RELEASE);
     uint32_t number = ++reliefs[cpu];
@@ -393,7 +414,7 @@ int xz_kernel_guard_start(void)
         if (spawn(&canary_thread[cpu], canary_main, (void *)(uintptr_t)cpu)) return -1;
     if (spawn(&guard_thread, guard_main, NULL)) return -1;
     started = 1;
-    xz_log(acting ? "KERNEL_GUARD watching cores 0-2; relief after 600 ms without normal-priority time"
+    xz_log(acting ? "KERNEL_GUARD watching cores 0-2; relief after 3 s without normal-priority time"
                   : "KERNEL_GUARD watching cores 0-2; reporting only");
     return 0;
 }
