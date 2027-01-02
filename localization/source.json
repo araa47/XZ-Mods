@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "xz-mods",
-  "source_revision": "797b95baf50652ad864a70744f79d8f272f65ecf6c16999ea5f7828fb6052988",
+  "source_revision": "c5cc0e82d8e64e50b21ea3cdf9ad0d9bcded29bf3cc81187799119182968108b",
   "sources": {
     "manual/chapters/browse.md": "cfa8ea65240de0c8f511820e737dd25a15d929000d42a2d72c6357ae26f6300f",
     "manual/chapters/connect.md": "cdcc9532ba238512c6d2910cfba4a47ae01c8458cfe337858a433f3a3f7816ea",
@@ -16,7 +16,7 @@
     "manual/chapters/screen-and-themes.md": "14e89e1809fdd0804b71e2cc4aee5b0c5700d1c6fa1b83d3e7ae2c33ddf16d03",
     "manual/chapters/settings.md": "21d10ec10bda6076cfa5fdb999b5088d3e5ffb11fafc113c0722ae2af131a521",
     "manual/chapters/stems.md": "da3c7b58a6558010471ed331e1120cc8e6013eb24401b55f76e26253d82943ca",
-    "manual/chapters/troubleshooting.md": "fd89d5b0ade52f8c9a3ff17b363eaf36dc40dbe98a79be334bf8a3dfaeee5a28",
+    "manual/chapters/troubleshooting.md": "22b15ff6742241eab29134e25fb21dbeeb08d38a9ee6c109267b8c9f54e2858f",
     "manual/coverage.json": "dec86d41298aad37b26e67cf04a4d722e43409662dde553e4918063abd556074",
     "manual/manual.json": "618327fecb2a9d1127635600783d35ede3646fe277cfed61ac63738567779ec4",
     "source/xdj-xz-toolkit/mods/settings-schema.json": "5c320bfd9170d5fed215b9ee8d403c00fa78c0006f9d4b62230e928ee28644ad",
@@ -434,10 +434,10 @@
     "ui/manual/chapters/screen-and-themes.js": "4bd00f30d6ccadab27b194f56981e1a5c7f6fbba91d903d58739ee7ad477aefd",
     "ui/manual/chapters/settings.js": "176818540f1b1edc81830f919c759dc6c14e75b082009f1c42b9e5c867a61bbe",
     "ui/manual/chapters/stems.js": "aebda9907afba94d0fb84cf7ca06e08f18b2a945670a9cdd21d7dc71dfaf3cb9",
-    "ui/manual/chapters/troubleshooting.js": "1e8814c722eaab869b93d32c5942f4d9841a282d169df8ad475c0cbf5d1972fc",
-    "ui/manual/index.js": "f1f3089ab422dff77aed3de5c35e49d1510489c5d531c81e2e52e737124abc65",
+    "ui/manual/chapters/troubleshooting.js": "4f8ef8596428b46d7c6fac9ce335273f1664f5cb92b9e9a4e0d4239d2fb5631c",
+    "ui/manual/index.js": "cede460ee3b36484916f998b5f8ac22cd116493082e59449498beb14c75c6f12",
     "ui/manual/map.js": "ee42ecdecd9db49c804522ce67daf5f598c6d0e3e513275d22cb6303ee1396c0",
-    "ui/manual/search.js": "26f208952f978c2f24b2bfc38e966523fef744e72d5c799a4a10a45159ecbdb5"
+    "ui/manual/search.js": "bc37a6dd1c67187abb742f2e60ffee70d1b3b785a29073c478e31c86d5c7ecdd"
   },
   "entries": {
     "desktop:5936420826160ef37787": {
@@ -27698,9 +27698,9 @@
         "ui/manual/chapters/troubleshooting.js::text:19",
         "ui/manual/chapters/troubleshooting.js::text:25",
         "ui/manual/chapters/troubleshooting.js::text:25",
-        "ui/manual/chapters/troubleshooting.js::text:43",
-        "ui/manual/chapters/troubleshooting.js::text:43",
-        "ui/manual/chapters/troubleshooting.js::text:66"
+        "ui/manual/chapters/troubleshooting.js::text:46",
+        "ui/manual/chapters/troubleshooting.js::text:46",
+        "ui/manual/chapters/troubleshooting.js::text:69"
       ]
     },
     "manual:8e72c347ad2dcdfd63f3": {
@@ -27767,7 +27767,7 @@
         "ui/manual/chapters/stems.js::text:39",
         "ui/manual/chapters/stems.js::text:59",
         "ui/manual/chapters/stems.js::text:95",
-        "ui/manual/chapters/troubleshooting.js::text:39"
+        "ui/manual/chapters/troubleshooting.js::text:42"
       ]
     },
     "manual:c4e18209c071f689433a": {
@@ -28317,7 +28317,7 @@
         "ui/manual/chapters/troubleshooting.js::div@aria-label:14",
         "ui/manual/chapters/troubleshooting.js::div@aria-label:20",
         "ui/manual/chapters/troubleshooting.js::div@aria-label:26",
-        "ui/manual/chapters/troubleshooting.js::div@aria-label:33"
+        "ui/manual/chapters/troubleshooting.js::div@aria-label:36"
       ]
     },
     "manual:c7f50ca13fc331e39099": {
@@ -28587,7 +28587,7 @@
         "ui/manual/chapters/troubleshooting.js::ol@aria-label:14",
         "ui/manual/chapters/troubleshooting.js::ol@aria-label:20",
         "ui/manual/chapters/troubleshooting.js::ol@aria-label:26",
-        "ui/manual/chapters/troubleshooting.js::ol@aria-label:33"
+        "ui/manual/chapters/troubleshooting.js::ol@aria-label:36"
       ]
     },
     "manual:0e570ca6fabe24f94e52": {
@@ -28985,7 +28985,7 @@
         "ui/manual/chapters/connect.js::text:65",
         "ui/manual/chapters/hardware.js::text:13",
         "ui/manual/chapters/hardware.js::text:13",
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:725ae0059fd9d4677243": {
@@ -29281,9 +29281,9 @@
         "ui/manual/chapters/troubleshooting.js::text:13",
         "ui/manual/chapters/troubleshooting.js::text:13",
         "ui/manual/chapters/troubleshooting.js::text:22",
-        "ui/manual/chapters/troubleshooting.js::text:43",
-        "ui/manual/chapters/troubleshooting.js::text:43",
-        "ui/manual/chapters/troubleshooting.js::text:66"
+        "ui/manual/chapters/troubleshooting.js::text:46",
+        "ui/manual/chapters/troubleshooting.js::text:46",
+        "ui/manual/chapters/troubleshooting.js::text:69"
       ]
     },
     "manual:50d10f16e84271f61b7c": {
@@ -29906,7 +29906,7 @@
         "ui/manual/chapters/screen-and-themes.js::text:47",
         "ui/manual/chapters/screen-and-themes.js::text:68",
         "ui/manual/chapters/screen-and-themes.js::text:74",
-        "ui/manual/chapters/troubleshooting.js::text:43",
+        "ui/manual/chapters/troubleshooting.js::text:46",
         "ui/manual/search.js:/126/t:text:1"
       ]
     },
@@ -30122,7 +30122,7 @@
         "ui/manual/chapters/screen-and-themes.js::text:75",
         "ui/manual/chapters/settings.js::text:16",
         "ui/manual/chapters/troubleshooting.js::text:22",
-        "ui/manual/chapters/troubleshooting.js::text:35",
+        "ui/manual/chapters/troubleshooting.js::text:38",
         "ui/manual/index.js:/chapters/6/title:text:1",
         "ui/manual/index.js:/tour/2/title:text:1",
         "ui/manual/search.js:/95/t:text:1"
@@ -31068,12 +31068,12 @@
         "ui/manual/chapters/troubleshooting.js::text:13",
         "ui/manual/chapters/troubleshooting.js::text:13",
         "ui/manual/chapters/troubleshooting.js::text:25",
-        "ui/manual/chapters/troubleshooting.js::text:43",
-        "ui/manual/chapters/troubleshooting.js::text:43",
-        "ui/manual/chapters/troubleshooting.js::text:43",
-        "ui/manual/chapters/troubleshooting.js::text:66",
-        "ui/manual/chapters/troubleshooting.js::text:66",
-        "ui/manual/chapters/troubleshooting.js::text:66"
+        "ui/manual/chapters/troubleshooting.js::text:46",
+        "ui/manual/chapters/troubleshooting.js::text:46",
+        "ui/manual/chapters/troubleshooting.js::text:46",
+        "ui/manual/chapters/troubleshooting.js::text:69",
+        "ui/manual/chapters/troubleshooting.js::text:69",
+        "ui/manual/chapters/troubleshooting.js::text:69"
       ]
     },
     "manual:88cad9f88d055fb9d7ac": {
@@ -33328,7 +33328,7 @@
         "ui/manual/chapters/screen-and-themes.js::text:10",
         "ui/manual/chapters/screen-and-themes.js::text:14",
         "ui/manual/chapters/troubleshooting.js::text:10",
-        "ui/manual/chapters/troubleshooting.js::text:32"
+        "ui/manual/chapters/troubleshooting.js::text:35"
       ]
     },
     "manual:8b7c982b88b7cc118c4d": {
@@ -33880,7 +33880,7 @@
         "ui/manual/chapters/performance.js::text:90",
         "ui/manual/chapters/stems.js::text:90",
         "ui/manual/chapters/troubleshooting.js::text:15",
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:c2e3ac47f4a325469c1a": {
@@ -36929,8 +36929,8 @@
         "ui/manual/chapters/troubleshooting.js::text:15",
         "ui/manual/chapters/troubleshooting.js::text:22",
         "ui/manual/chapters/troubleshooting.js::text:29",
-        "ui/manual/chapters/troubleshooting.js::text:44",
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:47",
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:6a9f1a7124d5174cee9b": {
@@ -37906,7 +37906,7 @@
         "ui/manual/chapters/getting-started.js::text:18",
         "ui/manual/chapters/stems.js::text:5",
         "ui/manual/chapters/stems.js::text:34",
-        "ui/manual/chapters/troubleshooting.js::text:50",
+        "ui/manual/chapters/troubleshooting.js::text:53",
         "ui/manual/index.js:/chapters/11/title:text:1",
         "ui/manual/search.js:/181/t:text:1"
       ]
@@ -38165,7 +38165,7 @@
       "contexts": [
         "ui/manual/chapters/connect.js::text:18",
         "ui/manual/chapters/desktop-app.js::text:144",
-        "ui/manual/chapters/troubleshooting.js::text:38"
+        "ui/manual/chapters/troubleshooting.js::text:41"
       ]
     },
     "manual:46458f34273448dfc7d7": {
@@ -39058,9 +39058,9 @@
         "ui/manual/chapters/performance.js::text:50",
         "ui/manual/chapters/performance.js::text:79",
         "ui/manual/chapters/settings.js::text:4",
-        "ui/manual/chapters/troubleshooting.js::text:44",
-        "ui/manual/chapters/troubleshooting.js::text:48",
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:47",
+        "ui/manual/chapters/troubleshooting.js::text:51",
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:48630827bf3202e8e279": {
@@ -41744,7 +41744,7 @@
         "ui/manual/chapters/extras.js::text:70",
         "ui/manual/chapters/extras.js::text:79",
         "ui/manual/chapters/mods-menu.js::text:48",
-        "ui/manual/chapters/troubleshooting.js::text:67"
+        "ui/manual/chapters/troubleshooting.js::text:70"
       ]
     },
     "manual:fd4a5116fa6a9bbfc496": {
@@ -42375,7 +42375,7 @@
         "ui/manual/chapters/desktop-app.js::text:134",
         "ui/manual/chapters/desktop-app.js::text:136",
         "ui/manual/chapters/desktop-app.js::text:173",
-        "ui/manual/chapters/troubleshooting.js::text:67",
+        "ui/manual/chapters/troubleshooting.js::text:70",
         "ui/manual/search.js:/206/t:text:1"
       ]
     },
@@ -42672,7 +42672,7 @@
       "contexts": [
         "ui/manual/chapters/desktop-app.js::text:14",
         "ui/manual/chapters/desktop-app.js::text:118",
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:bc32ad9e2bdb0a25fc0f": {
@@ -43428,7 +43428,7 @@
       "immutable": false,
       "contexts": [
         "ui/manual/chapters/desktop-app.js::text:21",
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:d5b9db77ad074c0a1910": {
@@ -43440,7 +43440,7 @@
       "immutable": false,
       "contexts": [
         "ui/manual/chapters/desktop-app.js::text:21",
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:8a2134bf6f01433ce356": {
@@ -43476,7 +43476,7 @@
       "immutable": false,
       "contexts": [
         "ui/manual/chapters/desktop-app.js::text:21",
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:04ca5b9b63d38cda9d7f": {
@@ -44028,7 +44028,7 @@
         "ui/manual/chapters/screen-and-themes.js::text:11",
         "ui/manual/chapters/screen-and-themes.js::text:12",
         "ui/manual/chapters/screen-and-themes.js::text:74",
-        "ui/manual/chapters/troubleshooting.js::text:43"
+        "ui/manual/chapters/troubleshooting.js::text:46"
       ]
     },
     "manual:bb8af1a3a8eb80f0f838": {
@@ -44068,7 +44068,7 @@
         "ui/manual/chapters/screen-and-themes.js::text:18",
         "ui/manual/chapters/screen-and-themes.js::text:19",
         "ui/manual/chapters/screen-and-themes.js::text:74",
-        "ui/manual/chapters/troubleshooting.js::text:43"
+        "ui/manual/chapters/troubleshooting.js::text:46"
       ]
     },
     "manual:ee801b64cf66c711c5c8": {
@@ -44914,7 +44914,7 @@
       "immutable": false,
       "contexts": [
         "ui/manual/chapters/desktop-app.js::text:37",
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:3ee1adbda8b80545e4a1": {
@@ -45356,7 +45356,7 @@
       "contexts": [
         "ui/manual/chapters/desktop-app.js::text:44",
         "ui/manual/chapters/extras.js::text:63",
-        "ui/manual/chapters/troubleshooting.js::text:60"
+        "ui/manual/chapters/troubleshooting.js::text:63"
       ]
     },
     "manual:c0bf75bd78bf95725967": {
@@ -46602,7 +46602,7 @@
       "immutable": false,
       "contexts": [
         "ui/manual/chapters/desktop-app.js::text:57",
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:af56d80b38d1e08c6b03": {
@@ -46638,7 +46638,7 @@
       "immutable": false,
       "contexts": [
         "ui/manual/chapters/desktop-app.js::text:57",
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:449d051db1b3d1fd7992": {
@@ -46917,7 +46917,7 @@
       "contexts": [
         "ui/manual/chapters/desktop-app.js::text:65",
         "ui/manual/chapters/desktop-app.js::text:74",
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:b3cc677e1af305b93f72": {
@@ -47120,7 +47120,7 @@
       "immutable": false,
       "contexts": [
         "ui/manual/chapters/desktop-app.js::text:68",
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:e4eed7be9eda54b0b179": {
@@ -47300,10 +47300,10 @@
         "ui/manual/chapters/getting-started.js::text:16",
         "ui/manual/chapters/screen-and-themes.js::text:19",
         "ui/manual/chapters/screen-and-themes.js::text:70",
-        "ui/manual/chapters/troubleshooting.js::text:49",
-        "ui/manual/chapters/troubleshooting.js::text:49",
-        "ui/manual/chapters/troubleshooting.js::text:49",
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52",
+        "ui/manual/chapters/troubleshooting.js::text:52",
+        "ui/manual/chapters/troubleshooting.js::text:52",
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:cd01f72264606674d928": {
@@ -49554,7 +49554,7 @@
       "immutable": false,
       "contexts": [
         "ui/manual/chapters/desktop-app.js::text:104",
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:5024ad5aa24081fc264b": {
@@ -49737,7 +49737,7 @@
       "immutable": false,
       "contexts": [
         "ui/manual/chapters/desktop-app.js::text:106",
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:957f490b99b530ec4917": {
@@ -50218,7 +50218,7 @@
       "contexts": [
         "ui/manual/chapters/desktop-app.js::text:117",
         "ui/manual/chapters/desktop-app.js::text:119",
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:db9ad7c4203eaaba1931": {
@@ -50683,7 +50683,7 @@
       "immutable": false,
       "contexts": [
         "ui/manual/chapters/desktop-app.js::text:122",
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:7f9c06ee9fb05c59a21a": {
@@ -52079,10 +52079,10 @@
       "contexts": [
         "ui/manual/chapters/desktop-app.js::text:136",
         "ui/manual/chapters/desktop-app.js::text:139",
-        "ui/manual/chapters/troubleshooting.js::text:64",
-        "ui/manual/chapters/troubleshooting.js::div@aria-label:66",
         "ui/manual/chapters/troubleshooting.js::text:67",
-        "ui/manual/search.js:/230/t:text:1"
+        "ui/manual/chapters/troubleshooting.js::div@aria-label:69",
+        "ui/manual/chapters/troubleshooting.js::text:70",
+        "ui/manual/search.js:/231/t:text:1"
       ]
     },
     "manual:6e8e6d5cba0fe2464942": {
@@ -52152,7 +52152,7 @@
       "contexts": [
         "ui/manual/chapters/desktop-app.js::text:136",
         "ui/manual/chapters/desktop-app.js::text:158",
-        "ui/manual/chapters/troubleshooting.js::text:67",
+        "ui/manual/chapters/troubleshooting.js::text:70",
         "ui/manual/search.js:/211/t:text:1"
       ]
     },
@@ -52253,7 +52253,7 @@
       "immutable": false,
       "contexts": [
         "ui/manual/chapters/desktop-app.js::text:138",
-        "ui/manual/chapters/troubleshooting.js::text:67",
+        "ui/manual/chapters/troubleshooting.js::text:70",
         "ui/manual/search.js:/207/t:text:1"
       ]
     },
@@ -52485,7 +52485,7 @@
         "ui/manual/chapters/desktop-app.js::text:141",
         "ui/manual/chapters/desktop-app.js::text:143",
         "ui/manual/chapters/desktop-app.js::text:148",
-        "ui/manual/chapters/troubleshooting.js::text:68"
+        "ui/manual/chapters/troubleshooting.js::text:71"
       ]
     },
     "manual:85ba5d24b912c6a47896": {
@@ -53578,7 +53578,7 @@
       "immutable": false,
       "contexts": [
         "ui/manual/chapters/desktop-app.js::text:156",
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:9db7259a028ce4ac7f6d": {
@@ -56090,7 +56090,7 @@
         "ui/manual/chapters/mods-menu.js::text:46",
         "ui/manual/chapters/mods-menu.js::div@aria-label:47",
         "ui/manual/chapters/mods-menu.js::text:47",
-        "ui/manual/chapters/troubleshooting.js::text:67",
+        "ui/manual/chapters/troubleshooting.js::text:70",
         "ui/manual/search.js:/129/t:text:1"
       ]
     },
@@ -59441,7 +59441,7 @@
       "immutable": false,
       "contexts": [
         "ui/manual/chapters/extras.js::text:57",
-        "ui/manual/chapters/troubleshooting.js::text:39"
+        "ui/manual/chapters/troubleshooting.js::text:42"
       ]
     },
     "manual:cf32a811e066a524355f": {
@@ -59455,7 +59455,7 @@
       "immutable": false,
       "contexts": [
         "ui/manual/chapters/extras.js::text:57",
-        "ui/manual/chapters/troubleshooting.js::text:39"
+        "ui/manual/chapters/troubleshooting.js::text:42"
       ]
     },
     "manual:9332fdf6a4570f6155fe": {
@@ -59481,7 +59481,7 @@
       "contexts": [
         "ui/manual/chapters/extras.js::text:57",
         "ui/manual/chapters/troubleshooting.js::text:22",
-        "ui/manual/chapters/troubleshooting.js::text:38"
+        "ui/manual/chapters/troubleshooting.js::text:41"
       ]
     },
     "manual:c820357e3d222cd7e9f1": {
@@ -59507,8 +59507,8 @@
       "contexts": [
         "ui/manual/chapters/extras.js::text:57",
         "ui/manual/chapters/troubleshooting.js::text:22",
-        "ui/manual/chapters/troubleshooting.js::text:36",
-        "ui/manual/search.js:/224/t:text:1"
+        "ui/manual/chapters/troubleshooting.js::text:39",
+        "ui/manual/search.js:/225/t:text:1"
       ]
     },
     "manual:1d5e9ef1aed5a05c56e4": {
@@ -59821,7 +59821,7 @@
       "contexts": [
         "ui/manual/chapters/extras.js::text:65",
         "ui/manual/chapters/extras.js::div@aria-label:67",
-        "ui/manual/chapters/troubleshooting.js::text:67",
+        "ui/manual/chapters/troubleshooting.js::text:70",
         "ui/manual/search.js:/175/t:text:1"
       ]
     },
@@ -59951,7 +59951,7 @@
         "ui/manual/chapters/extras.js::text:68",
         "ui/manual/chapters/extras.js::text:71",
         "ui/manual/chapters/extras.js::text:86",
-        "ui/manual/chapters/troubleshooting.js::text:66"
+        "ui/manual/chapters/troubleshooting.js::text:69"
       ]
     },
     "manual:bab2ce79cfc8dec9746c": {
@@ -60035,7 +60035,7 @@
         "ui/manual/chapters/extras.js::text:79",
         "ui/manual/chapters/extras.js::text:85",
         "ui/manual/chapters/extras.js::text:86",
-        "ui/manual/chapters/troubleshooting.js::text:66"
+        "ui/manual/chapters/troubleshooting.js::text:69"
       ]
     },
     "manual:bdd066d0aecd66bf2fb6": {
@@ -60954,9 +60954,9 @@
         "ui/manual/chapters/extras.js::text:87",
         "ui/manual/chapters/extras.js::text:88",
         "ui/manual/chapters/extras.js::text:88",
-        "ui/manual/chapters/troubleshooting.js::text:32",
-        "ui/manual/chapters/troubleshooting.js::text:66",
-        "ui/manual/chapters/troubleshooting.js::text:67"
+        "ui/manual/chapters/troubleshooting.js::text:35",
+        "ui/manual/chapters/troubleshooting.js::text:69",
+        "ui/manual/chapters/troubleshooting.js::text:70"
       ]
     },
     "manual:85b9a597a949ddcfbe55": {
@@ -75289,7 +75289,8 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/mods-menu.js::text:6"
+        "ui/manual/chapters/mods-menu.js::text:6",
+        "ui/manual/chapters/troubleshooting.js::text:32"
       ]
     },
     "manual:ebb2ae4f1d918aced20c": {
@@ -77008,7 +77009,7 @@
       "contexts": [
         "ui/manual/chapters/mods-menu.js::text:50",
         "ui/manual/chapters/mods-menu.js::div@aria-label:52",
-        "ui/manual/chapters/troubleshooting.js::text:45",
+        "ui/manual/chapters/troubleshooting.js::text:48",
         "ui/manual/search.js:/130/t:text:1"
       ]
     },
@@ -78296,7 +78297,7 @@
       "contexts": [
         "ui/manual/chapters/mods-menu.js::text:69",
         "ui/manual/chapters/mods-menu.js::div@aria-label:71",
-        "ui/manual/chapters/troubleshooting.js::text:42",
+        "ui/manual/chapters/troubleshooting.js::text:45",
         "ui/manual/search.js:/133/t:text:1"
       ]
     },
@@ -78495,7 +78496,7 @@
       "contexts": [
         "ui/manual/chapters/mods-menu.js::text:74",
         "ui/manual/chapters/settings.js::text:4",
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:853380f9e1455b3d0bd8": {
@@ -78544,7 +78545,7 @@
       "immutable": false,
       "contexts": [
         "ui/manual/chapters/mods-menu.js::text:74",
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:e0edeb5e434ecb614913": {
@@ -82171,7 +82172,7 @@
       "immutable": false,
       "contexts": [
         "ui/manual/chapters/performance.js::text:77",
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:7b16a9d4d566bb5d9f43": {
@@ -92125,7 +92126,7 @@
       "contexts": [
         "ui/manual/chapters/settings.js::text:1",
         "ui/manual/index.js:/chapters/13/title:text:1",
-        "ui/manual/search.js:/231/t:text:1"
+        "ui/manual/search.js:/232/t:text:1"
       ]
     },
     "manual:d082d2362651ba3b2352": {
@@ -92156,7 +92157,7 @@
       "immutable": false,
       "contexts": [
         "ui/manual/chapters/settings.js::text:1",
-        "ui/manual/search.js:/231/x:text:1"
+        "ui/manual/search.js:/232/x:text:1"
       ]
     },
     "manual:ec162c60dfa74ad6df35": {
@@ -92168,7 +92169,7 @@
       "immutable": false,
       "contexts": [
         "ui/manual/chapters/settings.js::text:2",
-        "ui/manual/search.js:/232/t:text:1"
+        "ui/manual/search.js:/233/t:text:1"
       ]
     },
     "manual:fc45b796238506c2d93b": {
@@ -92271,7 +92272,7 @@
       "immutable": false,
       "contexts": [
         "ui/manual/chapters/settings.js::text:4",
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:f67b5eacff5d3ae216a7": {
@@ -92337,7 +92338,7 @@
       "immutable": false,
       "contexts": [
         "ui/manual/chapters/settings.js::text:5",
-        "ui/manual/search.js:/233/t:text:1"
+        "ui/manual/search.js:/234/t:text:1"
       ]
     },
     "manual:5968bdff290bf0f07ca2": {
@@ -92444,7 +92445,7 @@
       "immutable": false,
       "contexts": [
         "ui/manual/chapters/settings.js::text:11",
-        "ui/manual/search.js:/234/t:text:1"
+        "ui/manual/search.js:/235/t:text:1"
       ]
     },
     "manual:1a5f0ebe5bfd39cfaf54": {
@@ -92481,7 +92482,7 @@
       "immutable": false,
       "contexts": [
         "ui/manual/chapters/settings.js::text:14",
-        "ui/manual/search.js:/235/t:text:1"
+        "ui/manual/search.js:/236/t:text:1"
       ]
     },
     "manual:6054748fe2e60d1c1c47": {
@@ -100264,8 +100265,8 @@
       "immutable": false,
       "contexts": [
         "ui/manual/chapters/troubleshooting.js::text:22",
-        "ui/manual/chapters/troubleshooting.js::text:30",
-        "ui/manual/search.js:/222/t:text:1"
+        "ui/manual/chapters/troubleshooting.js::text:33",
+        "ui/manual/search.js:/223/t:text:1"
       ]
     },
     "manual:faac56fa803919b0be4e": {
@@ -100290,7 +100291,7 @@
       "immutable": false,
       "contexts": [
         "ui/manual/chapters/troubleshooting.js::text:22",
-        "ui/manual/chapters/troubleshooting.js::text:38"
+        "ui/manual/chapters/troubleshooting.js::text:41"
       ]
     },
     "manual:bb2d6d955e7283ed8585": {
@@ -100477,7 +100478,7 @@
       "immutable": false,
       "contexts": [
         "ui/manual/chapters/troubleshooting.js::text:28",
-        "ui/manual/chapters/troubleshooting.js::text:32"
+        "ui/manual/chapters/troubleshooting.js::text:35"
       ]
     },
     "manual:04a831f6965c80cb2161": {
@@ -100717,6 +100718,53 @@
         "ui/manual/chapters/troubleshooting.js::text:29"
       ]
     },
+    "manual:dfc11dbfe0ae687827f4": {
+      "source": "If a deck stays in loading",
+      "surface": "manual",
+      "source_sha256": "dfc11dbfe0ae687827f4bfc6e5aa3be4819762fd9c2b2187b337f7c7c7cf848d",
+      "placeholders": [],
+      "protected": [],
+      "immutable": false,
+      "contexts": [
+        "ui/manual/chapters/troubleshooting.js::text:30",
+        "ui/manual/search.js:/222/t:text:1"
+      ]
+    },
+    "manual:674065ac9bbd4a158bd4": {
+      "source": "A track on deck 1 or 2 normally loads in a few seconds, from a slow or busy stick in up to about 15. If the deck still says it is loading after that, wait half a minute. XZ Mods then ends the wait: the deck goes back to the track it had. Load the track again.",
+      "surface": "manual",
+      "source_sha256": "674065ac9bbd4a158bd443cea6f4a9ae37fbeeaa34db603768d9b4aae65f6142",
+      "placeholders": [],
+      "protected": [
+        "XZ Mods"
+      ],
+      "immutable": false,
+      "contexts": [
+        "ui/manual/chapters/troubleshooting.js::text:31"
+      ]
+    },
+    "manual:aa338549a32eafde0b4f": {
+      "source": "If that does not help, switch the XZ off and on again, and",
+      "surface": "manual",
+      "source_sha256": "aa338549a32eafde0b4f84d44fbd66d0f037b2fbcec7e6afd812374a95a20ca8",
+      "placeholders": [],
+      "protected": [],
+      "immutable": false,
+      "contexts": [
+        "ui/manual/chapters/troubleshooting.js::text:32"
+      ]
+    },
+    "manual:39fd98a3397304927bdc": {
+      "source": ". The time it happened helps.",
+      "surface": "manual",
+      "source_sha256": "39fd98a3397304927bdc18d19f78d535e26191984da9efa40526e19ad9522c44",
+      "placeholders": [],
+      "protected": [],
+      "immutable": false,
+      "contexts": [
+        "ui/manual/chapters/troubleshooting.js::text:32"
+      ]
+    },
     "manual:3d5983da202b70ff21c3": {
       "source": "The player sometimes raises its own warning window, for example about a USB or a device. XZ Mods shows it and keeps working.",
       "surface": "manual",
@@ -100728,7 +100776,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:31"
+        "ui/manual/chapters/troubleshooting.js::text:34"
       ]
     },
     "manual:5043a1b5e106afe0e619": {
@@ -100739,7 +100787,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:32"
+        "ui/manual/chapters/troubleshooting.js::text:35"
       ]
     },
     "manual:7cb48c5f54564bc8795c": {
@@ -100753,7 +100801,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:32"
+        "ui/manual/chapters/troubleshooting.js::text:35"
       ]
     },
     "manual:3f05c6f7bb22f68890ee": {
@@ -100764,7 +100812,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:32"
+        "ui/manual/chapters/troubleshooting.js::text:35"
       ]
     },
     "manual:6f12a721f9e062ba99a7": {
@@ -100775,7 +100823,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:32"
+        "ui/manual/chapters/troubleshooting.js::text:35"
       ]
     },
     "manual:655d0c062e8f14e71b89": {
@@ -100786,7 +100834,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:32"
+        "ui/manual/chapters/troubleshooting.js::text:35"
       ]
     },
     "manual:2d57c2a67233b1a69c64": {
@@ -100797,7 +100845,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:32"
+        "ui/manual/chapters/troubleshooting.js::text:35"
       ]
     },
     "manual:cc34da2c47225f90ea17": {
@@ -100808,7 +100856,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:32"
+        "ui/manual/chapters/troubleshooting.js::text:35"
       ]
     },
     "manual:303b3a8bee5a3bc3e46b": {
@@ -100819,7 +100867,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:32"
+        "ui/manual/chapters/troubleshooting.js::text:35"
       ]
     },
     "manual:dbd6f8ca1751026bb20c": {
@@ -100830,7 +100878,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:32"
+        "ui/manual/chapters/troubleshooting.js::text:35"
       ]
     },
     "manual:b2b8f528d9772d71aa51": {
@@ -100841,7 +100889,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:33"
+        "ui/manual/chapters/troubleshooting.js::text:36"
       ]
     },
     "manual:54b0f6fbd77fd5d2fb37": {
@@ -100852,9 +100900,9 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::img@alt:33",
-        "ui/manual/chapters/troubleshooting.js::img@alt:33",
-        "ui/manual/chapters/troubleshooting.js::text:33"
+        "ui/manual/chapters/troubleshooting.js::img@alt:36",
+        "ui/manual/chapters/troubleshooting.js::img@alt:36",
+        "ui/manual/chapters/troubleshooting.js::text:36"
       ]
     },
     "manual:6735c338a93689a9a4de": {
@@ -100865,7 +100913,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::button@aria-label:33"
+        "ui/manual/chapters/troubleshooting.js::button@aria-label:36"
       ]
     },
     "manual:e981ddae45d8f4ca53f1": {
@@ -100876,7 +100924,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:33"
+        "ui/manual/chapters/troubleshooting.js::text:36"
       ]
     },
     "manual:bcdbb47b801dd5dc762f": {
@@ -100887,7 +100935,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:33"
+        "ui/manual/chapters/troubleshooting.js::text:36"
       ]
     },
     "manual:7a2ab7443538153853c0": {
@@ -100898,9 +100946,9 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:34",
-        "ui/manual/chapters/troubleshooting.js::text:35",
-        "ui/manual/search.js:/223/t:text:1"
+        "ui/manual/chapters/troubleshooting.js::text:37",
+        "ui/manual/chapters/troubleshooting.js::text:38",
+        "ui/manual/search.js:/224/t:text:1"
       ]
     },
     "manual:fb78e7d47757393ba081": {
@@ -100911,7 +100959,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:35"
+        "ui/manual/chapters/troubleshooting.js::text:38"
       ]
     },
     "manual:3be2a38c6854a3f7e13d": {
@@ -100922,7 +100970,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:35"
+        "ui/manual/chapters/troubleshooting.js::text:38"
       ]
     },
     "manual:8812ee1965e90f3cf5a5": {
@@ -100933,7 +100981,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:35"
+        "ui/manual/chapters/troubleshooting.js::text:38"
       ]
     },
     "manual:d8ea47ef29d37954bb98": {
@@ -100946,7 +100994,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:37"
+        "ui/manual/chapters/troubleshooting.js::text:40"
       ]
     },
     "manual:d7b2cbfd1254aa5737fe": {
@@ -100959,7 +101007,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:38"
+        "ui/manual/chapters/troubleshooting.js::text:41"
       ]
     },
     "manual:33c56a9fe2da1698bd47": {
@@ -100970,7 +101018,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:39"
+        "ui/manual/chapters/troubleshooting.js::text:42"
       ]
     },
     "manual:9b6d841775927b4c08bb": {
@@ -100984,7 +101032,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:39"
+        "ui/manual/chapters/troubleshooting.js::text:42"
       ]
     },
     "manual:83befb4f123b8f9548ce": {
@@ -100995,7 +101043,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:40"
+        "ui/manual/chapters/troubleshooting.js::text:43"
       ]
     },
     "manual:8955ef05023dd4a81f79": {
@@ -101006,7 +101054,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:40"
+        "ui/manual/chapters/troubleshooting.js::text:43"
       ]
     },
     "manual:c19928eadb49b0e4064c": {
@@ -101017,7 +101065,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:40"
+        "ui/manual/chapters/troubleshooting.js::text:43"
       ]
     },
     "manual:24444e508e96aa62ce68": {
@@ -101028,9 +101076,9 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:41",
-        "ui/manual/chapters/troubleshooting.js::div@aria-label:43",
-        "ui/manual/search.js:/225/t:text:1"
+        "ui/manual/chapters/troubleshooting.js::text:44",
+        "ui/manual/chapters/troubleshooting.js::div@aria-label:46",
+        "ui/manual/search.js:/226/t:text:1"
       ]
     },
     "manual:d2014be73460a936e01b": {
@@ -101044,7 +101092,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:42"
+        "ui/manual/chapters/troubleshooting.js::text:45"
       ]
     },
     "manual:d013476ee3c3dd12de37": {
@@ -101057,7 +101105,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:7b5f293cb0858f188e0e": {
@@ -101072,7 +101120,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:2aaceed1435c23aab372": {
@@ -101083,7 +101131,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:227e4204dee7250f6a7a": {
@@ -101094,7 +101142,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:006c1706b505ea98c0c0": {
@@ -101107,7 +101155,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:c42099f80ac4567e97c9": {
@@ -101118,7 +101166,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:a3a69b96b1b3680d18fb": {
@@ -101129,7 +101177,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:e682ac99ece1ed038a05": {
@@ -101140,7 +101188,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:ebfb53c9026179497732": {
@@ -101151,7 +101199,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:a65d01b4f51d9de1ec5b": {
@@ -101162,7 +101210,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:d5e0ba2680ea2b0ce888": {
@@ -101173,7 +101221,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:83a7e972bff061f1d821": {
@@ -101184,7 +101232,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:4a91b81505a5e746a778": {
@@ -101195,7 +101243,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:4e1b5d207023ecbd2720": {
@@ -101209,7 +101257,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:4b637710f66fa180e01e": {
@@ -101220,7 +101268,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:35051cca96a9aed4765c": {
@@ -101233,7 +101281,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:73ba47fb83bfd93030d6": {
@@ -101244,7 +101292,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:d08ef4a4f9a431bd4826": {
@@ -101255,7 +101303,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:cd281e0942663c49ec0a": {
@@ -101266,7 +101314,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:c8735df2b1c804978319": {
@@ -101277,7 +101325,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:184adb7535a6ab529070": {
@@ -101288,7 +101336,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:706d21cd1a2c51ca2d3c": {
@@ -101299,7 +101347,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:b913a67427d55f0d1488": {
@@ -101310,7 +101358,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:3837c9e73c63fbf6e2d1": {
@@ -101321,7 +101369,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:95f3a5ae51d544136268": {
@@ -101332,7 +101380,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:99dbae585e985bc1b133": {
@@ -101343,7 +101391,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:e93e6502ddadbdec8dfe": {
@@ -101357,7 +101405,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:8e90c032e988e643280b": {
@@ -101368,7 +101416,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:c149280c38dc4613de82": {
@@ -101379,7 +101427,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:389fd6a3be4dd8365408": {
@@ -101392,7 +101440,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:44"
+        "ui/manual/chapters/troubleshooting.js::text:47"
       ]
     },
     "manual:575738fd7e2625ed5215": {
@@ -101405,7 +101453,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:45"
+        "ui/manual/chapters/troubleshooting.js::text:48"
       ]
     },
     "manual:6d23fbf35f9da8b8ccbf": {
@@ -101418,8 +101466,8 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:46",
-        "ui/manual/search.js:/226/t:text:1"
+        "ui/manual/chapters/troubleshooting.js::text:49",
+        "ui/manual/search.js:/227/t:text:1"
       ]
     },
     "manual:803cceb5f80dbc3f0231": {
@@ -101430,7 +101478,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:47"
+        "ui/manual/chapters/troubleshooting.js::text:50"
       ]
     },
     "manual:a96bb0041dbd51ae4741": {
@@ -101443,7 +101491,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:35856ff0fdbfc11def4e": {
@@ -101454,7 +101502,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:8b073a558f4c5b13901f": {
@@ -101465,7 +101513,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:d745d1f86b1e492b5ccb": {
@@ -101476,7 +101524,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:4497cfa0add950af6921": {
@@ -101487,7 +101535,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:c27d07ac247fc85efc1c": {
@@ -101500,7 +101548,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:ba8cf85c98bd0dae7420": {
@@ -101513,7 +101561,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:6cb82f6339472da05bab": {
@@ -101524,7 +101572,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:db4999a2823d2515d43d": {
@@ -101535,7 +101583,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:af4eeaeaef950159ccea": {
@@ -101548,7 +101596,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:6e336150ecbed4f487f2": {
@@ -101561,7 +101609,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:d68f22f57db37ec11546": {
@@ -101574,7 +101622,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:ce2ece6849688daf9ccf": {
@@ -101585,7 +101633,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:8120b5703cccc8ac5c37": {
@@ -101596,7 +101644,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:f4c547bb8d294cfe030f": {
@@ -101607,7 +101655,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:23895de29d6eadd62c6b": {
@@ -101618,7 +101666,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:92a8ec6d49ecd64c1873": {
@@ -101629,7 +101677,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:eccc7904455e38478f72": {
@@ -101640,7 +101688,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:48"
+        "ui/manual/chapters/troubleshooting.js::text:51"
       ]
     },
     "manual:f390fb5719b5e83e1d52": {
@@ -101653,7 +101701,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:861908207947cd1eee33": {
@@ -101664,7 +101712,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:ec3bdba20139001002a0": {
@@ -101677,7 +101725,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:ad6730f480cc3facff6a": {
@@ -101690,7 +101738,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:b9e5c54eb241c900ff89": {
@@ -101701,7 +101749,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:7be6d960989f6917f199": {
@@ -101714,7 +101762,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:0fbe9fe4092c4827580f": {
@@ -101725,7 +101773,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:1d2c7684dde4cc5f248f": {
@@ -101738,7 +101786,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:4cb57da9744b2cc60fd2": {
@@ -101749,7 +101797,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:a522888b9235d3caf6e7": {
@@ -101760,7 +101808,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:b869863e5d7e946c0c59": {
@@ -101773,7 +101821,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:455904ce4a90630cef0e": {
@@ -101786,7 +101834,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:7b5cf8e4c22929f13d4d": {
@@ -101797,7 +101845,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:f80ccdedea9b9595137d": {
@@ -101808,7 +101856,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:6b036f94201ce27f9c1e": {
@@ -101819,7 +101867,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:5cc875fa8186ae630c44": {
@@ -101830,7 +101878,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:be64eb37eb24d5699191": {
@@ -101843,7 +101891,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:a1f5dc9d078a36168ca2": {
@@ -101854,7 +101902,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:405c2512717b401c5ab6": {
@@ -101865,7 +101913,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:f7da94d303f81169ba23": {
@@ -101878,7 +101926,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:b91ea376b0ff80cfa37a": {
@@ -101889,7 +101937,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:2a4239bb621a32c9fd0b": {
@@ -101900,7 +101948,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:507d93b3005d1b02320a": {
@@ -101911,7 +101959,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:7627728a25e1b2da6ed8": {
@@ -101922,7 +101970,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:f8e9d512ecb33eeaffe1": {
@@ -101933,7 +101981,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:cb0aaff1c3ad0d239a9b": {
@@ -101944,7 +101992,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:d104455a1b582061b689": {
@@ -101957,7 +102005,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:05bce980a2b53c87a788": {
@@ -101970,7 +102018,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:a1dadd0aa5da51cc80f8": {
@@ -101981,7 +102029,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:2817f5465de07bbdaa5e": {
@@ -101992,7 +102040,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:49"
+        "ui/manual/chapters/troubleshooting.js::text:52"
       ]
     },
     "manual:a00f46840d4130dd098c": {
@@ -102003,7 +102051,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:50"
+        "ui/manual/chapters/troubleshooting.js::text:53"
       ]
     },
     "manual:a248c73058914c125083": {
@@ -102016,8 +102064,8 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:51",
-        "ui/manual/search.js:/227/t:text:1"
+        "ui/manual/chapters/troubleshooting.js::text:54",
+        "ui/manual/search.js:/228/t:text:1"
       ]
     },
     "manual:1ec5495f3196f2b8e8c7": {
@@ -102030,7 +102078,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:52"
+        "ui/manual/chapters/troubleshooting.js::text:55"
       ]
     },
     "manual:8098edcd4aeb8e55512f": {
@@ -102043,7 +102091,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:52"
+        "ui/manual/chapters/troubleshooting.js::text:55"
       ]
     },
     "manual:a82d804449cbb8d48f17": {
@@ -102059,7 +102107,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:53"
+        "ui/manual/chapters/troubleshooting.js::text:56"
       ]
     },
     "manual:dcc7cfcae27bf623ed16": {
@@ -102074,7 +102122,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:54"
+        "ui/manual/chapters/troubleshooting.js::text:57"
       ]
     },
     "manual:eeaeeea825c3d1163539": {
@@ -102085,7 +102133,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:55"
+        "ui/manual/chapters/troubleshooting.js::text:58"
       ]
     },
     "manual:10c1a37f387ad468108b": {
@@ -102096,8 +102144,8 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:56",
-        "ui/manual/search.js:/228/t:text:1"
+        "ui/manual/chapters/troubleshooting.js::text:59",
+        "ui/manual/search.js:/229/t:text:1"
       ]
     },
     "manual:c2977857a746cdffd7cc": {
@@ -102111,7 +102159,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:57"
+        "ui/manual/chapters/troubleshooting.js::text:60"
       ]
     },
     "manual:a61666b447fa38e54c7a": {
@@ -102126,7 +102174,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:58"
+        "ui/manual/chapters/troubleshooting.js::text:61"
       ]
     },
     "manual:ae8b2f319ea25a1ca218": {
@@ -102139,7 +102187,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:59"
+        "ui/manual/chapters/troubleshooting.js::text:62"
       ]
     },
     "manual:f4de8b4f7801b0ce7f1e": {
@@ -102153,7 +102201,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:59"
+        "ui/manual/chapters/troubleshooting.js::text:62"
       ]
     },
     "manual:5da0501f14cd2103f3ce": {
@@ -102164,7 +102212,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:59"
+        "ui/manual/chapters/troubleshooting.js::text:62"
       ]
     },
     "manual:4396be5b9c7dc79805ff": {
@@ -102175,7 +102223,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:59"
+        "ui/manual/chapters/troubleshooting.js::text:62"
       ]
     },
     "manual:62e29e16dd2193d8ba52": {
@@ -102186,7 +102234,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:60"
+        "ui/manual/chapters/troubleshooting.js::text:63"
       ]
     },
     "manual:c0626ced7ee362f79c4f": {
@@ -102200,7 +102248,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:60"
+        "ui/manual/chapters/troubleshooting.js::text:63"
       ]
     },
     "manual:828f38dfd328de96d03b": {
@@ -102211,8 +102259,8 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:61",
-        "ui/manual/search.js:/229/t:text:1"
+        "ui/manual/chapters/troubleshooting.js::text:64",
+        "ui/manual/search.js:/230/t:text:1"
       ]
     },
     "manual:94566fd56910d51e4df7": {
@@ -102223,7 +102271,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:62"
+        "ui/manual/chapters/troubleshooting.js::text:65"
       ]
     },
     "manual:e2fbf9b83a4248092bd8": {
@@ -102236,7 +102284,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:63"
+        "ui/manual/chapters/troubleshooting.js::text:66"
       ]
     },
     "manual:f78b72e574d1ace449c7": {
@@ -102250,7 +102298,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:63"
+        "ui/manual/chapters/troubleshooting.js::text:66"
       ]
     },
     "manual:76ed4ef9d42486b99070": {
@@ -102261,7 +102309,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:63"
+        "ui/manual/chapters/troubleshooting.js::text:66"
       ]
     },
     "manual:ca74e50fbdc569479243": {
@@ -102272,7 +102320,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:63"
+        "ui/manual/chapters/troubleshooting.js::text:66"
       ]
     },
     "manual:845e91831319e89c4d65": {
@@ -102283,7 +102331,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:63"
+        "ui/manual/chapters/troubleshooting.js::text:66"
       ]
     },
     "manual:543fbba26449863f42b2": {
@@ -102294,7 +102342,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:65"
+        "ui/manual/chapters/troubleshooting.js::text:68"
       ]
     },
     "manual:33c43fb5e775fed050fd": {
@@ -102305,7 +102353,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:67"
+        "ui/manual/chapters/troubleshooting.js::text:70"
       ]
     },
     "manual:49accbbce18e71e24e9a": {
@@ -102316,7 +102364,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:67"
+        "ui/manual/chapters/troubleshooting.js::text:70"
       ]
     },
     "manual:ff592edc34573627824f": {
@@ -102327,7 +102375,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:67"
+        "ui/manual/chapters/troubleshooting.js::text:70"
       ]
     },
     "manual:a445fa3667ce5747cf87": {
@@ -102338,7 +102386,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:67"
+        "ui/manual/chapters/troubleshooting.js::text:70"
       ]
     },
     "manual:83533cdea786a6f1fce2": {
@@ -102349,7 +102397,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:67"
+        "ui/manual/chapters/troubleshooting.js::text:70"
       ]
     },
     "manual:abd59e2ed7a4549daf30": {
@@ -102362,7 +102410,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:67"
+        "ui/manual/chapters/troubleshooting.js::text:70"
       ]
     },
     "manual:5d46ad9c98b52a1ced23": {
@@ -102373,7 +102421,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:67"
+        "ui/manual/chapters/troubleshooting.js::text:70"
       ]
     },
     "manual:c1a04feeb924c7fe25e7": {
@@ -102384,7 +102432,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:67"
+        "ui/manual/chapters/troubleshooting.js::text:70"
       ]
     },
     "manual:b1e651e4a60b01caa573": {
@@ -102395,7 +102443,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:67"
+        "ui/manual/chapters/troubleshooting.js::text:70"
       ]
     },
     "manual:73406f1c5290d493548d": {
@@ -102406,7 +102454,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:67"
+        "ui/manual/chapters/troubleshooting.js::text:70"
       ]
     },
     "manual:76d5095ba23e7f7f72ce": {
@@ -102417,7 +102465,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:67"
+        "ui/manual/chapters/troubleshooting.js::text:70"
       ]
     },
     "manual:56a56781c44e01fcfed1": {
@@ -102428,7 +102476,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:68"
+        "ui/manual/chapters/troubleshooting.js::text:71"
       ]
     },
     "manual:e4416312383fc29743a3": {
@@ -102439,7 +102487,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/chapters/troubleshooting.js::text:68"
+        "ui/manual/chapters/troubleshooting.js::text:71"
       ]
     },
     "manual:011955b32b903e57cc00": {
@@ -106879,6 +106927,19 @@
         "ui/manual/search.js:/221/x:text:1"
       ]
     },
+    "manual:eb8cca940484cdb5f849": {
+      "source": "A track on deck 1 or 2 normally loads in a few seconds, from a slow or busy stick in up to about 15. If the deck still says it is loading after that, wait half a minute. XZ Mods then ends the wait: the deck goes back to the track it had. Load the track again. If that does not help, switch the XZ off and on again, and report it . The time it happened helps.",
+      "surface": "manual",
+      "source_sha256": "eb8cca940484cdb5f8495a3f60801d49e07cada7679323d90f525c019a99c5a6",
+      "placeholders": [],
+      "protected": [
+        "XZ Mods"
+      ],
+      "immutable": false,
+      "contexts": [
+        "ui/manual/search.js:/222/x:text:1"
+      ]
+    },
     "manual:88e9a5ad079541df104a": {
       "source": "The player sometimes raises its own warning window, for example about a USB or a device. XZ Mods shows it and keeps working. MODERN. The play screen says the warning once, in the player's own words, for example E-8307: USB ACCESS ERROR . Browse, the decks and every control keep working. MODS, in either interface. MODS stays open on the same page. The strip at the top of the dock turns red with the warning's code and text, and REPORT THIS . The strip goes when the warning does. CLASSIC with MODS closed. CLASSIC shows the player's window. Touches, keys and the encoder go to the player until it closes the window. The button above LINK still does its own job: out of the box it switches to MODERN, which keeps working over the window. A player warning in the dock while MODS is open. Warning The player's code and text.",
       "surface": "manual",
@@ -106892,7 +106953,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/search.js:/222/x:text:1"
+        "ui/manual/search.js:/223/x:text:1"
       ]
     },
     "manual:9e52c31bd7f286e1516d": {
@@ -106903,7 +106964,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/manual/search.js:/223/x:text:1"
+        "ui/manual/search.js:/224/x:text:1"
       ]
     },
     "manual:b1661d171b181ebd09a9": {
@@ -106920,7 +106981,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/search.js:/224/x:text:1"
+        "ui/manual/search.js:/225/x:text:1"
       ]
     },
     "manual:21027a71c57692a709a0": {
@@ -106953,7 +107014,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/search.js:/225/x:text:1"
+        "ui/manual/search.js:/226/x:text:1"
       ]
     },
     "manual:68b75d4e5bb90954e123": {
@@ -106987,7 +107048,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/search.js:/226/x:text:1"
+        "ui/manual/search.js:/227/x:text:1"
       ]
     },
     "manual:7bf2fd80dd6689a7ebc1": {
@@ -107008,7 +107069,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/search.js:/227/x:text:1"
+        "ui/manual/search.js:/228/x:text:1"
       ]
     },
     "manual:5a7c89491408dc10abbd": {
@@ -107030,7 +107091,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/search.js:/228/x:text:1"
+        "ui/manual/search.js:/229/x:text:1"
       ]
     },
     "manual:fa8379a6f8795c415d1e": {
@@ -107045,7 +107106,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/search.js:/229/x:text:1"
+        "ui/manual/search.js:/230/x:text:1"
       ]
     },
     "manual:c4acc13f2997a386e888": {
@@ -107059,7 +107120,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/search.js:/230/x:text:1"
+        "ui/manual/search.js:/231/x:text:1"
       ]
     },
     "manual:806e9352c051dc13a96f": {
@@ -107089,7 +107150,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/search.js:/232/x:text:1"
+        "ui/manual/search.js:/233/x:text:1"
       ]
     },
     "manual:4f8cab20ba910f171d2a": {
@@ -107113,7 +107174,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/search.js:/233/x:text:1"
+        "ui/manual/search.js:/234/x:text:1"
       ]
     },
     "manual:ab1be902d228ff964e10": {
@@ -107127,7 +107188,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/search.js:/234/x:text:1"
+        "ui/manual/search.js:/235/x:text:1"
       ]
     },
     "manual:c20cdcb3c70c77f1c383": {
@@ -107141,7 +107202,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/manual/search.js:/235/x:text:1"
+        "ui/manual/search.js:/236/x:text:1"
       ]
     }
   },
@@ -107200,7 +107261,7 @@
     },
     "troubleshooting": {
       "title": "Messages and troubleshooting",
-      "html": "<p>This chapter lists every message XZ Mods can show you, what it means and the one thing to do about it. Find the words you see on the screen in the tables below. Messages in capitals come from the player. Messages in normal case come from the XZ Mods app on your computer.</p>\n<h3 id=\"m-if-the-player-will-not-start-with-the-usb\" data-anchor=\"if-the-player-will-not-start-with-the-usb\">If the player will not start with the USB</h3>\n<p>XZ Mods runs from the USB. Without the USB the player starts as it was.</p>\n<div class=\"mn\" data-iface=\"modern\" role=\"group\" aria-label=\"If the player will not start with the USB\"><ol class=\"mn-scenes\"><li data-flow=\"updates\" data-video=\"assets/manual/nav/updates.mp4\" data-poster=\"assets/manual/nav/updates.webp\" data-w=\"1280\" data-h=\"480\" data-seconds=\"3.452\" data-title=\"If the player will not start with the USB\"><ol class=\"mn-steps\"><li data-t=\"500\">Press <span class=\"xzb\" data-key=\"menu\"><img class=\"xzb-g\" src=\"assets/buttons/menu.svg\" alt=\"\" width=\"60.86\" height=\"32\"><span class=\"xzb-n\">MENU</span></span></li><li data-t=\"1000\">Tap <strong>CONNECT</strong></li><li data-t=\"1520\">Tap <strong>UPDATES</strong></li><li data-t=\"2040\">Turn <span class=\"xzb\" data-key=\"rotary\"><img class=\"xzb-g\" src=\"assets/buttons/rotary.svg\" alt=\"\" width=\"33\" height=\"32\"><span class=\"xzb-n\">ROTARY SELECTOR</span></span> 2 clicks clockwise</li></ol></li></ol></div>\n<ol class=\"steps\"><li>Switch the player off.</li><li>Remove the XZ Mods USB and switch the player on. It starts without XZ Mods. Play from a stick without XZ Mods if you are in a set.</li><li>On your computer, open the USB in the XZ Mods app. If it says <strong>Update available</strong>, choose <strong>Update USB</strong>. If it says <strong>Up to date</strong>, open <strong>Updates</strong> › <strong>XZ Mods version</strong> › <strong>Restore or update a loader by hand</strong> and update the loader again. The app keeps a backup of the old loader each time.</li><li>Try the USB again. If it still does not start, <a class=\"m-link\" href=\"#manual\" data-chapter=\"troubleshooting\" data-anchor=\"report-a-problem\">report the problem</a>.</li></ol>\n<p>Check these first:</p>\n<div class=\"table\"><table><thead><tr><th>Check</th><th>Why</th></tr></thead><tbody><tr><td>The player runs firmware 1.26</td><td>XZ Mods supports no other firmware version</td></tr><tr><td><code>autoexec.bin</code> is at the top of the USB</td><td>A loader prepared into a folder has to be copied to the USB yourself</td></tr><tr><td>You updated the USB after updating the app</td><td>An app update does not change the USB</td></tr></tbody></table></div>\n<p>If XZ Mods started after a network update and stopped working, open <strong>CONNECT</strong> › <strong>UPDATES</strong> and push <strong>PREVIOUS VERSION</strong>, then switch the player off and on. See <a class=\"m-link\" href=\"#manual\" data-chapter=\"connect\" data-anchor=\"updates-over-the-network\">Updates over the network</a>.</p>\n<p>If the sound goes wrong while you test, stop playback and switch the player off and on. Load the same track again and check the original mix before you go on.</p>\n<aside class=\"callout callout--tip\"><b>Tip</b><p>MODS is always reachable with the hardware alone. In CLASSIC, the button above <span class=\"xzb\" data-key=\"link\"><img class=\"xzb-g\" src=\"assets/buttons/link.svg\" alt=\"\" width=\"54.02\" height=\"32\"><span class=\"xzb-n\">LINK</span></span> switches to MODERN, where <span class=\"xzb\" data-key=\"menu\"><img class=\"xzb-g\" src=\"assets/buttons/menu.svg\" alt=\"\" width=\"60.86\" height=\"32\"><span class=\"xzb-n\">MENU</span></span> opens MODS. Turn the encoder to move, push it to choose and press <span class=\"xzb\" data-key=\"back\"><img class=\"xzb-g\" src=\"assets/buttons/back.svg\" alt=\"\" width=\"76.49\" height=\"32\"><span class=\"xzb-n\">BACK</span></span> to go back.</p></aside>\n<h3 id=\"m-stems-on-the-usb\" data-anchor=\"stems-on-the-usb\">Stems on the USB</h3>\n<p>When a deck cannot play stems, its stem row says why and its last button offers the next step. In CLASSIC the row sits under the deck's waveform. Open the button to see the deck's setup page in MODS.</p>\n<div class=\"mn\" data-iface=\"modern\" role=\"group\" aria-label=\"Stems on the USB\"><ol class=\"mn-scenes\"><li data-flow=\"b-stem-setup\" data-video=\"assets/manual/nav/b-stem-setup.mp4\" data-poster=\"assets/manual/nav/b-stem-setup.webp\" data-w=\"1280\" data-h=\"480\" data-seconds=\"5.632\" data-title=\"Stems on the USB\"><ol class=\"mn-steps\"><li data-t=\"500\">Press <span class=\"xzb\" data-key=\"menu\"><img class=\"xzb-g\" src=\"assets/buttons/menu.svg\" alt=\"\" width=\"60.86\" height=\"32\"><span class=\"xzb-n\">MENU</span></span></li><li data-t=\"1000\">Tap <strong>STEMS</strong></li><li data-t=\"1520\">Tap <strong>SET UP USB STEMS</strong></li><li data-t=\"2040\">Tap <strong>CHECK STEM ENGINE</strong></li><li data-t=\"2560\">Tap <strong>CHECK THIS DECK AGAIN</strong></li><li data-t=\"3080\">Tap <strong>CHECK THIS DECK AGAIN</strong></li><li data-t=\"3600\">Tap <strong>STEMS READY / BACK TO PLAY</strong></li><li data-t=\"4120\">Press <span class=\"xzb\" data-key=\"menu\"><img class=\"xzb-g\" src=\"assets/buttons/menu.svg\" alt=\"\" width=\"60.86\" height=\"32\"><span class=\"xzb-n\">MENU</span></span></li></ol></li></ol></div>\n<figure class=\"mf\" id=\"f-troubleshooting-1\"><div class=\"mf-frame\"><div class=\"mf-bar\"><span class=\"mf-label\">MODS · USB STEMS</span></div><div class=\"mf-stage\"><img src=\"manual/shots/8fc53ac1e6b19099.webp\" width=\"800\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"Deck 1 has a track loaded that has no stems yet.\"><span class=\"mf-spot\" aria-hidden=\"true\"></span><div class=\"mf-marks\" role=\"group\" aria-label=\"Numbered points on the picture\"><button class=\"mf-mark\" type=\"button\" tabindex=\"-1\" data-n=\"1\" data-x=\"46.500\" data-y=\"12.292\" aria-label=\"1: STANDALONE STEMS SETUP\" aria-describedby=\"f-troubleshooting-1-1\">1</button><button class=\"mf-mark\" type=\"button\" tabindex=\"-1\" data-n=\"2\" data-x=\"60.750\" data-y=\"17.083\" aria-label=\"2: Steps\" aria-describedby=\"f-troubleshooting-1-2\">2</button><button class=\"mf-mark\" type=\"button\" tabindex=\"-1\" data-n=\"3\" data-x=\"42.000\" data-y=\"28.958\" aria-label=\"3: Deck state\" aria-describedby=\"f-troubleshooting-1-3\">3</button><button class=\"mf-mark\" type=\"button\" tabindex=\"-1\" data-n=\"4\" data-x=\"62.500\" data-y=\"38.542\" aria-label=\"4: Next step\" aria-describedby=\"f-troubleshooting-1-4\">4</button><button class=\"mf-mark\" type=\"button\" tabindex=\"-1\" data-n=\"5\" data-x=\"63.375\" data-y=\"4.167\" aria-label=\"5: Deck\" aria-describedby=\"f-troubleshooting-1-5\">5</button><button class=\"mf-mark\" type=\"button\" tabindex=\"-1\" data-n=\"6\" data-x=\"75.625\" data-y=\"74.167\" aria-label=\"6: CHECK THIS DECK AGAIN\" aria-describedby=\"f-troubleshooting-1-6\">6</button><button class=\"mf-mark\" type=\"button\" tabindex=\"-1\" data-n=\"7\" data-x=\"82.000\" data-y=\"88.542\" aria-label=\"7: State\" aria-describedby=\"f-troubleshooting-1-7\">7</button></div></div></div><figcaption>Deck 1 has a track loaded that has no stems yet.</figcaption><ol class=\"mf-legend\" aria-label=\"What the numbers show\"><li data-n=\"1\" id=\"f-troubleshooting-1-1\"><span class=\"mf-chip\" aria-hidden=\"true\">1</span><div><b>STANDALONE STEMS SETUP</b> <span>The three things stems need, in order.</span></div></li><li data-n=\"2\" id=\"f-troubleshooting-1-2\"><span class=\"mf-chip\" aria-hidden=\"true\">2</span><div><b>Steps</b> <span>1 CHECK ENGINE, 2 TURN ON (ALL DECKS), 3 LOAD A PREPARED TRACK.</span></div></li><li data-n=\"3\" id=\"f-troubleshooting-1-3\"><span class=\"mf-chip\" aria-hidden=\"true\">3</span><div><b>Deck state</b> <span>The deck and why it has no stems.</span></div></li><li data-n=\"4\" id=\"f-troubleshooting-1-4\"><span class=\"mf-chip\" aria-hidden=\"true\">4</span><div><b>Next step</b> <span>The one thing to do.</span></div></li><li data-n=\"5\" id=\"f-troubleshooting-1-5\"><span class=\"mf-chip\" aria-hidden=\"true\">5</span><div><b>Deck</b> <span>Choose DECK 1 or DECK 2 to check the other deck.</span></div></li><li data-n=\"6\" id=\"f-troubleshooting-1-6\"><span class=\"mf-chip\" aria-hidden=\"true\">6</span><div><b>CHECK THIS DECK AGAIN</b> <span>Reads the deck again after you fixed it.</span></div></li><li data-n=\"7\" id=\"f-troubleshooting-1-7\"><span class=\"mf-chip\" aria-hidden=\"true\">7</span><div><b>State</b> <span>The deck's stem state in a word or two.</span></div></li></ol></figure>\n<div class=\"table\"><table><thead><tr><th>Stem row says</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td>STEMS READY</td><td>Stems are ready on this deck</td><td>Nothing</td></tr><tr><td>NO STEM ENGINE, with <strong>SET UP</strong></td><td>The loader on the USB has no stem engine</td><td>Update the USB loader with the XZ Mods app, then restart the player</td></tr><tr><td>STEMS OFF, with <strong>TURN ON</strong></td><td>USB stems are switched off</td><td>Push <strong>TURN ON</strong>. It turns USB stems on for all four decks</td></tr><tr><td>NO TRACK LOADED</td><td>The deck has no track</td><td>Load a track from the USB</td></tr><tr><td>NOT PREPARED, with <strong>HOW TO FIX</strong></td><td>The track has no stems on this USB</td><td>Prepare it in the XZ Mods app, then load it again</td></tr><tr><td>LOADING STEMS</td><td>Stems are loading from the USB</td><td>Wait a moment</td></tr><tr><td>PLAY TO ALIGN</td><td>Stems are loaded but not locked to the track yet</td><td>Press play. Stems lock to the track a few seconds in</td></tr><tr><td>STEM SET ERROR, with <strong>HOW TO FIX</strong></td><td>The stems on the USB are incomplete or damaged. The page names the problem</td><td>Verify the track in the XZ Mods app and prepare it again</td></tr></tbody></table></div>\n<p>Every state on both interfaces, with pictures, is in <a class=\"m-link\" href=\"#manual\" data-chapter=\"stems\">Stems</a>.</p>\n<h3 id=\"m-notices-on-the-play-screen\" data-anchor=\"notices-on-the-play-screen\" data-iface=\"modern\">Notices on the play screen <span class=\"tag tag--modern\">modern</span></h3>\n<p>A notice is a short message in the top bar, where the BEAT FX readout is. It never covers the waveforms, clears on its own after a few seconds, and the deck keeps playing.</p>\n<div class=\"mn\" data-iface=\"modern\" role=\"group\" aria-label=\"Notices on the play screen\"><ol class=\"mn-scenes\"><li data-flow=\"b-notice-load-recovery\" data-video=\"assets/manual/nav/b-notice-load-recovery.mp4\" data-poster=\"assets/manual/nav/b-notice-load-recovery.webp\" data-w=\"1280\" data-h=\"480\" data-seconds=\"3.212\" data-title=\"Notices on the play screen\"><ol class=\"mn-steps\"><li data-t=\"500\">Press <span class=\"xzb\" data-key=\"browse\"><img class=\"xzb-g\" src=\"assets/buttons/browse.svg\" alt=\"\" width=\"79.98\" height=\"32\"><span class=\"xzb-n\">BROWSE</span></span></li><li data-t=\"1000\">Turn <span class=\"xzb\" data-key=\"rotary\"><img class=\"xzb-g\" src=\"assets/buttons/rotary.svg\" alt=\"\" width=\"33\" height=\"32\"><span class=\"xzb-n\">ROTARY SELECTOR</span></span> 1 click clockwise</li><li data-t=\"1200\">Press <span class=\"xzb\" data-key=\"load\"><img class=\"xzb-g\" src=\"assets/buttons/load.svg\" alt=\"\" width=\"100.66\" height=\"32\"><span class=\"xzb-n\">LOAD</span></span> 1</li><li data-t=\"1700\">Press <span class=\"xzb\" data-key=\"back\"><img class=\"xzb-g\" src=\"assets/buttons/back.svg\" alt=\"\" width=\"76.49\" height=\"32\"><span class=\"xzb-n\">BACK</span></span></li></ol></li></ol></div>\n<figure class=\"mf\" id=\"f-troubleshooting-2\" data-iface=\"modern\"><div class=\"mf-frame\"><div class=\"mf-bar\"><span class=\"mf-label\">MODERN · Play screen</span></div><div class=\"mf-stage\"><img src=\"manual/shots/218af1bfa855f365.webp\" width=\"800\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"A notice in the top bar.\"><span class=\"mf-spot\" aria-hidden=\"true\"></span><div class=\"mf-marks\" role=\"group\" aria-label=\"Numbered points on the picture\"><button class=\"mf-mark\" type=\"button\" tabindex=\"-1\" data-n=\"1\" data-x=\"46.750\" data-y=\"8.333\" aria-label=\"1: Notice\" aria-describedby=\"f-troubleshooting-2-1\">1</button></div></div></div><figcaption>A notice in the top bar.</figcaption><ol class=\"mf-legend\" aria-label=\"What the numbers show\"><li data-n=\"1\" id=\"f-troubleshooting-2-1\"><span class=\"mf-chip\" aria-hidden=\"true\">1</span><div><b>Notice</b> <span>What happened. Nothing else on the screen changes.</span></div></li></ol></figure>\n<div class=\"mg\" id=\"f-troubleshooting-3\" data-iface=\"modern\"><figure class=\"mg-item\"><button class=\"mg-shot\" type=\"button\" data-zoom=\"manual/shots/221f2ac30c6c2019.webp\" data-w=\"800\" data-h=\"480\" aria-label=\"Enlarge: The longest notice takes two lines in the top bar\"><img src=\"manual/shots/221f2ac30c6c2019.webp\" width=\"800\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"\"></button><figcaption>The longest notice takes two lines in the top bar</figcaption></figure></div>\n<div class=\"table\"><table><thead><tr><th>Notice</th><th>What to do</th></tr></thead><tbody><tr><td>DECK 1 DID NOT LOAD THE TRACK</td><td>Load the track again. If it fails again, check the file in your DJ software</td></tr><tr><td>THE TRACK ON USB 2 COULD NOT BE READ BECAUSE THE DEVICE WAS REMOVED WHILE IT WAS LOADING</td><td>Plug the USB back in and load the track again</td></tr><tr><td>USB1 IS NOT CONNECTED, USB2 IS NOT CONNECTED</td><td>Plug in the USB, or choose the other source</td></tr><tr><td>USB SOURCE CHANGED: SELECT TRACK AGAIN</td><td>The USB changed under the list. Choose the track again</td></tr><tr><td>SELECT A TRACK, THEN PRESS LOAD</td><td>Highlight a track first</td></tr><tr><td>OPEN A TRACK LIST TO LOAD, NO USB TRACK LIST TO LOAD FROM</td><td>Open a track list on a USB, then load</td></tr><tr><td>LOAD FROM THIS LIST IS OFF</td><td>Loading from this list is switched off. See <a class=\"m-link\" href=\"#manual\" data-chapter=\"browse\">Browsing and loading</a></td></tr><tr><td>THIS ROW CANNOT BE LOADED, THAT DECK CANNOT LOAD THIS TRACK</td><td>Choose another track or another deck</td></tr><tr><td>LOAD LOCK: DECK 1 IS PLAYING (or DECK 2, 3, 4)</td><td>LOAD LOCK is on in UTILITY and that deck plays. Pause the deck, or turn LOAD LOCK off</td></tr><tr><td>UNLOAD: PAUSE DECK 3 FIRST (or another reason)</td><td>A deck is unloaded only while it stands still. See <a class=\"m-link\" href=\"#manual\" data-chapter=\"four-decks\" data-anchor=\"unload-deck-3-or-4\">Unload deck 3 or 4</a></td></tr><tr><td>DECK 3 HAS ANOTHER TRACK NOW: NOT UNLOADED</td><td>A new track arrived between your two taps. It stays</td></tr><tr><td>DECK 3 CANNOT UNLOAD NOW</td><td>The deck was busy for a moment. Tap again</td></tr><tr><td>USB STARTING / DECK 1 LOADS WHEN READY (or DECK 2)</td><td>The stick went in less than a minute ago and the player is not ready to load from it. Wait: the track loads by itself</td></tr><tr><td>TAG LIST IS FULL: 100 TRACKS</td><td>Remove a track from the tag list first</td></tr><tr><td>MATCHING NEEDS A MASTER DECK</td><td>Set a master deck, then use MATCHING</td></tr><tr><td>NO MASTER DECK: BPM FILTER OFF, NO MASTER KEY: KEY FILTER OFF</td><td>The filter has nothing to compare with. Set a master deck</td></tr><tr><td>COMPUTER BROWSING IS NOT AVAILABLE YET, LINK BROWSING IS NOT AVAILABLE YET</td><td>Browse a USB instead. These sources come in a later version</td></tr><tr><td>LINK DID NOT OPEN, REKORDBOX DID NOT OPEN, USB1 DID NOT OPEN, USB2 DID NOT OPEN</td><td>Try again. The CLASSIC browser for that source did not open</td></tr><tr><td>MODS DID NOT OPEN: PUSH AGAIN</td><td>Push again</td></tr><tr><td>TOUCH CANNOT OPEN THIS YET: PUSH THE ENCODER</td><td>Use the encoder for this item</td></tr><tr><td>THAT SETTING CANNOT CHANGE HERE</td><td>Change it in the player's own UTILITY. Hold <span class=\"xzb\" data-key=\"menu\"><img class=\"xzb-g\" src=\"assets/buttons/menu.svg\" alt=\"\" width=\"60.86\" height=\"32\"><span class=\"xzb-n\">MENU</span></span></td></tr><tr><td>DECK 3 AND 4 ARE NOT RUNNING</td><td>Set up four decks first. See <a class=\"m-link\" href=\"#manual\" data-chapter=\"four-decks\">Four decks</a></td></tr><tr><td>KEY SHIFT REFUSED: AUDIO LOAD TOO HIGH</td><td>The measured audio workload leaves too little headroom for a new shift. Current shifts keep running. Check SYSTEM READOUT and retry when the load falls. See <a class=\"m-link\" href=\"#manual\" data-chapter=\"performance\" data-anchor=\"keys-and-key-sync\">Keys and KEY SYNC</a></td></tr><tr><td>THIS DECK IS MASTER</td><td>KEY SYNC matches a deck to the master. Make another deck the master first</td></tr><tr><td>A player warning such as E-8307: USB ACCESS ERROR</td><td>The player raised its own warning window. MODERN says it once in the player's words and keeps working. See <a class=\"m-link\" href=\"#manual\" data-chapter=\"troubleshooting\" data-anchor=\"the-player-s-own-warnings\">The player's own warnings</a></td></tr><tr><td>USB2 IS READ-ONLY: CANNOT RECORD, CHECK IT ON A COMPUTER</td><td>The player stopped writing to the drive in USB 2. Tracks still play from it. See <a class=\"m-link\" href=\"#manual\" data-chapter=\"troubleshooting\" data-anchor=\"a-usb-that-became-read-only\">A USB that became read-only</a></td></tr><tr><td>USB1 IS READ-ONLY: NOTHING IS SAVED, CHECK IT ON A COMPUTER</td><td>The same for the drive in USB 1: tracks play, nothing is saved to it</td></tr><tr><td>THIS DJ PROFILE CANNOT BE READ</td><td>Make the profile again in the XZ Mods app. See <a class=\"m-link\" href=\"#manual\" data-chapter=\"connect\" data-anchor=\"when-a-profile-will-not-save-or-show\">Connect and DJ profiles</a></td></tr></tbody></table></div>\n<h3 id=\"m-errors-on-a-deck\" data-anchor=\"errors-on-a-deck\">Errors on a deck</h3>\n<p>When the player cannot play a track, XZ Mods shows the player's own error code and text on that deck. XZ Mods never hides these errors.</p>\n<div class=\"mn\" data-iface=\"modern\" role=\"group\" aria-label=\"Errors on a deck\"><ol class=\"mn-scenes\"><li data-flow=\"b-deck-error-recovery\" data-video=\"assets/manual/nav/b-deck-error-recovery.mp4\" data-poster=\"assets/manual/nav/b-deck-error-recovery.webp\" data-w=\"1280\" data-h=\"480\" data-seconds=\"3.232\" data-title=\"Errors on a deck\"><ol class=\"mn-steps\"><li data-t=\"500\">Tap <strong>CHOOSE TRACK</strong></li><li data-t=\"1020\">Turn <span class=\"xzb\" data-key=\"rotary\"><img class=\"xzb-g\" src=\"assets/buttons/rotary.svg\" alt=\"\" width=\"33\" height=\"32\"><span class=\"xzb-n\">ROTARY SELECTOR</span></span> 1 click clockwise</li><li data-t=\"1220\">Press <span class=\"xzb\" data-key=\"load\"><img class=\"xzb-g\" src=\"assets/buttons/load.svg\" alt=\"\" width=\"100.66\" height=\"32\"><span class=\"xzb-n\">LOAD</span></span> 1</li><li data-t=\"1720\">Press <span class=\"xzb\" data-key=\"back\"><img class=\"xzb-g\" src=\"assets/buttons/back.svg\" alt=\"\" width=\"76.49\" height=\"32\"><span class=\"xzb-n\">BACK</span></span></li></ol></li></ol></div>\n<figure class=\"mf\" id=\"f-troubleshooting-4\" data-iface=\"modern\"><div class=\"mf-frame\"><div class=\"mf-bar\"><span class=\"mf-label\">MODERN · Play screen</span></div><div class=\"mf-stage\"><img src=\"manual/shots/37c0df18faa21bc2.webp\" width=\"800\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"A read error on deck 2.\"><span class=\"mf-spot\" aria-hidden=\"true\"></span><div class=\"mf-marks\" role=\"group\" aria-label=\"Numbered points on the picture\"><button class=\"mf-mark\" type=\"button\" tabindex=\"-1\" data-n=\"1\" data-x=\"50.000\" data-y=\"43.333\" aria-label=\"1: Error\" aria-describedby=\"f-troubleshooting-4-1\">1</button><button class=\"mf-mark\" type=\"button\" tabindex=\"-1\" data-n=\"2\" data-x=\"78.750\" data-y=\"44.583\" aria-label=\"2: CHOOSE TRACK\" aria-describedby=\"f-troubleshooting-4-2\">2</button></div></div></div><figcaption>A read error on deck 2.</figcaption><ol class=\"mf-legend\" aria-label=\"What the numbers show\"><li data-n=\"1\" id=\"f-troubleshooting-4-1\"><span class=\"mf-chip\" aria-hidden=\"true\">1</span><div><b>Error</b> <span>The player's own code and text.</span></div></li><li data-n=\"2\" id=\"f-troubleshooting-4-2\"><span class=\"mf-chip\" aria-hidden=\"true\">2</span><div><b>CHOOSE TRACK</b> <span>Opens browse so you can load another track.</span></div></li></ol></figure>\n<div class=\"mg\" id=\"f-troubleshooting-5\" data-iface=\"modern\"><figure class=\"mg-item\"><button class=\"mg-shot\" type=\"button\" data-zoom=\"manual/shots/e37cd4a153a5dd60.webp\" data-w=\"800\" data-h=\"480\" aria-label=\"Enlarge: EMERGENCY LOOP. The deck loops until you load a track\"><img src=\"manual/shots/e37cd4a153a5dd60.webp\" width=\"800\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"\"></button><figcaption>EMERGENCY LOOP. The deck loops until you load a track</figcaption></figure><figure class=\"mg-item\"><button class=\"mg-shot\" type=\"button\" data-zoom=\"manual/shots/0553d80fa3bd2a46.webp\" data-w=\"800\" data-h=\"480\" aria-label=\"Enlarge: The same error on deck 3, with four decks\"><img src=\"manual/shots/0553d80fa3bd2a46.webp\" width=\"800\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"\"></button><figcaption>The same error on deck 3, with four decks</figcaption></figure></div>\n<ul><li><strong>MODERN.</strong> The error covers the deck's lane, with <strong>CHOOSE TRACK</strong>. While MODS is open, the strip at the top of the dock turns red with each deck's badge, the code, the player's text and <strong>SHOW DECK</strong>. Tap the strip to close MODS and see the deck.</li><li><strong>CLASSIC.</strong> The player's own error stays visible in the deck's lower area, also while MODS is open. Touches there go to the player.</li></ul>\n<div class=\"table\"><table><thead><tr><th>Code</th><th>Player's text</th><th>What to do</th></tr></thead><tbody><tr><td>E-8302</td><td>CANNOT PLAY TRACK</td><td>Load another track. Check the USB and the file on a computer</td></tr><tr><td>E-8304, E-8305</td><td>UNSUPPORTED</td><td>The player cannot play this file. Export it in another format</td></tr><tr><td>E-8306</td><td>NO FILE</td><td>The file is missing from the USB. Export the track to the USB again from your DJ software</td></tr><tr><td>E-7206</td><td>AUTH CHIP ERROR</td><td>Switch the player off and on. If it also happens without the XZ Mods USB, the player needs service</td></tr></tbody></table></div>\n<h3 id=\"m-the-player-s-own-warnings\" data-anchor=\"the-player-s-own-warnings\">The player's own warnings</h3>\n<p>The player sometimes raises its own warning window, for example about a USB or a device. XZ Mods shows it and keeps working.</p>\n<ul><li><strong>MODERN.</strong> The play screen says the warning once, in the player's own words, for example <strong>E-8307: USB ACCESS ERROR</strong>. Browse, the decks and every control keep working.</li><li><strong>MODS, in either interface.</strong> MODS stays open on the same page. The strip at the top of the dock turns red with the warning's code and text, and <strong>REPORT THIS</strong>. The strip goes when the warning does.</li><li><strong>CLASSIC with MODS closed.</strong> CLASSIC shows the player's window. Touches, keys and the encoder go to the player until it closes the window. The button above <span class=\"xzb\" data-key=\"link\"><img class=\"xzb-g\" src=\"assets/buttons/link.svg\" alt=\"\" width=\"54.02\" height=\"32\"><span class=\"xzb-n\">LINK</span></span> still does its own job: out of the box it switches to MODERN, which keeps working over the window.</li></ul>\n<figure class=\"mf\" id=\"f-troubleshooting-6\"><div class=\"mf-frame\"><div class=\"mf-bar\"><span class=\"mf-label\">MODS · dock</span></div><div class=\"mf-stage\"><img src=\"manual/shots/2c26ae268bc0320a.webp\" width=\"800\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"A player warning in the dock while MODS is open.\" data-iface=\"modern\"><img src=\"manual/shots/2c26ae268bc0320a.webp\" width=\"800\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"A player warning in the dock while MODS is open.\" data-iface=\"classic\"><span class=\"mf-spot\" aria-hidden=\"true\"></span><div class=\"mf-marks\" role=\"group\" aria-label=\"Numbered points on the picture\"><button class=\"mf-mark\" type=\"button\" tabindex=\"-1\" data-n=\"1\" data-x=\"5.000\" data-y=\"93.125\" aria-label=\"1: Warning\" aria-describedby=\"f-troubleshooting-6-1\">1</button></div></div></div><figcaption>A player warning in the dock while MODS is open.</figcaption><ol class=\"mf-legend\" aria-label=\"What the numbers show\"><li data-n=\"1\" id=\"f-troubleshooting-6-1\"><span class=\"mf-chip\" aria-hidden=\"true\">1</span><div><b>Warning</b> <span>The player's code and text.</span></div></li></ol></figure>\n<h4 id=\"m-loopback-cable-connected\" data-anchor=\"loopback-cable-connected\">LOOPBACK CABLE CONNECTED</h4>\n<p>With the loopback cable in, the play screen stays as it is in MODERN, MODS and CLASSIC, and decks 3 and 4 work as described in <a class=\"m-link\" href=\"#manual\" data-chapter=\"four-decks\" data-anchor=\"with-the-loopback-cable-in\">Four decks</a>. If CLASSIC shows a <strong>LOOPBACK CABLE CONNECTED</strong> card, the cable is in and nothing is wrong.</p>\n<h4 id=\"m-a-usb-that-became-read-only\" data-anchor=\"a-usb-that-became-read-only\">A USB that became read-only</h4>\n<p>The player stops writing to a USB when it finds a fault in the drive's file system, for example after a write was lost while a hub or another device was pulled out. Tracks on the drive still load and play. Nothing new is stored on it: no recording, no history, no cues, no settings.</p>\n<p>XZ Mods says so when it happens: <strong>USB2 IS READ-ONLY: CANNOT RECORD, CHECK IT ON A COMPUTER</strong>, or <strong>USB1 IS READ-ONLY: NOTHING IS SAVED, CHECK IT ON A COMPUTER</strong>.</p>\n<p>The player's own window for a recording it cannot make says only <strong>REC ERROR</strong> or <strong>USB FULL</strong>. When you press REC while the drive in USB 2 is read-only, XZ Mods shows the notice above instead of those words, in MODERN and in the MODS dock. CLASSIC with MODS closed shows the player's window, with the player's words.</p>\n<ul><li>You can finish the set from the drive. Do not count on a recording.</li><li>After the set, switch the XZ off, then check the drive on a computer (First Aid in Disk Utility on a Mac, error checking in Windows). The drive is writable again the next time you switch the XZ on.</li><li>Plug music drives into the XZ itself, not into a hub, and do not pull a hub out while the XZ is on.</li></ul>\n<h3 id=\"m-when-settings-cannot-be-saved\" data-anchor=\"when-settings-cannot-be-saved\">When settings cannot be saved</h3>\n<p>Every change in MODS saves on its own to the USB. The save state at the right of the MODS dock says what happened. Lines that say NOT SAVED or NO SETTINGS USB show in amber. The full list is in <a class=\"m-link\" href=\"#manual\" data-chapter=\"mods-menu\" data-anchor=\"saving-to-the-usb\">Saving to the USB</a>.</p>\n<div class=\"mn\" data-iface=\"modern\" role=\"group\" aria-label=\"When settings cannot be saved\"><ol class=\"mn-scenes\"><li data-flow=\"b-save-recovery\" data-video=\"assets/manual/nav/b-save-recovery.mp4\" data-poster=\"assets/manual/nav/b-save-recovery.webp\" data-w=\"1280\" data-h=\"480\" data-seconds=\"6.572\" data-title=\"When settings cannot be saved\"><ol class=\"mn-steps\"><li data-t=\"500\">Press <span class=\"xzb\" data-key=\"menu\"><img class=\"xzb-g\" src=\"assets/buttons/menu.svg\" alt=\"\" width=\"60.86\" height=\"32\"><span class=\"xzb-n\">MENU</span></span></li><li data-t=\"1000\">Tap <strong>SCREEN</strong></li><li data-t=\"3520\">Tap <strong>CLASSIC</strong></li><li data-t=\"4040\">Tap <strong>MODERN</strong></li><li data-t=\"5060\">Press <span class=\"xzb\" data-key=\"menu\"><img class=\"xzb-g\" src=\"assets/buttons/menu.svg\" alt=\"\" width=\"60.86\" height=\"32\"><span class=\"xzb-n\">MENU</span></span></li></ol></li></ol></div>\n<div class=\"table\"><table><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td>NO SETTINGS USB: CHANGES LAST UNTIL POWER OFF.</td><td>No USB to save on</td><td>Insert the XZ Mods USB, or your settings USB</td></tr><tr><td>NOT SAVED TO USB 1: CHECK USB</td><td>Writing failed</td><td>Check the stick is in and not write-protected, then change the setting again</td></tr><tr><td>USB 1 IS LOCKED: NOT SAVED</td><td>The stick is write-protected</td><td>Unlock it, or check it on a computer</td></tr><tr><td>THE STICK IS FULL: NOT SAVED</td><td>No space left on the stick</td><td>Free some space on a computer</td></tr><tr><td>THIS STICK IS READ-ONLY: NOTHING CHANGES</td><td>The player opened the stick read-only</td><td>Check the stick on a computer</td></tr><tr><td>INVALID USB SETTINGS: KEPT CURRENT, USB 1 SETTINGS INVALID: KEPT CURRENT</td><td>The settings file on the stick is damaged. The player keeps the settings it has</td><td>Change any setting to write a new file, or update the USB in the app</td></tr><tr><td>USB 1 HAS NO SETTINGS: KEPT CURRENT</td><td>The stick has no settings yet</td><td>Nothing. Your next change creates them</td></tr><tr><td>PROFILE APPLIED / NOT SAVED</td><td>A DJ profile was applied but could not be saved</td><td>Check the stick is in and not locked</td></tr><tr><td>SETTINGS SAVE UNAVAILABLE</td><td>Saving stopped in this session</td><td>Switch the player off and on</td></tr><tr><td>NOT SAVED: CHANGES LAST UNTIL POWER OFF., TRIAL RUN: NOTHING SAVED</td><td>This build runs as a trial that saves nothing</td><td>Start from a USB prepared in the XZ Mods app to save</td></tr><tr><td>TRIAL RUN: SETTINGS NOT LOADED</td><td>A trial build ignores the settings on the stick</td><td>Start from a prepared USB</td></tr></tbody></table></div>\n<p>A padlock beside a setting means XZ Mods shows it but cannot change it there. The help under it says why. See <a class=\"m-link\" href=\"#manual\" data-chapter=\"mods-menu\" data-anchor=\"utility-the-player-s-own-settings\">UTILITY, the player's own settings</a>.</p>\n<h3 id=\"m-messages-in-the-xz-mods-app\" data-anchor=\"messages-in-the-xz-mods-app\">Messages in the XZ Mods app</h3>\n<p>Every \"needs setup\" state in the app comes with one button that starts a short guide. Press it.</p>\n<div class=\"table\"><table><thead><tr><th>Message</th><th>Button</th><th>What it does</th></tr></thead><tbody><tr><td>No XZ Mods build is on this computer yet, so there is nothing to write</td><td><strong>Set up mod versions</strong></td><td>Finds or imports a build</td></tr><tr><td>Choose which XZ Mods build goes on this USB</td><td><strong>Use the newest build</strong></td><td>Picks the build that came with the app</td></tr><tr><td>Stem engine not set up yet</td><td><strong>Set up stem engine</strong></td><td>Checks the computer, downloads the engine and tests it</td></tr><tr><td>Connect your music USB</td><td><strong>Connect a USB</strong></td><td>Finds a USB or a folder and checks its library</td></tr><tr><td>Set up Live Streamer to connect to your XZ</td><td><strong>Set up Live Streamer</strong></td><td>Finds the XZ on the network and connects</td></tr><tr><td>Older USB loaders have no screen service</td><td><strong>Update the USB loader</strong></td><td>Opens the USB page to update the loader</td></tr><tr><td>The DJ software that writes this USB is open on this computer</td><td><strong>Prepare for repair</strong></td><td>Waits for you to close it, then checks again</td></tr><tr><td>Not confirmed yet, after sending a report</td><td><strong>Set up reporting connection</strong></td><td>Checks the internet connection and the clock, then sends the same report again. It never arrives twice</td></tr><tr><td>Maintainer inbox, not connected (maintainer only)</td><td><strong>Connect and check</strong></td><td>Keeps the owner key under Windows protection and reads the inbox to check it</td></tr></tbody></table></div>\n<div class=\"table\"><table><thead><tr><th>Message</th><th>What to do</th></tr></thead><tbody><tr><td>USB drives could not be listed</td><td>Choose <strong>Choose a folder instead</strong>, or plug the USB in again and choose <strong>Look again</strong></td></tr><tr><td>The USB could not be read</td><td>Reconnect it and choose it again</td></tr><tr><td>This is a folder, not a USB</td><td>Copy the finished <code>autoexec.bin</code> to the top of the USB afterward</td></tr><tr><td>Nothing to write yet</td><td>Add a game or a DJ profile, or cancel</td></tr><tr><td>XZ Mods is updating itself</td><td>Write to the USB once the app update has finished</td></tr><tr><td>Finished, with something to check</td><td>Read the lines under it. <strong>Retry the failed games</strong> tries only the games that failed</td></tr><tr><td>Settings were not written</td><td>Open the USB again and write again</td></tr><tr><td>Your DJ profile was not saved</td><td>Read the reason under it, fix it and save the profile again</td></tr><tr><td>The USB was not ejected</td><td>Choose <strong>Try ejecting again</strong>, or eject it from your computer</td></tr><tr><td>Making stems needs a Windows computer or an Apple silicon Mac</td><td>Import stems made elsewhere, or make them on another computer</td></tr><tr><td>The graphics engine needs a newer NVIDIA driver</td><td>Choose <strong>Use the processor</strong>, or update the driver and check again</td></tr><tr><td>The USB is full</td><td>Choose <strong>Choose fewer tracks</strong></td></tr><tr><td>The USB was disconnected</td><td>Plug it back in and choose <strong>Continue</strong>. Nothing was left half-written</td></tr></tbody></table></div>\n<p>Every page of the app is in <a class=\"m-link\" href=\"#manual\" data-chapter=\"desktop-app\">The XZ Mods app</a>.</p>\n<h3 id=\"m-the-diary-on-your-usb-sticks\" data-anchor=\"the-diary-on-your-usb-sticks\">The diary on your USB sticks</h3>\n<p>XZ Mods keeps a short diagnostic diary in <code>VJ.Tools/XZ-Mods-diary/</code> on each mounted USB stick, including music sticks. If a problem happens during a set, keep those sticks so you can include their diaries in a later report.</p>\n<p>The diary records the XZ Mods version, settings fingerprint, USB slots, interface, deck view, state changes and fixed notice codes. It also records available CPU, memory, audio, SYNC, key-processing and USB-read measurements. It never records track titles, music paths, serial numbers or network identities. A missing measurement stays unknown.</p>\n<p>While the player records, the diary writes nothing to the stick in USB 2, where the recording goes. Each stick holds at most 4 MiB of diary files. Older segments are replaced first, and the previous session's latest segment is kept when a new session starts. Writing pauses during track loads, RAM copies and heavy USB reads. No diary is created on a read-only stick or when less than 64 MiB of free space plus a small write reserve remains. Read-only test sessions save nothing. Normal USB-loader sessions write diary entries when these conditions allow it. Long busy periods and removal can leave gaps.</p>\n<p>The diary stays on the sticks. Nothing is sent until you choose to include it in a report.</p>\n<h3 id=\"m-if-the-unit-stays-on-after-its-power-switch\" data-anchor=\"if-the-unit-stays-on-after-its-power-switch\">If the unit stays on after its power switch</h3>\n<p>The power switch asks the player to finish first: it closes a recording, unloads the decks and stops the USB sticks, and only then is the power cut. That normally takes a few seconds and can take up to about a minute and a half with a slow stick. The screen is dark meanwhile, some lights stay on and a USB light may flash.</p>\n<p>XZ Mods watches this. If the player has not finished 110 seconds after the switch, or sooner when it has stopped working altogether (after 10 to 40 seconds) or when the sticks have been stopped for 8 seconds and it still does not end, XZ Mods saves everything, lets go of the sticks and has the power cut itself. So wait two minutes before you pull the plug, and leave the USB sticks in until the unit is off: a stick that was being written to can lose its latest changes.</p>\n<p>XZ Mods keeps a note of every switch-off in <code>xz-off-guard.txt</code> on the XZ Mods USB: what the player was waiting for, which decks were playing and how long the unit was still on. It is written in the first seconds after the switch, while the stick can still take it. The file is always there and always the same size; it says <code>nothing to report</code> until the first switch-off, and its first line begins <code>XZ OFF GUARD new:</code> until the next start has read it. Include it when you report a switch-off that took long.</p>\n<p>To switch this off, put an empty file named <code>xz-off-guard.off</code> beside <code>autoexec.bin</code> on the XZ Mods USB.</p>\n<h3 id=\"m-if-the-player-stops-by-itself\" data-anchor=\"if-the-player-stops-by-itself\">If the player stops by itself</h3>\n<p>When the player's program ends in the middle of a set, the sound stops and the screen no longer answers. Switch the XZ off and on again: it starts as usual.</p>\n<p>XZ Mods writes what it knows about such a stop to <code>XZ_CRASH.TXT</code> on the XZ Mods USB, with the last lines of its log. The file is there only after something went wrong, and it stays small. The window <strong>Device library is corrupted.</strong> can leave a record there too; your library is usually fine, so check it on a computer before you repair anything. Send the file with your <a class=\"m-link\" href=\"#manual\" data-chapter=\"troubleshooting\" data-anchor=\"report-a-problem\">report</a>.</p>\n<h3 id=\"m-report-a-problem\" data-anchor=\"report-a-problem\">Report a problem</h3>\n<p>When something goes wrong, send a report. It helps fix the problem for everyone.</p>\n<div class=\"mn\" data-iface=\"modern\" role=\"group\" aria-label=\"Report a problem\"><ol class=\"mn-scenes\"><li data-flow=\"report-dock-entry\" data-video=\"assets/manual/nav/report-dock-entry.mp4\" data-poster=\"assets/manual/nav/report-dock-entry.webp\" data-w=\"1280\" data-h=\"480\" data-seconds=\"3.572\" data-title=\"Report a problem\"><ol class=\"mn-steps\"><li data-t=\"500\">Press <span class=\"xzb\" data-key=\"menu\"><img class=\"xzb-g\" src=\"assets/buttons/menu.svg\" alt=\"\" width=\"60.86\" height=\"32\"><span class=\"xzb-n\">MENU</span></span></li><li data-t=\"1000\">Tap <strong>REPORT THIS</strong></li><li data-t=\"1520\">Tap <strong>SKIP, I'LL ADD IT ON MY COMPUTER</strong></li><li data-t=\"2040\">Tap <strong>SEND REPORT</strong></li></ol></li></ol></div>\n<ul><li><strong>On the player.</strong> Open MODS › <strong>EXTRAS</strong> › <strong>REPORT AN ISSUE</strong>, or push <strong>REPORT THIS</strong> beside an error in the dock. Choose a topic, add words if you like, and send. Offline, the report waits on the stick for your computer. See <a class=\"m-link\" href=\"#manual\" data-chapter=\"extras\" data-anchor=\"report-an-issue\">Report an issue</a>.</li><li><strong>On your computer.</strong> In the XZ Mods app, open <strong>Feedback</strong> at the top right and choose <strong>Report a problem</strong>. Only one box is required, and <strong>My reports</strong> in Feedback shows where your report is afterwards. See <a class=\"m-link\" href=\"#manual\" data-chapter=\"desktop-app\" data-anchor=\"report-a-problem-or-share-an-idea\">Report a problem or share an idea</a>.</li><li><strong>On GitHub.</strong> Open an issue at https://github.com/OpticMystic/XZ-Mods/issues.</li></ul>\n<p>Say what you did, what you expected and what happened. The app adds the cleaned-up details itself, and you can see and untick each one. Nothing is sent until you press <strong>Send privately</strong>, and the app posts nothing publicly. From the player, the public GitHub issue is a separate step you submit yourself.</p>"
+      "html": "<p>This chapter lists every message XZ Mods can show you, what it means and the one thing to do about it. Find the words you see on the screen in the tables below. Messages in capitals come from the player. Messages in normal case come from the XZ Mods app on your computer.</p>\n<h3 id=\"m-if-the-player-will-not-start-with-the-usb\" data-anchor=\"if-the-player-will-not-start-with-the-usb\">If the player will not start with the USB</h3>\n<p>XZ Mods runs from the USB. Without the USB the player starts as it was.</p>\n<div class=\"mn\" data-iface=\"modern\" role=\"group\" aria-label=\"If the player will not start with the USB\"><ol class=\"mn-scenes\"><li data-flow=\"updates\" data-video=\"assets/manual/nav/updates.mp4\" data-poster=\"assets/manual/nav/updates.webp\" data-w=\"1280\" data-h=\"480\" data-seconds=\"3.452\" data-title=\"If the player will not start with the USB\"><ol class=\"mn-steps\"><li data-t=\"500\">Press <span class=\"xzb\" data-key=\"menu\"><img class=\"xzb-g\" src=\"assets/buttons/menu.svg\" alt=\"\" width=\"60.86\" height=\"32\"><span class=\"xzb-n\">MENU</span></span></li><li data-t=\"1000\">Tap <strong>CONNECT</strong></li><li data-t=\"1520\">Tap <strong>UPDATES</strong></li><li data-t=\"2040\">Turn <span class=\"xzb\" data-key=\"rotary\"><img class=\"xzb-g\" src=\"assets/buttons/rotary.svg\" alt=\"\" width=\"33\" height=\"32\"><span class=\"xzb-n\">ROTARY SELECTOR</span></span> 2 clicks clockwise</li></ol></li></ol></div>\n<ol class=\"steps\"><li>Switch the player off.</li><li>Remove the XZ Mods USB and switch the player on. It starts without XZ Mods. Play from a stick without XZ Mods if you are in a set.</li><li>On your computer, open the USB in the XZ Mods app. If it says <strong>Update available</strong>, choose <strong>Update USB</strong>. If it says <strong>Up to date</strong>, open <strong>Updates</strong> › <strong>XZ Mods version</strong> › <strong>Restore or update a loader by hand</strong> and update the loader again. The app keeps a backup of the old loader each time.</li><li>Try the USB again. If it still does not start, <a class=\"m-link\" href=\"#manual\" data-chapter=\"troubleshooting\" data-anchor=\"report-a-problem\">report the problem</a>.</li></ol>\n<p>Check these first:</p>\n<div class=\"table\"><table><thead><tr><th>Check</th><th>Why</th></tr></thead><tbody><tr><td>The player runs firmware 1.26</td><td>XZ Mods supports no other firmware version</td></tr><tr><td><code>autoexec.bin</code> is at the top of the USB</td><td>A loader prepared into a folder has to be copied to the USB yourself</td></tr><tr><td>You updated the USB after updating the app</td><td>An app update does not change the USB</td></tr></tbody></table></div>\n<p>If XZ Mods started after a network update and stopped working, open <strong>CONNECT</strong> › <strong>UPDATES</strong> and push <strong>PREVIOUS VERSION</strong>, then switch the player off and on. See <a class=\"m-link\" href=\"#manual\" data-chapter=\"connect\" data-anchor=\"updates-over-the-network\">Updates over the network</a>.</p>\n<p>If the sound goes wrong while you test, stop playback and switch the player off and on. Load the same track again and check the original mix before you go on.</p>\n<aside class=\"callout callout--tip\"><b>Tip</b><p>MODS is always reachable with the hardware alone. In CLASSIC, the button above <span class=\"xzb\" data-key=\"link\"><img class=\"xzb-g\" src=\"assets/buttons/link.svg\" alt=\"\" width=\"54.02\" height=\"32\"><span class=\"xzb-n\">LINK</span></span> switches to MODERN, where <span class=\"xzb\" data-key=\"menu\"><img class=\"xzb-g\" src=\"assets/buttons/menu.svg\" alt=\"\" width=\"60.86\" height=\"32\"><span class=\"xzb-n\">MENU</span></span> opens MODS. Turn the encoder to move, push it to choose and press <span class=\"xzb\" data-key=\"back\"><img class=\"xzb-g\" src=\"assets/buttons/back.svg\" alt=\"\" width=\"76.49\" height=\"32\"><span class=\"xzb-n\">BACK</span></span> to go back.</p></aside>\n<h3 id=\"m-stems-on-the-usb\" data-anchor=\"stems-on-the-usb\">Stems on the USB</h3>\n<p>When a deck cannot play stems, its stem row says why and its last button offers the next step. In CLASSIC the row sits under the deck's waveform. Open the button to see the deck's setup page in MODS.</p>\n<div class=\"mn\" data-iface=\"modern\" role=\"group\" aria-label=\"Stems on the USB\"><ol class=\"mn-scenes\"><li data-flow=\"b-stem-setup\" data-video=\"assets/manual/nav/b-stem-setup.mp4\" data-poster=\"assets/manual/nav/b-stem-setup.webp\" data-w=\"1280\" data-h=\"480\" data-seconds=\"5.632\" data-title=\"Stems on the USB\"><ol class=\"mn-steps\"><li data-t=\"500\">Press <span class=\"xzb\" data-key=\"menu\"><img class=\"xzb-g\" src=\"assets/buttons/menu.svg\" alt=\"\" width=\"60.86\" height=\"32\"><span class=\"xzb-n\">MENU</span></span></li><li data-t=\"1000\">Tap <strong>STEMS</strong></li><li data-t=\"1520\">Tap <strong>SET UP USB STEMS</strong></li><li data-t=\"2040\">Tap <strong>CHECK STEM ENGINE</strong></li><li data-t=\"2560\">Tap <strong>CHECK THIS DECK AGAIN</strong></li><li data-t=\"3080\">Tap <strong>CHECK THIS DECK AGAIN</strong></li><li data-t=\"3600\">Tap <strong>STEMS READY / BACK TO PLAY</strong></li><li data-t=\"4120\">Press <span class=\"xzb\" data-key=\"menu\"><img class=\"xzb-g\" src=\"assets/buttons/menu.svg\" alt=\"\" width=\"60.86\" height=\"32\"><span class=\"xzb-n\">MENU</span></span></li></ol></li></ol></div>\n<figure class=\"mf\" id=\"f-troubleshooting-1\"><div class=\"mf-frame\"><div class=\"mf-bar\"><span class=\"mf-label\">MODS · USB STEMS</span></div><div class=\"mf-stage\"><img src=\"manual/shots/8fc53ac1e6b19099.webp\" width=\"800\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"Deck 1 has a track loaded that has no stems yet.\"><span class=\"mf-spot\" aria-hidden=\"true\"></span><div class=\"mf-marks\" role=\"group\" aria-label=\"Numbered points on the picture\"><button class=\"mf-mark\" type=\"button\" tabindex=\"-1\" data-n=\"1\" data-x=\"46.500\" data-y=\"12.292\" aria-label=\"1: STANDALONE STEMS SETUP\" aria-describedby=\"f-troubleshooting-1-1\">1</button><button class=\"mf-mark\" type=\"button\" tabindex=\"-1\" data-n=\"2\" data-x=\"60.750\" data-y=\"17.083\" aria-label=\"2: Steps\" aria-describedby=\"f-troubleshooting-1-2\">2</button><button class=\"mf-mark\" type=\"button\" tabindex=\"-1\" data-n=\"3\" data-x=\"42.000\" data-y=\"28.958\" aria-label=\"3: Deck state\" aria-describedby=\"f-troubleshooting-1-3\">3</button><button class=\"mf-mark\" type=\"button\" tabindex=\"-1\" data-n=\"4\" data-x=\"62.500\" data-y=\"38.542\" aria-label=\"4: Next step\" aria-describedby=\"f-troubleshooting-1-4\">4</button><button class=\"mf-mark\" type=\"button\" tabindex=\"-1\" data-n=\"5\" data-x=\"63.375\" data-y=\"4.167\" aria-label=\"5: Deck\" aria-describedby=\"f-troubleshooting-1-5\">5</button><button class=\"mf-mark\" type=\"button\" tabindex=\"-1\" data-n=\"6\" data-x=\"75.625\" data-y=\"74.167\" aria-label=\"6: CHECK THIS DECK AGAIN\" aria-describedby=\"f-troubleshooting-1-6\">6</button><button class=\"mf-mark\" type=\"button\" tabindex=\"-1\" data-n=\"7\" data-x=\"82.000\" data-y=\"88.542\" aria-label=\"7: State\" aria-describedby=\"f-troubleshooting-1-7\">7</button></div></div></div><figcaption>Deck 1 has a track loaded that has no stems yet.</figcaption><ol class=\"mf-legend\" aria-label=\"What the numbers show\"><li data-n=\"1\" id=\"f-troubleshooting-1-1\"><span class=\"mf-chip\" aria-hidden=\"true\">1</span><div><b>STANDALONE STEMS SETUP</b> <span>The three things stems need, in order.</span></div></li><li data-n=\"2\" id=\"f-troubleshooting-1-2\"><span class=\"mf-chip\" aria-hidden=\"true\">2</span><div><b>Steps</b> <span>1 CHECK ENGINE, 2 TURN ON (ALL DECKS), 3 LOAD A PREPARED TRACK.</span></div></li><li data-n=\"3\" id=\"f-troubleshooting-1-3\"><span class=\"mf-chip\" aria-hidden=\"true\">3</span><div><b>Deck state</b> <span>The deck and why it has no stems.</span></div></li><li data-n=\"4\" id=\"f-troubleshooting-1-4\"><span class=\"mf-chip\" aria-hidden=\"true\">4</span><div><b>Next step</b> <span>The one thing to do.</span></div></li><li data-n=\"5\" id=\"f-troubleshooting-1-5\"><span class=\"mf-chip\" aria-hidden=\"true\">5</span><div><b>Deck</b> <span>Choose DECK 1 or DECK 2 to check the other deck.</span></div></li><li data-n=\"6\" id=\"f-troubleshooting-1-6\"><span class=\"mf-chip\" aria-hidden=\"true\">6</span><div><b>CHECK THIS DECK AGAIN</b> <span>Reads the deck again after you fixed it.</span></div></li><li data-n=\"7\" id=\"f-troubleshooting-1-7\"><span class=\"mf-chip\" aria-hidden=\"true\">7</span><div><b>State</b> <span>The deck's stem state in a word or two.</span></div></li></ol></figure>\n<div class=\"table\"><table><thead><tr><th>Stem row says</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td>STEMS READY</td><td>Stems are ready on this deck</td><td>Nothing</td></tr><tr><td>NO STEM ENGINE, with <strong>SET UP</strong></td><td>The loader on the USB has no stem engine</td><td>Update the USB loader with the XZ Mods app, then restart the player</td></tr><tr><td>STEMS OFF, with <strong>TURN ON</strong></td><td>USB stems are switched off</td><td>Push <strong>TURN ON</strong>. It turns USB stems on for all four decks</td></tr><tr><td>NO TRACK LOADED</td><td>The deck has no track</td><td>Load a track from the USB</td></tr><tr><td>NOT PREPARED, with <strong>HOW TO FIX</strong></td><td>The track has no stems on this USB</td><td>Prepare it in the XZ Mods app, then load it again</td></tr><tr><td>LOADING STEMS</td><td>Stems are loading from the USB</td><td>Wait a moment</td></tr><tr><td>PLAY TO ALIGN</td><td>Stems are loaded but not locked to the track yet</td><td>Press play. Stems lock to the track a few seconds in</td></tr><tr><td>STEM SET ERROR, with <strong>HOW TO FIX</strong></td><td>The stems on the USB are incomplete or damaged. The page names the problem</td><td>Verify the track in the XZ Mods app and prepare it again</td></tr></tbody></table></div>\n<p>Every state on both interfaces, with pictures, is in <a class=\"m-link\" href=\"#manual\" data-chapter=\"stems\">Stems</a>.</p>\n<h3 id=\"m-notices-on-the-play-screen\" data-anchor=\"notices-on-the-play-screen\" data-iface=\"modern\">Notices on the play screen <span class=\"tag tag--modern\">modern</span></h3>\n<p>A notice is a short message in the top bar, where the BEAT FX readout is. It never covers the waveforms, clears on its own after a few seconds, and the deck keeps playing.</p>\n<div class=\"mn\" data-iface=\"modern\" role=\"group\" aria-label=\"Notices on the play screen\"><ol class=\"mn-scenes\"><li data-flow=\"b-notice-load-recovery\" data-video=\"assets/manual/nav/b-notice-load-recovery.mp4\" data-poster=\"assets/manual/nav/b-notice-load-recovery.webp\" data-w=\"1280\" data-h=\"480\" data-seconds=\"3.212\" data-title=\"Notices on the play screen\"><ol class=\"mn-steps\"><li data-t=\"500\">Press <span class=\"xzb\" data-key=\"browse\"><img class=\"xzb-g\" src=\"assets/buttons/browse.svg\" alt=\"\" width=\"79.98\" height=\"32\"><span class=\"xzb-n\">BROWSE</span></span></li><li data-t=\"1000\">Turn <span class=\"xzb\" data-key=\"rotary\"><img class=\"xzb-g\" src=\"assets/buttons/rotary.svg\" alt=\"\" width=\"33\" height=\"32\"><span class=\"xzb-n\">ROTARY SELECTOR</span></span> 1 click clockwise</li><li data-t=\"1200\">Press <span class=\"xzb\" data-key=\"load\"><img class=\"xzb-g\" src=\"assets/buttons/load.svg\" alt=\"\" width=\"100.66\" height=\"32\"><span class=\"xzb-n\">LOAD</span></span> 1</li><li data-t=\"1700\">Press <span class=\"xzb\" data-key=\"back\"><img class=\"xzb-g\" src=\"assets/buttons/back.svg\" alt=\"\" width=\"76.49\" height=\"32\"><span class=\"xzb-n\">BACK</span></span></li></ol></li></ol></div>\n<figure class=\"mf\" id=\"f-troubleshooting-2\" data-iface=\"modern\"><div class=\"mf-frame\"><div class=\"mf-bar\"><span class=\"mf-label\">MODERN · Play screen</span></div><div class=\"mf-stage\"><img src=\"manual/shots/218af1bfa855f365.webp\" width=\"800\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"A notice in the top bar.\"><span class=\"mf-spot\" aria-hidden=\"true\"></span><div class=\"mf-marks\" role=\"group\" aria-label=\"Numbered points on the picture\"><button class=\"mf-mark\" type=\"button\" tabindex=\"-1\" data-n=\"1\" data-x=\"46.750\" data-y=\"8.333\" aria-label=\"1: Notice\" aria-describedby=\"f-troubleshooting-2-1\">1</button></div></div></div><figcaption>A notice in the top bar.</figcaption><ol class=\"mf-legend\" aria-label=\"What the numbers show\"><li data-n=\"1\" id=\"f-troubleshooting-2-1\"><span class=\"mf-chip\" aria-hidden=\"true\">1</span><div><b>Notice</b> <span>What happened. Nothing else on the screen changes.</span></div></li></ol></figure>\n<div class=\"mg\" id=\"f-troubleshooting-3\" data-iface=\"modern\"><figure class=\"mg-item\"><button class=\"mg-shot\" type=\"button\" data-zoom=\"manual/shots/221f2ac30c6c2019.webp\" data-w=\"800\" data-h=\"480\" aria-label=\"Enlarge: The longest notice takes two lines in the top bar\"><img src=\"manual/shots/221f2ac30c6c2019.webp\" width=\"800\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"\"></button><figcaption>The longest notice takes two lines in the top bar</figcaption></figure></div>\n<div class=\"table\"><table><thead><tr><th>Notice</th><th>What to do</th></tr></thead><tbody><tr><td>DECK 1 DID NOT LOAD THE TRACK</td><td>Load the track again. If it fails again, check the file in your DJ software</td></tr><tr><td>THE TRACK ON USB 2 COULD NOT BE READ BECAUSE THE DEVICE WAS REMOVED WHILE IT WAS LOADING</td><td>Plug the USB back in and load the track again</td></tr><tr><td>USB1 IS NOT CONNECTED, USB2 IS NOT CONNECTED</td><td>Plug in the USB, or choose the other source</td></tr><tr><td>USB SOURCE CHANGED: SELECT TRACK AGAIN</td><td>The USB changed under the list. Choose the track again</td></tr><tr><td>SELECT A TRACK, THEN PRESS LOAD</td><td>Highlight a track first</td></tr><tr><td>OPEN A TRACK LIST TO LOAD, NO USB TRACK LIST TO LOAD FROM</td><td>Open a track list on a USB, then load</td></tr><tr><td>LOAD FROM THIS LIST IS OFF</td><td>Loading from this list is switched off. See <a class=\"m-link\" href=\"#manual\" data-chapter=\"browse\">Browsing and loading</a></td></tr><tr><td>THIS ROW CANNOT BE LOADED, THAT DECK CANNOT LOAD THIS TRACK</td><td>Choose another track or another deck</td></tr><tr><td>LOAD LOCK: DECK 1 IS PLAYING (or DECK 2, 3, 4)</td><td>LOAD LOCK is on in UTILITY and that deck plays. Pause the deck, or turn LOAD LOCK off</td></tr><tr><td>UNLOAD: PAUSE DECK 3 FIRST (or another reason)</td><td>A deck is unloaded only while it stands still. See <a class=\"m-link\" href=\"#manual\" data-chapter=\"four-decks\" data-anchor=\"unload-deck-3-or-4\">Unload deck 3 or 4</a></td></tr><tr><td>DECK 3 HAS ANOTHER TRACK NOW: NOT UNLOADED</td><td>A new track arrived between your two taps. It stays</td></tr><tr><td>DECK 3 CANNOT UNLOAD NOW</td><td>The deck was busy for a moment. Tap again</td></tr><tr><td>USB STARTING / DECK 1 LOADS WHEN READY (or DECK 2)</td><td>The stick went in less than a minute ago and the player is not ready to load from it. Wait: the track loads by itself</td></tr><tr><td>TAG LIST IS FULL: 100 TRACKS</td><td>Remove a track from the tag list first</td></tr><tr><td>MATCHING NEEDS A MASTER DECK</td><td>Set a master deck, then use MATCHING</td></tr><tr><td>NO MASTER DECK: BPM FILTER OFF, NO MASTER KEY: KEY FILTER OFF</td><td>The filter has nothing to compare with. Set a master deck</td></tr><tr><td>COMPUTER BROWSING IS NOT AVAILABLE YET, LINK BROWSING IS NOT AVAILABLE YET</td><td>Browse a USB instead. These sources come in a later version</td></tr><tr><td>LINK DID NOT OPEN, REKORDBOX DID NOT OPEN, USB1 DID NOT OPEN, USB2 DID NOT OPEN</td><td>Try again. The CLASSIC browser for that source did not open</td></tr><tr><td>MODS DID NOT OPEN: PUSH AGAIN</td><td>Push again</td></tr><tr><td>TOUCH CANNOT OPEN THIS YET: PUSH THE ENCODER</td><td>Use the encoder for this item</td></tr><tr><td>THAT SETTING CANNOT CHANGE HERE</td><td>Change it in the player's own UTILITY. Hold <span class=\"xzb\" data-key=\"menu\"><img class=\"xzb-g\" src=\"assets/buttons/menu.svg\" alt=\"\" width=\"60.86\" height=\"32\"><span class=\"xzb-n\">MENU</span></span></td></tr><tr><td>DECK 3 AND 4 ARE NOT RUNNING</td><td>Set up four decks first. See <a class=\"m-link\" href=\"#manual\" data-chapter=\"four-decks\">Four decks</a></td></tr><tr><td>KEY SHIFT REFUSED: AUDIO LOAD TOO HIGH</td><td>The measured audio workload leaves too little headroom for a new shift. Current shifts keep running. Check SYSTEM READOUT and retry when the load falls. See <a class=\"m-link\" href=\"#manual\" data-chapter=\"performance\" data-anchor=\"keys-and-key-sync\">Keys and KEY SYNC</a></td></tr><tr><td>THIS DECK IS MASTER</td><td>KEY SYNC matches a deck to the master. Make another deck the master first</td></tr><tr><td>A player warning such as E-8307: USB ACCESS ERROR</td><td>The player raised its own warning window. MODERN says it once in the player's words and keeps working. See <a class=\"m-link\" href=\"#manual\" data-chapter=\"troubleshooting\" data-anchor=\"the-player-s-own-warnings\">The player's own warnings</a></td></tr><tr><td>USB2 IS READ-ONLY: CANNOT RECORD, CHECK IT ON A COMPUTER</td><td>The player stopped writing to the drive in USB 2. Tracks still play from it. See <a class=\"m-link\" href=\"#manual\" data-chapter=\"troubleshooting\" data-anchor=\"a-usb-that-became-read-only\">A USB that became read-only</a></td></tr><tr><td>USB1 IS READ-ONLY: NOTHING IS SAVED, CHECK IT ON A COMPUTER</td><td>The same for the drive in USB 1: tracks play, nothing is saved to it</td></tr><tr><td>THIS DJ PROFILE CANNOT BE READ</td><td>Make the profile again in the XZ Mods app. See <a class=\"m-link\" href=\"#manual\" data-chapter=\"connect\" data-anchor=\"when-a-profile-will-not-save-or-show\">Connect and DJ profiles</a></td></tr></tbody></table></div>\n<h3 id=\"m-errors-on-a-deck\" data-anchor=\"errors-on-a-deck\">Errors on a deck</h3>\n<p>When the player cannot play a track, XZ Mods shows the player's own error code and text on that deck. XZ Mods never hides these errors.</p>\n<div class=\"mn\" data-iface=\"modern\" role=\"group\" aria-label=\"Errors on a deck\"><ol class=\"mn-scenes\"><li data-flow=\"b-deck-error-recovery\" data-video=\"assets/manual/nav/b-deck-error-recovery.mp4\" data-poster=\"assets/manual/nav/b-deck-error-recovery.webp\" data-w=\"1280\" data-h=\"480\" data-seconds=\"3.232\" data-title=\"Errors on a deck\"><ol class=\"mn-steps\"><li data-t=\"500\">Tap <strong>CHOOSE TRACK</strong></li><li data-t=\"1020\">Turn <span class=\"xzb\" data-key=\"rotary\"><img class=\"xzb-g\" src=\"assets/buttons/rotary.svg\" alt=\"\" width=\"33\" height=\"32\"><span class=\"xzb-n\">ROTARY SELECTOR</span></span> 1 click clockwise</li><li data-t=\"1220\">Press <span class=\"xzb\" data-key=\"load\"><img class=\"xzb-g\" src=\"assets/buttons/load.svg\" alt=\"\" width=\"100.66\" height=\"32\"><span class=\"xzb-n\">LOAD</span></span> 1</li><li data-t=\"1720\">Press <span class=\"xzb\" data-key=\"back\"><img class=\"xzb-g\" src=\"assets/buttons/back.svg\" alt=\"\" width=\"76.49\" height=\"32\"><span class=\"xzb-n\">BACK</span></span></li></ol></li></ol></div>\n<figure class=\"mf\" id=\"f-troubleshooting-4\" data-iface=\"modern\"><div class=\"mf-frame\"><div class=\"mf-bar\"><span class=\"mf-label\">MODERN · Play screen</span></div><div class=\"mf-stage\"><img src=\"manual/shots/37c0df18faa21bc2.webp\" width=\"800\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"A read error on deck 2.\"><span class=\"mf-spot\" aria-hidden=\"true\"></span><div class=\"mf-marks\" role=\"group\" aria-label=\"Numbered points on the picture\"><button class=\"mf-mark\" type=\"button\" tabindex=\"-1\" data-n=\"1\" data-x=\"50.000\" data-y=\"43.333\" aria-label=\"1: Error\" aria-describedby=\"f-troubleshooting-4-1\">1</button><button class=\"mf-mark\" type=\"button\" tabindex=\"-1\" data-n=\"2\" data-x=\"78.750\" data-y=\"44.583\" aria-label=\"2: CHOOSE TRACK\" aria-describedby=\"f-troubleshooting-4-2\">2</button></div></div></div><figcaption>A read error on deck 2.</figcaption><ol class=\"mf-legend\" aria-label=\"What the numbers show\"><li data-n=\"1\" id=\"f-troubleshooting-4-1\"><span class=\"mf-chip\" aria-hidden=\"true\">1</span><div><b>Error</b> <span>The player's own code and text.</span></div></li><li data-n=\"2\" id=\"f-troubleshooting-4-2\"><span class=\"mf-chip\" aria-hidden=\"true\">2</span><div><b>CHOOSE TRACK</b> <span>Opens browse so you can load another track.</span></div></li></ol></figure>\n<div class=\"mg\" id=\"f-troubleshooting-5\" data-iface=\"modern\"><figure class=\"mg-item\"><button class=\"mg-shot\" type=\"button\" data-zoom=\"manual/shots/e37cd4a153a5dd60.webp\" data-w=\"800\" data-h=\"480\" aria-label=\"Enlarge: EMERGENCY LOOP. The deck loops until you load a track\"><img src=\"manual/shots/e37cd4a153a5dd60.webp\" width=\"800\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"\"></button><figcaption>EMERGENCY LOOP. The deck loops until you load a track</figcaption></figure><figure class=\"mg-item\"><button class=\"mg-shot\" type=\"button\" data-zoom=\"manual/shots/0553d80fa3bd2a46.webp\" data-w=\"800\" data-h=\"480\" aria-label=\"Enlarge: The same error on deck 3, with four decks\"><img src=\"manual/shots/0553d80fa3bd2a46.webp\" width=\"800\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"\"></button><figcaption>The same error on deck 3, with four decks</figcaption></figure></div>\n<ul><li><strong>MODERN.</strong> The error covers the deck's lane, with <strong>CHOOSE TRACK</strong>. While MODS is open, the strip at the top of the dock turns red with each deck's badge, the code, the player's text and <strong>SHOW DECK</strong>. Tap the strip to close MODS and see the deck.</li><li><strong>CLASSIC.</strong> The player's own error stays visible in the deck's lower area, also while MODS is open. Touches there go to the player.</li></ul>\n<div class=\"table\"><table><thead><tr><th>Code</th><th>Player's text</th><th>What to do</th></tr></thead><tbody><tr><td>E-8302</td><td>CANNOT PLAY TRACK</td><td>Load another track. Check the USB and the file on a computer</td></tr><tr><td>E-8304, E-8305</td><td>UNSUPPORTED</td><td>The player cannot play this file. Export it in another format</td></tr><tr><td>E-8306</td><td>NO FILE</td><td>The file is missing from the USB. Export the track to the USB again from your DJ software</td></tr><tr><td>E-7206</td><td>AUTH CHIP ERROR</td><td>Switch the player off and on. If it also happens without the XZ Mods USB, the player needs service</td></tr></tbody></table></div>\n<h3 id=\"m-if-a-deck-stays-in-loading\" data-anchor=\"if-a-deck-stays-in-loading\">If a deck stays in loading</h3>\n<p>A track on deck 1 or 2 normally loads in a few seconds, from a slow or busy stick in up to about 15. If the deck still says it is loading after that, wait half a minute. XZ Mods then ends the wait: the deck goes back to the track it had. Load the track again.</p>\n<p>If that does not help, switch the XZ off and on again, and <a class=\"m-link\" href=\"#manual\" data-chapter=\"troubleshooting\" data-anchor=\"report-a-problem\">report it</a>. The time it happened helps.</p>\n<h3 id=\"m-the-player-s-own-warnings\" data-anchor=\"the-player-s-own-warnings\">The player's own warnings</h3>\n<p>The player sometimes raises its own warning window, for example about a USB or a device. XZ Mods shows it and keeps working.</p>\n<ul><li><strong>MODERN.</strong> The play screen says the warning once, in the player's own words, for example <strong>E-8307: USB ACCESS ERROR</strong>. Browse, the decks and every control keep working.</li><li><strong>MODS, in either interface.</strong> MODS stays open on the same page. The strip at the top of the dock turns red with the warning's code and text, and <strong>REPORT THIS</strong>. The strip goes when the warning does.</li><li><strong>CLASSIC with MODS closed.</strong> CLASSIC shows the player's window. Touches, keys and the encoder go to the player until it closes the window. The button above <span class=\"xzb\" data-key=\"link\"><img class=\"xzb-g\" src=\"assets/buttons/link.svg\" alt=\"\" width=\"54.02\" height=\"32\"><span class=\"xzb-n\">LINK</span></span> still does its own job: out of the box it switches to MODERN, which keeps working over the window.</li></ul>\n<figure class=\"mf\" id=\"f-troubleshooting-6\"><div class=\"mf-frame\"><div class=\"mf-bar\"><span class=\"mf-label\">MODS · dock</span></div><div class=\"mf-stage\"><img src=\"manual/shots/2c26ae268bc0320a.webp\" width=\"800\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"A player warning in the dock while MODS is open.\" data-iface=\"modern\"><img src=\"manual/shots/2c26ae268bc0320a.webp\" width=\"800\" height=\"480\" loading=\"lazy\" decoding=\"async\" alt=\"A player warning in the dock while MODS is open.\" data-iface=\"classic\"><span class=\"mf-spot\" aria-hidden=\"true\"></span><div class=\"mf-marks\" role=\"group\" aria-label=\"Numbered points on the picture\"><button class=\"mf-mark\" type=\"button\" tabindex=\"-1\" data-n=\"1\" data-x=\"5.000\" data-y=\"93.125\" aria-label=\"1: Warning\" aria-describedby=\"f-troubleshooting-6-1\">1</button></div></div></div><figcaption>A player warning in the dock while MODS is open.</figcaption><ol class=\"mf-legend\" aria-label=\"What the numbers show\"><li data-n=\"1\" id=\"f-troubleshooting-6-1\"><span class=\"mf-chip\" aria-hidden=\"true\">1</span><div><b>Warning</b> <span>The player's code and text.</span></div></li></ol></figure>\n<h4 id=\"m-loopback-cable-connected\" data-anchor=\"loopback-cable-connected\">LOOPBACK CABLE CONNECTED</h4>\n<p>With the loopback cable in, the play screen stays as it is in MODERN, MODS and CLASSIC, and decks 3 and 4 work as described in <a class=\"m-link\" href=\"#manual\" data-chapter=\"four-decks\" data-anchor=\"with-the-loopback-cable-in\">Four decks</a>. If CLASSIC shows a <strong>LOOPBACK CABLE CONNECTED</strong> card, the cable is in and nothing is wrong.</p>\n<h4 id=\"m-a-usb-that-became-read-only\" data-anchor=\"a-usb-that-became-read-only\">A USB that became read-only</h4>\n<p>The player stops writing to a USB when it finds a fault in the drive's file system, for example after a write was lost while a hub or another device was pulled out. Tracks on the drive still load and play. Nothing new is stored on it: no recording, no history, no cues, no settings.</p>\n<p>XZ Mods says so when it happens: <strong>USB2 IS READ-ONLY: CANNOT RECORD, CHECK IT ON A COMPUTER</strong>, or <strong>USB1 IS READ-ONLY: NOTHING IS SAVED, CHECK IT ON A COMPUTER</strong>.</p>\n<p>The player's own window for a recording it cannot make says only <strong>REC ERROR</strong> or <strong>USB FULL</strong>. When you press REC while the drive in USB 2 is read-only, XZ Mods shows the notice above instead of those words, in MODERN and in the MODS dock. CLASSIC with MODS closed shows the player's window, with the player's words.</p>\n<ul><li>You can finish the set from the drive. Do not count on a recording.</li><li>After the set, switch the XZ off, then check the drive on a computer (First Aid in Disk Utility on a Mac, error checking in Windows). The drive is writable again the next time you switch the XZ on.</li><li>Plug music drives into the XZ itself, not into a hub, and do not pull a hub out while the XZ is on.</li></ul>\n<h3 id=\"m-when-settings-cannot-be-saved\" data-anchor=\"when-settings-cannot-be-saved\">When settings cannot be saved</h3>\n<p>Every change in MODS saves on its own to the USB. The save state at the right of the MODS dock says what happened. Lines that say NOT SAVED or NO SETTINGS USB show in amber. The full list is in <a class=\"m-link\" href=\"#manual\" data-chapter=\"mods-menu\" data-anchor=\"saving-to-the-usb\">Saving to the USB</a>.</p>\n<div class=\"mn\" data-iface=\"modern\" role=\"group\" aria-label=\"When settings cannot be saved\"><ol class=\"mn-scenes\"><li data-flow=\"b-save-recovery\" data-video=\"assets/manual/nav/b-save-recovery.mp4\" data-poster=\"assets/manual/nav/b-save-recovery.webp\" data-w=\"1280\" data-h=\"480\" data-seconds=\"6.572\" data-title=\"When settings cannot be saved\"><ol class=\"mn-steps\"><li data-t=\"500\">Press <span class=\"xzb\" data-key=\"menu\"><img class=\"xzb-g\" src=\"assets/buttons/menu.svg\" alt=\"\" width=\"60.86\" height=\"32\"><span class=\"xzb-n\">MENU</span></span></li><li data-t=\"1000\">Tap <strong>SCREEN</strong></li><li data-t=\"3520\">Tap <strong>CLASSIC</strong></li><li data-t=\"4040\">Tap <strong>MODERN</strong></li><li data-t=\"5060\">Press <span class=\"xzb\" data-key=\"menu\"><img class=\"xzb-g\" src=\"assets/buttons/menu.svg\" alt=\"\" width=\"60.86\" height=\"32\"><span class=\"xzb-n\">MENU</span></span></li></ol></li></ol></div>\n<div class=\"table\"><table><thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td>NO SETTINGS USB: CHANGES LAST UNTIL POWER OFF.</td><td>No USB to save on</td><td>Insert the XZ Mods USB, or your settings USB</td></tr><tr><td>NOT SAVED TO USB 1: CHECK USB</td><td>Writing failed</td><td>Check the stick is in and not write-protected, then change the setting again</td></tr><tr><td>USB 1 IS LOCKED: NOT SAVED</td><td>The stick is write-protected</td><td>Unlock it, or check it on a computer</td></tr><tr><td>THE STICK IS FULL: NOT SAVED</td><td>No space left on the stick</td><td>Free some space on a computer</td></tr><tr><td>THIS STICK IS READ-ONLY: NOTHING CHANGES</td><td>The player opened the stick read-only</td><td>Check the stick on a computer</td></tr><tr><td>INVALID USB SETTINGS: KEPT CURRENT, USB 1 SETTINGS INVALID: KEPT CURRENT</td><td>The settings file on the stick is damaged. The player keeps the settings it has</td><td>Change any setting to write a new file, or update the USB in the app</td></tr><tr><td>USB 1 HAS NO SETTINGS: KEPT CURRENT</td><td>The stick has no settings yet</td><td>Nothing. Your next change creates them</td></tr><tr><td>PROFILE APPLIED / NOT SAVED</td><td>A DJ profile was applied but could not be saved</td><td>Check the stick is in and not locked</td></tr><tr><td>SETTINGS SAVE UNAVAILABLE</td><td>Saving stopped in this session</td><td>Switch the player off and on</td></tr><tr><td>NOT SAVED: CHANGES LAST UNTIL POWER OFF., TRIAL RUN: NOTHING SAVED</td><td>This build runs as a trial that saves nothing</td><td>Start from a USB prepared in the XZ Mods app to save</td></tr><tr><td>TRIAL RUN: SETTINGS NOT LOADED</td><td>A trial build ignores the settings on the stick</td><td>Start from a prepared USB</td></tr></tbody></table></div>\n<p>A padlock beside a setting means XZ Mods shows it but cannot change it there. The help under it says why. See <a class=\"m-link\" href=\"#manual\" data-chapter=\"mods-menu\" data-anchor=\"utility-the-player-s-own-settings\">UTILITY, the player's own settings</a>.</p>\n<h3 id=\"m-messages-in-the-xz-mods-app\" data-anchor=\"messages-in-the-xz-mods-app\">Messages in the XZ Mods app</h3>\n<p>Every \"needs setup\" state in the app comes with one button that starts a short guide. Press it.</p>\n<div class=\"table\"><table><thead><tr><th>Message</th><th>Button</th><th>What it does</th></tr></thead><tbody><tr><td>No XZ Mods build is on this computer yet, so there is nothing to write</td><td><strong>Set up mod versions</strong></td><td>Finds or imports a build</td></tr><tr><td>Choose which XZ Mods build goes on this USB</td><td><strong>Use the newest build</strong></td><td>Picks the build that came with the app</td></tr><tr><td>Stem engine not set up yet</td><td><strong>Set up stem engine</strong></td><td>Checks the computer, downloads the engine and tests it</td></tr><tr><td>Connect your music USB</td><td><strong>Connect a USB</strong></td><td>Finds a USB or a folder and checks its library</td></tr><tr><td>Set up Live Streamer to connect to your XZ</td><td><strong>Set up Live Streamer</strong></td><td>Finds the XZ on the network and connects</td></tr><tr><td>Older USB loaders have no screen service</td><td><strong>Update the USB loader</strong></td><td>Opens the USB page to update the loader</td></tr><tr><td>The DJ software that writes this USB is open on this computer</td><td><strong>Prepare for repair</strong></td><td>Waits for you to close it, then checks again</td></tr><tr><td>Not confirmed yet, after sending a report</td><td><strong>Set up reporting connection</strong></td><td>Checks the internet connection and the clock, then sends the same report again. It never arrives twice</td></tr><tr><td>Maintainer inbox, not connected (maintainer only)</td><td><strong>Connect and check</strong></td><td>Keeps the owner key under Windows protection and reads the inbox to check it</td></tr></tbody></table></div>\n<div class=\"table\"><table><thead><tr><th>Message</th><th>What to do</th></tr></thead><tbody><tr><td>USB drives could not be listed</td><td>Choose <strong>Choose a folder instead</strong>, or plug the USB in again and choose <strong>Look again</strong></td></tr><tr><td>The USB could not be read</td><td>Reconnect it and choose it again</td></tr><tr><td>This is a folder, not a USB</td><td>Copy the finished <code>autoexec.bin</code> to the top of the USB afterward</td></tr><tr><td>Nothing to write yet</td><td>Add a game or a DJ profile, or cancel</td></tr><tr><td>XZ Mods is updating itself</td><td>Write to the USB once the app update has finished</td></tr><tr><td>Finished, with something to check</td><td>Read the lines under it. <strong>Retry the failed games</strong> tries only the games that failed</td></tr><tr><td>Settings were not written</td><td>Open the USB again and write again</td></tr><tr><td>Your DJ profile was not saved</td><td>Read the reason under it, fix it and save the profile again</td></tr><tr><td>The USB was not ejected</td><td>Choose <strong>Try ejecting again</strong>, or eject it from your computer</td></tr><tr><td>Making stems needs a Windows computer or an Apple silicon Mac</td><td>Import stems made elsewhere, or make them on another computer</td></tr><tr><td>The graphics engine needs a newer NVIDIA driver</td><td>Choose <strong>Use the processor</strong>, or update the driver and check again</td></tr><tr><td>The USB is full</td><td>Choose <strong>Choose fewer tracks</strong></td></tr><tr><td>The USB was disconnected</td><td>Plug it back in and choose <strong>Continue</strong>. Nothing was left half-written</td></tr></tbody></table></div>\n<p>Every page of the app is in <a class=\"m-link\" href=\"#manual\" data-chapter=\"desktop-app\">The XZ Mods app</a>.</p>\n<h3 id=\"m-the-diary-on-your-usb-sticks\" data-anchor=\"the-diary-on-your-usb-sticks\">The diary on your USB sticks</h3>\n<p>XZ Mods keeps a short diagnostic diary in <code>VJ.Tools/XZ-Mods-diary/</code> on each mounted USB stick, including music sticks. If a problem happens during a set, keep those sticks so you can include their diaries in a later report.</p>\n<p>The diary records the XZ Mods version, settings fingerprint, USB slots, interface, deck view, state changes and fixed notice codes. It also records available CPU, memory, audio, SYNC, key-processing and USB-read measurements. It never records track titles, music paths, serial numbers or network identities. A missing measurement stays unknown.</p>\n<p>While the player records, the diary writes nothing to the stick in USB 2, where the recording goes. Each stick holds at most 4 MiB of diary files. Older segments are replaced first, and the previous session's latest segment is kept when a new session starts. Writing pauses during track loads, RAM copies and heavy USB reads. No diary is created on a read-only stick or when less than 64 MiB of free space plus a small write reserve remains. Read-only test sessions save nothing. Normal USB-loader sessions write diary entries when these conditions allow it. Long busy periods and removal can leave gaps.</p>\n<p>The diary stays on the sticks. Nothing is sent until you choose to include it in a report.</p>\n<h3 id=\"m-if-the-unit-stays-on-after-its-power-switch\" data-anchor=\"if-the-unit-stays-on-after-its-power-switch\">If the unit stays on after its power switch</h3>\n<p>The power switch asks the player to finish first: it closes a recording, unloads the decks and stops the USB sticks, and only then is the power cut. That normally takes a few seconds and can take up to about a minute and a half with a slow stick. The screen is dark meanwhile, some lights stay on and a USB light may flash.</p>\n<p>XZ Mods watches this. If the player has not finished 110 seconds after the switch, or sooner when it has stopped working altogether (after 10 to 40 seconds) or when the sticks have been stopped for 8 seconds and it still does not end, XZ Mods saves everything, lets go of the sticks and has the power cut itself. So wait two minutes before you pull the plug, and leave the USB sticks in until the unit is off: a stick that was being written to can lose its latest changes.</p>\n<p>XZ Mods keeps a note of every switch-off in <code>xz-off-guard.txt</code> on the XZ Mods USB: what the player was waiting for, which decks were playing and how long the unit was still on. It is written in the first seconds after the switch, while the stick can still take it. The file is always there and always the same size; it says <code>nothing to report</code> until the first switch-off, and its first line begins <code>XZ OFF GUARD new:</code> until the next start has read it. Include it when you report a switch-off that took long.</p>\n<p>To switch this off, put an empty file named <code>xz-off-guard.off</code> beside <code>autoexec.bin</code> on the XZ Mods USB.</p>\n<h3 id=\"m-if-the-player-stops-by-itself\" data-anchor=\"if-the-player-stops-by-itself\">If the player stops by itself</h3>\n<p>When the player's program ends in the middle of a set, the sound stops and the screen no longer answers. Switch the XZ off and on again: it starts as usual.</p>\n<p>XZ Mods writes what it knows about such a stop to <code>XZ_CRASH.TXT</code> on the XZ Mods USB, with the last lines of its log. The file is there only after something went wrong, and it stays small. The window <strong>Device library is corrupted.</strong> can leave a record there too; your library is usually fine, so check it on a computer before you repair anything. Send the file with your <a class=\"m-link\" href=\"#manual\" data-chapter=\"troubleshooting\" data-anchor=\"report-a-problem\">report</a>.</p>\n<h3 id=\"m-report-a-problem\" data-anchor=\"report-a-problem\">Report a problem</h3>\n<p>When something goes wrong, send a report. It helps fix the problem for everyone.</p>\n<div class=\"mn\" data-iface=\"modern\" role=\"group\" aria-label=\"Report a problem\"><ol class=\"mn-scenes\"><li data-flow=\"report-dock-entry\" data-video=\"assets/manual/nav/report-dock-entry.mp4\" data-poster=\"assets/manual/nav/report-dock-entry.webp\" data-w=\"1280\" data-h=\"480\" data-seconds=\"3.572\" data-title=\"Report a problem\"><ol class=\"mn-steps\"><li data-t=\"500\">Press <span class=\"xzb\" data-key=\"menu\"><img class=\"xzb-g\" src=\"assets/buttons/menu.svg\" alt=\"\" width=\"60.86\" height=\"32\"><span class=\"xzb-n\">MENU</span></span></li><li data-t=\"1000\">Tap <strong>REPORT THIS</strong></li><li data-t=\"1520\">Tap <strong>SKIP, I'LL ADD IT ON MY COMPUTER</strong></li><li data-t=\"2040\">Tap <strong>SEND REPORT</strong></li></ol></li></ol></div>\n<ul><li><strong>On the player.</strong> Open MODS › <strong>EXTRAS</strong> › <strong>REPORT AN ISSUE</strong>, or push <strong>REPORT THIS</strong> beside an error in the dock. Choose a topic, add words if you like, and send. Offline, the report waits on the stick for your computer. See <a class=\"m-link\" href=\"#manual\" data-chapter=\"extras\" data-anchor=\"report-an-issue\">Report an issue</a>.</li><li><strong>On your computer.</strong> In the XZ Mods app, open <strong>Feedback</strong> at the top right and choose <strong>Report a problem</strong>. Only one box is required, and <strong>My reports</strong> in Feedback shows where your report is afterwards. See <a class=\"m-link\" href=\"#manual\" data-chapter=\"desktop-app\" data-anchor=\"report-a-problem-or-share-an-idea\">Report a problem or share an idea</a>.</li><li><strong>On GitHub.</strong> Open an issue at https://github.com/OpticMystic/XZ-Mods/issues.</li></ul>\n<p>Say what you did, what you expected and what happened. The app adds the cleaned-up details itself, and you can see and untick each one. Nothing is sent until you press <strong>Send privately</strong>, and the app posts nothing publicly. From the player, the public GitHub issue is a separate step you submit yourself.</p>"
     }
   },
   "manual_search_sections": [
@@ -108268,6 +108329,11 @@
       "id": "manual:de7d97c8165b1fe4b3fc",
       "chapter": "troubleshooting",
       "anchor": "errors-on-a-deck"
+    },
+    {
+      "id": "manual:eb8cca940484cdb5f849",
+      "chapter": "troubleshooting",
+      "anchor": "if-a-deck-stays-in-loading"
     },
     {
       "id": "manual:88e9a5ad079541df104a",
