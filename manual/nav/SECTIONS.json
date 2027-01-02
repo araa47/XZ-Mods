@@ -2364,6 +2364,16 @@
       "scope": "Scripted host excerpts. Physical USB/boot/network/audio and closed stock UI remain separate platform acceptance; see REPORT-B.md for operation-level limits."
     },
     {
+      "section": "troubleshooting#if-a-deck-stays-in-loading",
+      "title": "If a deck stays in loading",
+      "level": 2,
+      "chapter": "troubleshooting.md",
+      "sha256": "3ab2f493c283bead4cc63169fda56fc5c733c8dafe2472f59a18eac80fa1ffff",
+      "flows": null,
+      "reason": "informational",
+      "detail": "Explains what the player shows or does; no separate navigation procedure is scripted for it."
+    },
+    {
       "section": "troubleshooting#the-players-own-warnings",
       "title": "The player's own warnings",
       "level": 2,

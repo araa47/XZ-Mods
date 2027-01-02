@@ -137,6 +137,12 @@ modern:play-4deck-alert-deck3 The same error on deck 3, with four decks
 | E-8306 | NO FILE | The file is missing from the USB. Export the track to the USB again from your DJ software |
 | E-7206 | AUTH CHIP ERROR | Switch the player off and on. If it also happens without the XZ Mods USB, the player needs service |
 
+## If a deck stays in loading
+
+A track on deck 1 or 2 normally loads in a few seconds, from a slow or busy stick in up to about 15. If the deck still says it is loading after that, wait half a minute. XZ Mods then ends the wait: the deck goes back to the track it had. Load the track again.
+
+If that does not help, switch the XZ off and on again, and [report it](#report-a-problem). The time it happened helps.
+
 ## The player's own warnings
 
 The player sometimes raises its own warning window, for example about a USB or a device. XZ Mods shows it and keeps working.
