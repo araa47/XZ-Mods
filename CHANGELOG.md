@@ -17,6 +17,7 @@ Four stems on four decks, and long mixes that hold.
 - Decks 3 and 4 hold a 4-beat emergency loop when their USB stick is pulled by accident. USB STOP and EJECT unload them as before.
 - UNLOAD in the INFO tab empties a paused deck 3 or 4, so the other decks get its stem memory.
 - Preparing stems on an Apple silicon Mac is about 12 times faster.
+- Both decks no longer stay in loading when two tracks are loaded right after each other. A guard of XZ Mods, in 0.6.0 to 0.8.0, could stop the player's database in the middle of a load. The window "Device library is corrupted." came with it, although the library was fine.
 - Long mixes with four decks, stems and MASTER REC: loads that hang, dropouts, short repeats in the recording and lost recordings that turned up in our test mixes are fixed.
 - Stems are ready sooner after a load. With three other decks playing, they were up about 6 seconds after LOAD in our tests, 11 at worst.
 - The first minutes after a start with a big library no longer leave stems silent for seconds after a jump.
@@ -24,13 +25,13 @@ Four stems on four decks, and long mixes that hold.
 - The player starts in about 9 seconds, and a second USB stick is there at once.
 - A drive that has become read-only is named, instead of REC ERROR or USB FULL.
 - The first tap after MODS closes, and in the browse sidebar, is no longer lost.
+- If the player stops by itself, the reason and the end of the log are kept in XZ_CRASH.TXT on the XZ Mods USB. Send it with a report.
 - A community build, made from the pull requests to OpticMystic/XZ-Mods. OpticMystic did not publish or test it. Experimental, for the XDJ-XZ on firmware 1.26 only.
 - Update the app, then update the loader on every XZ Mods USB with it. Keep a working spare and test with your music before a set.
 - A player program that stopped by itself was seen once in our tests, and its cause is not known yet.
 - A deck with a muted stem can go silent for a moment after a big jump, most often while another deck still loads a track. Give the other deck three seconds after it has loaded.
 - On a slow USB stick that also records, a jump on decks 3 and 4 can land late. Record to an SSD, or not to the stick the tracks play from.
 - The player sometimes does not switch off at once. It is now ended after 110 seconds at most.
-- The manual inside the app is still the one of 0.8.0.
 - The app is not signed and does not update itself. New versions are on github.com/araa47/XZ-Mods/releases.
 
 ## 0.8.0 - 2026-12-15

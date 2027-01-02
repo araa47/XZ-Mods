@@ -45,7 +45,7 @@ A four-stem set splits a track into **VOCALS**, **HARMONICS**, **BASS** and **DR
 The app's own Stems page makes three-stem sets. For now four-stem sets come from a command in the app's source code. On an Apple silicon Mac:
 
 1. Set up the stem engine on the app's [Stems page](desktop-app#set-up-the-stem-engine). The command uses the same engine.
-2. Get the [source code](https://github.com/OpticMystic/XZ-Mods), open Terminal in its folder `source/xdj-xz-toolkit` and run `python3 -m pip install cryptography pycdlib` once.
+2. Get the [source code](https://github.com/araa47/XZ-Mods), open Terminal in its folder `source/xdj-xz-toolkit` and run `python3 -m pip install cryptography pycdlib` once.
 3. Plug in the USB with your exported music. `python3 -m builder.raw4 --usb "/Volumes/MY USB" --playlists` lists its playlists. Put your USB's name in place of `MY USB`.
 4. Run `python3 -m builder.raw4 --usb "/Volumes/MY USB" --playlist "Friday"` to prepare every track of a playlist. For one track, give its file in the USB's `Contents` folder instead: `python3 -m builder.raw4 "/Volumes/MY USB/Contents/Artist/Track.flac"`.
 5. Eject the USB, plug it into the XZ and load the track as usual.

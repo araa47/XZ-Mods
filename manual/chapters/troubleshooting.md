@@ -243,6 +243,12 @@ XZ Mods keeps a note of every switch-off in `xz-off-guard.txt` on the XZ Mods US
 
 To switch this off, put an empty file named `xz-off-guard.off` beside `autoexec.bin` on the XZ Mods USB.
 
+## If the player stops by itself
+
+When the player's program ends in the middle of a set, the sound stops and the screen no longer answers. Switch the XZ off and on again: it starts as usual.
+
+XZ Mods writes what it knows about such a stop to `XZ_CRASH.TXT` on the XZ Mods USB, with the last lines of its log. The file is there only after something went wrong, and it stays small. The window **Device library is corrupted.** can leave a record there too; your library is usually fine, so check it on a computer before you repair anything. Send the file with your [report](#report-a-problem).
+
 ## Report a problem
 
 When something goes wrong, send a report. It helps fix the problem for everyone.
