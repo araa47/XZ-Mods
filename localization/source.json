@@ -1,93 +1,99 @@
 {
   "schema": 1,
   "product": "xz-mods",
-  "source_revision": "b0e52d85ee379c547ed50ab4ae627f9f35fbaec6eb266f943015fd3005e5081b",
+  "source_revision": "feffb383157d12f162023953b127cf91dd0be0dafe26dfe6df9b1048d0bd0841",
   "sources": {
-    "manual/chapters/browse.md": "a79d901f66781212b18debd576aee984668dee425e85b4cab5c81f38e7c9790c",
+    "manual/chapters/browse.md": "cfa8ea65240de0c8f511820e737dd25a15d929000d42a2d72c6357ae26f6300f",
     "manual/chapters/connect.md": "cdcc9532ba238512c6d2910cfba4a47ae01c8458cfe337858a433f3a3f7816ea",
-    "manual/chapters/desktop-app.md": "3785d65dbc223f3d269a783a9d87077f128d604d8586739788ede2c6d3c98d02",
-    "manual/chapters/extras.md": "1803c6b064b19e950054e64e19d41d57f98aa4951c4bef0411a616f0603305f3",
-    "manual/chapters/four-decks.md": "44f05c5154e480534fdfc376865196a47625f029c4c20d063075ab6a70b24aa4",
-    "manual/chapters/getting-started.md": "c61bec4452677822b82181ad7a81674db7afc346ffb65dfa31aea7dba5d5eb3d",
-    "manual/chapters/hardware.md": "fa7d9e366df027132340a31c26dc3df0c80789352d07caa081cfcdc4df9a743b",
-    "manual/chapters/mods-menu.md": "71002677442c7777eec3f2a27d10ff144539ad93e3be23c2161e19d356b72a77",
-    "manual/chapters/performance.md": "ca71a77fe52512e6051c8ea1cdcf5712b4252f6a59f7ffa2f2d9424c2822291b",
-    "manual/chapters/play-screen.md": "03bc786dd01c80e4273d7873cf0d1e694ee0a389bc5faf151d61a2f5730f18df",
-    "manual/chapters/screen-and-themes.md": "77600152372fccfb65be754f2ed985e2c8907e03c9ac5d245a59516096c11272",
+    "manual/chapters/desktop-app.md": "1984fe0b2388dd5d9ade7c596e38ebc3dceebef1c4f6d97b503f907ab4ff4371",
+    "manual/chapters/extras.md": "bcef99b64a95a3c0a1b18267683b401e4d179f2c601601b2465f74fdf54bcaa4",
+    "manual/chapters/four-decks.md": "db1019619a0e3bcb44ecd028d0f2f8c28db3cf2e561b6f308145aa35195dffe4",
+    "manual/chapters/getting-started.md": "859af55debe774ab0390bc2cd2112dab815c69bfa9424d71c156b695160d8d27",
+    "manual/chapters/hardware.md": "52dd43ad68fbb5b18c203f9598228655bf6e886e0464a036e45d0055ae7bee3f",
+    "manual/chapters/mods-menu.md": "967aab5998110b8aacbac85f9f3699889441108a32d2dcee509196179a2bff40",
+    "manual/chapters/performance.md": "90d41121defd8f15ee64d0f71cca64b9bd4d1646ce9387e0821cc48002fa32d0",
+    "manual/chapters/play-screen.md": "d73d2343018461653a532d7da90db81327801c513c417651e18935c0c74a27b8",
+    "manual/chapters/screen-and-themes.md": "14e89e1809fdd0804b71e2cc4aee5b0c5700d1c6fa1b83d3e7ae2c33ddf16d03",
     "manual/chapters/settings.md": "21d10ec10bda6076cfa5fdb999b5088d3e5ffb11fafc113c0722ae2af131a521",
-    "manual/chapters/stems.md": "2ad41871b98fde8738e27d56674a729bd043e84c17a86b556dc3f1b8b71ee7f9",
-    "manual/chapters/troubleshooting.md": "3d9e2869a5f4b8d51a0846e13ec4a2d4228f033d695a898ec536977e0fac116b",
-    "manual/coverage.json": "49fe4f9a9eaa9e2cc935af05a9bf1a638c86d7824a9948d3c272538d9e0b2ae5",
+    "manual/chapters/stems.md": "714ea0c6c45a11a9d63a67b686954f8e320d9fad2f448d44f6dfe5413d264464",
+    "manual/chapters/troubleshooting.md": "637a81057d7e33769a03b530ae145896b92dee4fdee385244f786f263cb0eaef",
+    "manual/coverage.json": "dec86d41298aad37b26e67cf04a4d722e43409662dde553e4918063abd556074",
     "manual/manual.json": "618327fecb2a9d1127635600783d35ede3646fe277cfed61ac63738567779ec4",
-    "source/xdj-xz-toolkit/mods/settings-schema.json": "f0ecec157bd3ac9b13014b0d017b657e6603bd58a3647e75b387a6ec6c517610",
+    "source/xdj-xz-toolkit/mods/settings-schema.json": "5c320bfd9170d5fed215b9ee8d403c00fa78c0006f9d4b62230e928ee28644ad",
     "source/xdj-xz-toolkit/mods/shell/bench_deck_view.c": "a64ece48fa11de205661757d1fdf9a19961edb4028c0bf1451c857833f43c43c",
     "source/xdj-xz-toolkit/mods/shell/bench_play.c": "62d71f9d7a56c01b63022d7e434b00e947480d79d483262bf6e85e079c98bb98",
     "source/xdj-xz-toolkit/mods/shell/browse_fixtures.h": "0f343f86bec67a46d5088351c3bfa7b8da9d5837272ef2129b559692307c3a7a",
-    "source/xdj-xz-toolkit/mods/shell/fixtures.h": "fb5e6412251a2c7d3ded05551b0ce4e691bd7ed6b83a8742de159b5e7db68c93",
-    "source/xdj-xz-toolkit/mods/shell/four_deck_fixtures.h": "934678446367a819c565c2e46334658153418c789575828d5a4e00ec9edb8120",
+    "source/xdj-xz-toolkit/mods/shell/fixtures.h": "cca9917aaea5f7c9b0af5fc93aff82bcadda88eb5aa147b3228f5b7dc6fa3bb8",
+    "source/xdj-xz-toolkit/mods/shell/four_deck_fixtures.h": "338b0ce6019a35d093255c28c635d3046d0b8f47d088b257bc024b31cd1ee016",
     "source/xdj-xz-toolkit/mods/shell/live_wave_fixture.h": "45d56138d9ec7fe2e4d5bdca7c8aca90e5f73e9161cf13002590f3b54cfe55fc",
     "source/xdj-xz-toolkit/mods/shell/nav_adapter_classic.h": "fd344a72361639a3cf1c996284a4f00b6e2d3d12f6cab40dd53de51263da03ff",
     "source/xdj-xz-toolkit/mods/shell/nav_adapter_matrix.h": "71d7f1edd016090e5a45f51da0098278735803e900b89a53b186f88170cd520c",
-    "source/xdj-xz-toolkit/mods/shell/nav_adapter_perf.h": "d9ad9cf2a5302d6440c62077f20524f5712166850f603aab20780a1e8921aeb6",
+    "source/xdj-xz-toolkit/mods/shell/nav_adapter_perf.h": "3a1fafd830de9409ae944fb3568fa49ff9df48680e8821aebbd3b1edb9361124",
     "source/xdj-xz-toolkit/mods/shell/nav_adapter_player.c": "9f6d77e928c74818f720895f7c79be75203490e0f3a87ecdea03f78f22736cbb",
     "source/xdj-xz-toolkit/mods/shell/nav_adapter_setup.c": "f15b297ebe3538daab792ea43f73d00b147dec36910351e161410f50dd3314d4",
-    "source/xdj-xz-toolkit/mods/shell/nav_browse.c": "df0a0819087209d3f0ebca2b2e04f66ce7b53953838ccbabfa55996c553a527a",
-    "source/xdj-xz-toolkit/mods/shell/nav_capture.c": "193fbdbb02a89c58d7394e968583d7b6161bf0ee9b2cf300c2d0da4801acf880",
+    "source/xdj-xz-toolkit/mods/shell/nav_browse.c": "2d49ae29ec47d2fa59276c9eb2d0fdd1810adb564a98edaabb6ce13e60e0b1f1",
+    "source/xdj-xz-toolkit/mods/shell/nav_capture.c": "092301ff604a663d6210e7837153df0aa312998451f7c403d4c36b272abb534f",
     "source/xdj-xz-toolkit/mods/shell/nav_clock.c": "7a4e357e76ac0c73399eea7fef9922111f583dfdc4cb74087c1457304a881d17",
     "source/xdj-xz-toolkit/mods/shell/nav_runtime.c": "bdf3a356b3d39d59feebfa2557e64fae0013fecccafa758a690f440b4b38c13a",
     "source/xdj-xz-toolkit/mods/shell/nav_wave_source.c": "200d68093250ca2a692245990a5eb44f205267a716529c371dcc8755b1fd71a3",
     "source/xdj-xz-toolkit/mods/shell/preview.c": "46552b03e8bff76f8ad88edc4421bf164a043786c857f59c24e797c423e3b520",
-    "source/xdj-xz-toolkit/mods/shell/preview_browse.c": "c4b51c552b0d6053826b0fbd72dafd2b9ad6d05f4af056c7db54269c8d038055",
+    "source/xdj-xz-toolkit/mods/shell/preview_browse.c": "b7b334982e0d5090d297afa3fc306e0da8d7faceaeb1995409d8bd50317300ef",
+    "source/xdj-xz-toolkit/mods/shell/preview_deck_extras.c": "0f7029617b5070789982d73901df4b9467969c6db47f6693447390f74fd889d7",
     "source/xdj-xz-toolkit/mods/shell/preview_deck_tile.c": "c6fc51896b3f651c3bb1b4db9542f4b1eac9bfc4fb5234d4669715c582e2033a",
     "source/xdj-xz-toolkit/mods/shell/preview_deck_view.c": "8ce7aa8cefb1e2f442c6f3531e4cd6cf115aba09dd7643974657190c8b4e07dc",
     "source/xdj-xz-toolkit/mods/shell/preview_folders.c": "45e9a0074ba937c192c2eb0772622366168d1a05a3c6063df187384655546833",
-    "source/xdj-xz-toolkit/mods/shell/preview_four_deck.c": "d1e643a05b53be47877d1301a4f040307535c5acbe6d67fc06e4354232bf818a",
+    "source/xdj-xz-toolkit/mods/shell/preview_four_deck.c": "5157e56cecbc690fff65309950e29d4ec7ab0573a5970b4b0d8d5f7a92bf9fa5",
     "source/xdj-xz-toolkit/mods/shell/preview_info_source.c": "e14c6c699a7c6bc2e2d8c95fcf5e6d9728e515322573293dbfca68d0d772d273",
     "source/xdj-xz-toolkit/mods/shell/preview_key.c": "0b9c1f0a5e98efbb7f818eb38a900bad3118f6dfa73671e86eb4a8b1c759df78",
     "source/xdj-xz-toolkit/mods/shell/preview_live_stems.c": "af7ca563a91dd08495000c719f79744459c277facb10cc44a74aaad430b182f5",
     "source/xdj-xz-toolkit/mods/shell/preview_live_wave.c": "26b8055285075369eba1dd8d0211048c6f3ede1966685d27ea4ce5fcef0f0359",
     "source/xdj-xz-toolkit/mods/shell/preview_mods.c": "49c8babb629bd4efb628f49496aa388ffc8e7432ee6fcb335d7b418223562ca7",
     "source/xdj-xz-toolkit/mods/shell/preview_parity.c": "b854c8c189f0b5c6e56ac6b8cee25a02848de235b5b1b0fa3a1832486ed0882a",
+    "source/xdj-xz-toolkit/mods/shell/preview_phrase.c": "f21378ef0c18e1e7a91b41009c6ca8d8de9d66f63158a664a88d790a1b79c291",
     "source/xdj-xz-toolkit/mods/shell/preview_rec.c": "0f6aa075888b7821901b712900adcdf82fcf8c699aecfe01912bf46566e8125a",
-    "source/xdj-xz-toolkit/mods/shell/preview_round5.c": "ddb637747d260a356f885e25372bc1c4f3acbf80c24dbec7c1658daa9937c033",
+    "source/xdj-xz-toolkit/mods/shell/preview_round5.c": "297315018f79bb414a9e38dff58946ce245e93f902781760c7c5cee934f7d0e8",
     "source/xdj-xz-toolkit/mods/shell/preview_settings.c": "a9bd0fa8764e5c2b1ba15d8f6b00f9dd9896088e29d616a91dd4b91100e407e9",
-    "source/xdj-xz-toolkit/mods/shell/preview_source.c": "0aa82e6a4ca673fae5d0a73926f0687858f30d2021671351c75d7e815fe2741a",
+    "source/xdj-xz-toolkit/mods/shell/preview_source.c": "611efb5edc8d9687df7655b01453fdaccda8352913219b2e8e424ba1d6bbcd93",
     "source/xdj-xz-toolkit/mods/shell/preview_stem_compare.c": "796901c529f70e478262d90d8d0ae2761828d15f4aaf42603d871466974f40cf",
-    "source/xdj-xz-toolkit/mods/shell/preview_stems.c": "768926ed595ff5c52f10da3a6b38d9d563618c2eacb377fabba8336ecfeacc61",
+    "source/xdj-xz-toolkit/mods/shell/preview_stems.c": "764e5106cc67f61f17e6e52634e3464a8a7d914a8843c6dca567bdc0713358a9",
     "source/xdj-xz-toolkit/mods/shell/settings_fixtures.h": "2a5a1f18f45be4905303eee8dbc5bd929adf792621cc0db535f996fb55ca82cf",
-    "source/xdj-xz-toolkit/mods/shell/shell.c": "4ce62653799bbcbcace83c53c5a86948bbe34134975200fff0437e0b8ec89978",
-    "source/xdj-xz-toolkit/mods/shell/shell.h": "0e050425c34dcaed5814d1f30f979d2838f64d136090470a0cc52e8dfeb949ed",
-    "source/xdj-xz-toolkit/mods/shell/shell_axis.h": "6a064aa1cccc6cf34744b77d64cff42879c9b20618f02fc64a65f26b7d1b12a6",
-    "source/xdj-xz-toolkit/mods/shell/shell_browse.c": "f4bc41a512ed8dbea316ef3a00a8fdb74d5d91fa88786a1dfdaa08185d9bd8ed",
-    "source/xdj-xz-toolkit/mods/shell/shell_browse.h": "2b986b7078c7f4e290a88fba06fbae0158cba10a611140a43665302cf05aadd2",
-    "source/xdj-xz-toolkit/mods/shell/shell_draw.c": "e183dabe20baad89c27fe8d917d65ba9bbe79301f6862b296be43d12a2df1e41",
+    "source/xdj-xz-toolkit/mods/shell/shell.c": "10c499c6dbc827d0736da13b265754d91c7036b2f1678560d095d8c7a634c3b5",
+    "source/xdj-xz-toolkit/mods/shell/shell.h": "fef29160d23c6dc5d0e6ae1b2a8c3ba512e44115fa84982c5fd5ec3450575b95",
+    "source/xdj-xz-toolkit/mods/shell/shell_axis.h": "0d2c03b8f3008b39429eafeb68108c2474e36b187a11d98fe3aea751062150fd",
+    "source/xdj-xz-toolkit/mods/shell/shell_browse.c": "a87ba4b7d6464630b12ee08bb5683a100ca52ff3f27e10f595768dd2f96946bd",
+    "source/xdj-xz-toolkit/mods/shell/shell_browse.h": "2ec83ae58d78e36dd9a7666a4269ef8df8a515c97f3bd36dbfe77fcfc44869f0",
+    "source/xdj-xz-toolkit/mods/shell/shell_deck_extras.h": "e54b2c9e2087f59633651c5f97357822d9318fde58436a95086142caafe1124e",
+    "source/xdj-xz-toolkit/mods/shell/shell_draw.c": "5a92d8775ff52297c9b74871ece6d8015481a4a6c9a390f56e18380bc45bca21",
     "source/xdj-xz-toolkit/mods/shell/shell_font.h": "e450e1dfe951dacb85c84a846bd52d2a84a6b16d1f763d75ce498b167abf86f2",
     "source/xdj-xz-toolkit/mods/shell/shell_help.h": "ce89d826bfc403c499f5d16fcf348d8ae0449451ac746c6b9bd11d2c1ed9c2d8",
-    "source/xdj-xz-toolkit/mods/shell/shell_info.c": "d47eeaece14e0a75fb72b9b94a0d693c95b9e83262bdc2b01abc6cf62a661304",
-    "source/xdj-xz-toolkit/mods/shell/shell_info.h": "3da1a8837775821fc326cc0ec4c9291ff7e64580f4e41643a5bf9effbc037fcc",
-    "source/xdj-xz-toolkit/mods/shell/shell_info_chrome.h": "acfb029c4800ec620cd0a0896a8fd169138a717e64a9eea8fdcfa0dfb43b1df8",
+    "source/xdj-xz-toolkit/mods/shell/shell_info.c": "f4c6e7c1831bc5a77253be910fa237d0cdbe4b1a397aa21f2780891f8fc213a9",
+    "source/xdj-xz-toolkit/mods/shell/shell_info.h": "519cb2d4688bacec185faa60f62c3344348c7b4e4e9105a03a3d33e2cb84ee86",
+    "source/xdj-xz-toolkit/mods/shell/shell_info_chrome.h": "659b8d07414bd6319b1ff683eae5471f717239defc2a470775c9820de474272b",
     "source/xdj-xz-toolkit/mods/shell/shell_info_fixtures.h": "92d76b11f884ba93561edd0311991556ec4929ccc3ee37fc4cadacea081a11f5",
-    "source/xdj-xz-toolkit/mods/shell/shell_internal.h": "f75014dcec2291ecfe73363dbdf2b74ba11fab601bc3bc85dfcb1249d8af5b5f",
-    "source/xdj-xz-toolkit/mods/shell/shell_play.c": "d475196423b24ee19a8e2825a53f3d18221e0dfa69b75f65ce1cd579a0581f08",
-    "source/xdj-xz-toolkit/mods/shell/shell_settings.c": "4765e06172298e3b8fe1b9b4496b505e2064bf5a20d1198c9dac87ba20e681c1",
+    "source/xdj-xz-toolkit/mods/shell/shell_internal.h": "f895a7b84f293a95596c5c4b523ae8a21e2bee424b6fce73c17723592ed6c51d",
+    "source/xdj-xz-toolkit/mods/shell/shell_phrase.h": "41936950375db40be6345ad8f5e40a322246aed9f3595735066c001fcf731f8f",
+    "source/xdj-xz-toolkit/mods/shell/shell_play.c": "83a3c46c44a7b769bf2ce9ebd5f1bcfdab96910259910b6c46f571641bb14bff",
+    "source/xdj-xz-toolkit/mods/shell/shell_settings.c": "aae6810b782a6b143f000969c178d243e960fce9baa7d26efd1f736096fb1755",
     "source/xdj-xz-toolkit/mods/shell/shell_settings.h": "29ac7e98aadb1e2f106571deaa5284075347acce4c669a858b2192d9b0ffc22d",
-    "source/xdj-xz-toolkit/mods/shell/shell_source.c": "33bbb7482ead16fb5ae51bbf23a80d4f16917879598b50ececd688d514734d52",
-    "source/xdj-xz-toolkit/mods/shell/shell_source.h": "f4cb3868a5c8e71431d5e6a28932df77de100a5223d73fe386d9a29b327db67c",
-    "source/xdj-xz-toolkit/mods/shell/shell_wave.c": "8ec61978ac353ee84484d8ecf2a07df807eb6b80de08b9e047a15aa0d04bc786",
+    "source/xdj-xz-toolkit/mods/shell/shell_source.c": "a01a8fc933cfc2efb88cf37b1041288748e8a1a0321b80bc7af54aed7bc79c89",
+    "source/xdj-xz-toolkit/mods/shell/shell_source.h": "949903ec3ca8018766e13cc16e386b1cddc848cd518c1eea0da2964458ad916d",
+    "source/xdj-xz-toolkit/mods/shell/shell_wave.c": "e6cb24ebfd5f1f463380485333582dbcbd20f941f3381ead030fd8af425ed683",
     "source/xdj-xz-toolkit/mods/shell/test_ableton_link.c": "434ddc24e804ab9a5ee3835b1e1d4c5e6f21cf45c4e9ea8bdf44dd4ea1ed7eaf",
-    "source/xdj-xz-toolkit/mods/shell/test_browse.c": "aebfe40bf8ee2bb60653d5af56d53911a38125ac97a61b11c7fa4851af8d0c90",
+    "source/xdj-xz-toolkit/mods/shell/test_browse.c": "04d57535ca14cbdc5b8caeabb98b27b0d4b6b447f10d1d961a54b489c3e39a6b",
     "source/xdj-xz-toolkit/mods/shell/test_browse_encoder.c": "ff29be98265e2f4d70d0921fc3959f8cd48f2674e71c3178b7a2b2e3f3b52410",
     "source/xdj-xz-toolkit/mods/shell/test_browse_load_choice.c": "2c7061469b6d41737bb6644427c475e3593e8a09a4ef525e5ef137cd08695d5b",
     "source/xdj-xz-toolkit/mods/shell/test_browse_preview.c": "08b4c3629933a1e6c88c2bd2455e004c1a60a04f0d4866e2c058e163ba852433",
     "source/xdj-xz-toolkit/mods/shell/test_browse_return.c": "5f022b34cfaf26869572401c1b4fca01ea418953cc56a0cede16a88a8203bf56",
     "source/xdj-xz-toolkit/mods/shell/test_browse_workflows.c": "0638b72b57f0fe162b1bb69b079bbfaa7761b5f55841151165716533a6e7d023",
     "source/xdj-xz-toolkit/mods/shell/test_browser_branding.c": "c91a9bff7f11610b19cec5d060884c901ec6927e02ba4c2f54623b7c75b1ec81",
+    "source/xdj-xz-toolkit/mods/shell/test_carbon_qa_layout.c": "797973951a39801051441b6fe05ed5ce43622ac711ef171662e77533079071d2",
+    "source/xdj-xz-toolkit/mods/shell/test_deck_extras.c": "83744a3426651df7e12bfc5e221467c3961842d19008e04743382fa53b6b7b81",
     "source/xdj-xz-toolkit/mods/shell/test_deck_view.c": "ae5a0ec07c0998af51883f568402b7442ce699627dcaeff818f3c25369d34a29",
     "source/xdj-xz-toolkit/mods/shell/test_deck_view_cable.c": "5daa0d9282b4e8b5104ded594f1d52c15816c26c1e9c56ba7659759c00152907",
-    "source/xdj-xz-toolkit/mods/shell/test_four_deck.c": "919ae9ce39c0c474f93f90f227b591f064977ecd38c123559a9066f1a9a29d7c",
-    "source/xdj-xz-toolkit/mods/shell/test_four_deck_stems.c": "1d6e1266b0466e3009a234697697bccbd05f9f18205ec464c8dfa628ec7300dc",
-    "source/xdj-xz-toolkit/mods/shell/test_info_four_deck.c": "3d482ae1b9f5ad8e2fa1b4981e9c860521e9e9dedca626f9c8785ab25ccf1cdb",
-    "source/xdj-xz-toolkit/mods/shell/test_info_source.c": "dd38d607e81a95cd7a7902437d73bd38f4c555d6a25dd04e0f7b5e9c7f251197",
+    "source/xdj-xz-toolkit/mods/shell/test_four_deck.c": "33ec3f75c8f5893dc484d46baed3b14868b09fab4a579104f0b14fd1db8f2ec3",
+    "source/xdj-xz-toolkit/mods/shell/test_four_deck_stems.c": "54c99d8c9c17e6e70f58cc18ad72d37331a7a063c8821a9976f6b529b338e113",
+    "source/xdj-xz-toolkit/mods/shell/test_info_four_deck.c": "be55e31facb0b9cb4b2b8dc9e8af6f502ae55d285566fe44d867682287e3f71c",
+    "source/xdj-xz-toolkit/mods/shell/test_info_source.c": "00dced2b6a9d45549babb2a9e5df19790d9609974739c9545f206d37e6b37bbe",
     "source/xdj-xz-toolkit/mods/shell/test_live_behind.c": "402a6ac574aea77ce8a62273d6dd80aec8416526be4f839d1524b6054578d07e",
     "source/xdj-xz-toolkit/mods/shell/test_loop_adjust.c": "0b110abf0f983b404e9e084da305e1576ceb4e8f76eb96c90ebd951b0bdf1109",
     "source/xdj-xz-toolkit/mods/shell/test_mods.c": "acb0e568dd26172cdc6ed4aa44e498985f67a6d5d7718eb497ad86a20017f76f",
@@ -95,28 +101,30 @@
     "source/xdj-xz-toolkit/mods/shell/test_my_settings.c": "85d8de79bf313dddd586349f534738a9d31ff6fb4cbddf861f2ef90c40a98aab",
     "source/xdj-xz-toolkit/mods/shell/test_navigation_focus.c": "1039b75fa020703b38d337a700a490826b7efa3b27e4cae601fdfb4f05db597d",
     "source/xdj-xz-toolkit/mods/shell/test_notice_place.c": "0abeccbc459f5a91f61fee577aceea8bfef98149b62ffe71ce17585da3910dfc",
-    "source/xdj-xz-toolkit/mods/shell/test_panels.c": "989d8a1ff5d7e33fc98d4f27d9ecf67ecb2e7e5ded4911b4359511eb623c059e",
-    "source/xdj-xz-toolkit/mods/shell/test_parity.c": "5b39181805fde9a52a3b8dc666f4ec7f30ee29bb9e5c968300c3d7e07950d2b2",
-    "source/xdj-xz-toolkit/mods/shell/test_play.c": "0dc91a16bd6cdfc8f0f540676cec86c2e59038424272ed045bfa8b8518a8288c",
+    "source/xdj-xz-toolkit/mods/shell/test_panels.c": "3fb072c0c4cdb6898f5c284c8c7b5b67c571be42c08133788ac6bb1dca034e50",
+    "source/xdj-xz-toolkit/mods/shell/test_parity.c": "0136879c702d1f2b97fd9646770376303528abf49d6cfeef696c7e57de4519f7",
+    "source/xdj-xz-toolkit/mods/shell/test_play.c": "34941ff4580f8e062d8326758ab615cc4c0e0b519820aa745e159f327f80ae77",
     "source/xdj-xz-toolkit/mods/shell/test_playback_timeline.c": "6275d199565de146ef33e1f5f2f58e96481ce458030304c3ddc527c53683005b",
     "source/xdj-xz-toolkit/mods/shell/test_preroll.c": "128a13a6dd03c53f47a77b3564d01442102c03ee0db966815902fd39ea023e46",
+    "source/xdj-xz-toolkit/mods/shell/test_rail_first_tap.c": "179ec571ce441366eaa13860790bd23cf75cee9533a6c21ed699851483745023",
     "source/xdj-xz-toolkit/mods/shell/test_ram_card.c": "063480cac063754592858519fcbf16b7cf1428695090c1b208a2e32fe3e94739",
     "source/xdj-xz-toolkit/mods/shell/test_rec_play.c": "cd14081f8c365e9e716370bfea6d879d0da0a22a4cce4d216df60d8a9f82f1db",
     "source/xdj-xz-toolkit/mods/shell/test_search_encoder.c": "13de1cb13fc5fe2cd496ac35195267fb87dcf7d9434bfd806aaa7db59c7f3f53",
     "source/xdj-xz-toolkit/mods/shell/test_settings.c": "8e277224cb3bdbc08bbe1511a63cd9190f3be56222bcac8242280aafd8047f63",
-    "source/xdj-xz-toolkit/mods/shell/test_shell.c": "fcc1ce523c78ad72ebda4bc3b41d533c5d1aecfa0596eb4d451c7f9b6e9c3757",
+    "source/xdj-xz-toolkit/mods/shell/test_shell.c": "4007ba864a5c46c385af75a083722f4442e5ace96be82900603d9deec71799b1",
+    "source/xdj-xz-toolkit/mods/shell/test_shell_phrase.c": "18677f354953e553dfcbc8e6584afb83e7c3c7acef0d3850357b2accfabcb043",
     "source/xdj-xz-toolkit/mods/shell/test_side_mark.c": "bb782ef3791e5e4effe569ad1a1e9e13b8ce9890ca5c15ea41b1fc690d19fabc",
     "source/xdj-xz-toolkit/mods/shell/test_source.c": "32da2667ec403cb37f1906925d400fae8d809370a68b6af436f7c1eae2d775dd",
-    "source/xdj-xz-toolkit/mods/shell/test_stems.c": "e109b821bed8d9d4db19cbad143a084e2f9d5c5c40ce3af6efc3ea5057a6a021",
+    "source/xdj-xz-toolkit/mods/shell/test_stems.c": "e4ce382f3bb55b19d340ca02c92d71c916ccb000c3490da0bc54327d886f9e11",
     "source/xdj-xz-toolkit/mods/shell/test_sync_presentation.c": "8be14459ed5ca0b803e54b5cd960525ad7dc88924196e23226e45411174b3e3b",
     "source/xdj-xz-toolkit/mods/shell/test_tempo_fit.c": "196bb8b063241e89b5b79dad83981be53e9116cf27d2f3b9f273e5b0a3055dd8",
     "source/xdj-xz-toolkit/mods/shell/test_three_band_layers.c": "ff490279af812ff07d775bd4ed63c9a67acd325e989a6b2587bae310a3867cd6",
     "source/xdj-xz-toolkit/mods/shell/test_view_pair.c": "93b6af9067ba0b77f590da551aeb9c5c106723740776a5465d60a4a7379f070c",
-    "source/xdj-xz-toolkit/mods/shell/test_wave_axis.c": "0535c00837e805d305f15c68f7b07710e95660db0c72a93071c2e807f399d8e8",
-    "source/xdj-xz-toolkit/mods/shell/test_wave_beats.c": "a6c5920858dc3b89a9c173bcd59d71200746b7d3884b516d62530f907451bed8",
-    "source/xdj-xz-toolkit/mods/shell/test_wave_beats_axis.c": "23daa6bc8357ae7413458f0f02bde9aa9cee40e576ccdb60beb1ddcbe329698e",
-    "source/xdj-xz-toolkit/mods/shell/test_wave_tempo.c": "f551c86f457c49d242a76cf575b8bf01b87b023780e640f02630a2d39a49752b",
-    "source/xdj-xz-toolkit/mods/shell/test_wave_titles.c": "319eaf813bb80da15b3b444701f3e0778adc91e5c3aecdb1575ed77100e51030",
+    "source/xdj-xz-toolkit/mods/shell/test_wave_axis.c": "4a741b0432627c01540a6b5cf4dd79f6e5cb2c313678c4040f658176536124e3",
+    "source/xdj-xz-toolkit/mods/shell/test_wave_beats.c": "2ebbac1879328534a3f9309571d3aec4a316763132771210fcd963df997d813e",
+    "source/xdj-xz-toolkit/mods/shell/test_wave_beats_axis.c": "29c4d76193c09aaac3f00c2f7238c0ded59f88d0dbb3365edfd449706e39b221",
+    "source/xdj-xz-toolkit/mods/shell/test_wave_tempo.c": "1cf58cbd18b818bc1f2679b51356d73a883dcb94204cbfe46060ac842ffe351c",
+    "source/xdj-xz-toolkit/mods/shell/test_wave_titles.c": "a19578412a4e6e5a90901e6c011a51002225ecb2caaa76061cf94209e7fbdd19",
     "source/xdj-xz-toolkit/mods/shell/utility_sections.h": "14a57cf46bc16b4d3122b3b868891bec3920beb4811d965a2ed88429c2ef0108",
     "source/xdj-xz-toolkit/mods/ui/about_assets.h": "b1796a62b78b9ec701eb459d18af176116624c67502247dd4ea0e0833312ab3c",
     "source/xdj-xz-toolkit/mods/ui/band_colors.h": "c59403473f12e654965dcf1c2fe387bbe8362bf13d73f820ecaa4afab588b61c",
@@ -125,34 +133,34 @@
     "source/xdj-xz-toolkit/mods/ui/cable_anim.c": "428356b572ab1c54dd4f1713702f9ecaab19b8a8b067ba96bb379d777f1b40fc",
     "source/xdj-xz-toolkit/mods/ui/cable_anim.h": "84f4ef24d0a61711676f3f5cb25e19c7d49b8d809f6c0e8b5dc22db35e38c693",
     "source/xdj-xz-toolkit/mods/ui/cable_anim_data.h": "e65913dcc78c96e861557f1559f4dcb67caa7f2b61dab84221b4711383260fe9",
-    "source/xdj-xz-toolkit/mods/ui/classic_column.c": "459d79f0328e58506eaba072dfbafeb19b52f1ce38055bf5503ae3e813316680",
+    "source/xdj-xz-toolkit/mods/ui/classic_column.c": "996f88d0b1ad763a8de3fc53fd0a5c011939c7dff78c8c9e66ce837305c4c504",
     "source/xdj-xz-toolkit/mods/ui/classic_column.h": "20436a60f73cfb8af6ec29e7a6337ee761a839f0bd10ff8b5e60c7160463b71e",
-    "source/xdj-xz-toolkit/mods/ui/classic_mixer.c": "ccdb51b3db9ab97be09d05281a997962c3a6612c527cccccc4997cf7e26752e1",
-    "source/xdj-xz-toolkit/mods/ui/classic_mixer.h": "b10563a0f055fb59e74954c9dc2cd7932674b10352eeb0ef4f0bf411c361deab",
-    "source/xdj-xz-toolkit/mods/ui/classic_mixer_runtime.c": "8988c4108a2dc330c6fe408d2bea205832466cddc96f6865bf2767d87889090a",
-    "source/xdj-xz-toolkit/mods/ui/classic_mixer_runtime.h": "e43b8e26e9c0987a2b0fadb246cd17be5db917a2464cb3aee936b99d22f2e504",
-    "source/xdj-xz-toolkit/mods/ui/deck_caps.c": "f2cbd321007031eeb2316221c6275242b64ad419bbbb1e43e29a72175798afbb",
+    "source/xdj-xz-toolkit/mods/ui/classic_mixer.c": "1bd176b026ba423a6e0833dfd97c5b5d350034f2ad9883c74b87962765ce2217",
+    "source/xdj-xz-toolkit/mods/ui/classic_mixer.h": "686c8654591243e5bfc6d2dd7bdef6ed7a3c0e2f1ff0dbe4ce36b10709f1beb0",
+    "source/xdj-xz-toolkit/mods/ui/classic_mixer_runtime.c": "7432017e9b77f66928c8db302b95a216816bb392c2ef5c75d98a5ab09c0fb745",
+    "source/xdj-xz-toolkit/mods/ui/classic_mixer_runtime.h": "0ae7d2aa38b9a121efae66e9cb1378b8f3f9f82ee73fb803cd7cbd9fec904718",
+    "source/xdj-xz-toolkit/mods/ui/deck_caps.c": "8bbd1da654fb3c16f4a3e144301b1fa1a2afec644bb01c2710a3b2f56a5c4797",
     "source/xdj-xz-toolkit/mods/ui/deck_colour.h": "e335565cfb90058c646aa9a0e509117d5695010376d841b919de84c76cf4df20",
     "source/xdj-xz-toolkit/mods/ui/deck_layout.h": "47a8928a30e8625d698d1d56d42b8a5f5e5a18be86b5d06f9dff9f67f6ede392",
-    "source/xdj-xz-toolkit/mods/ui/deck_view.c": "3c844ca13aff7378987e14400f0190a33737362a7bb5fcd1b5fb2263cf7eeec4",
+    "source/xdj-xz-toolkit/mods/ui/deck_view.c": "50d62c8f8eab550d5cf6bda616f49cbc89487dd14378484de46f36d2fb0bb674",
     "source/xdj-xz-toolkit/mods/ui/deck_view.h": "a33e9a962711e2ae5f6262f0292629e039d62ade5730ccd92dd916fefdb42e4c",
     "source/xdj-xz-toolkit/mods/ui/export_native_palette.c": "f9f3ecaeb29717d889c006c21c7dc76dc71744082d34ac25d3c4f083ab0bbeb1",
-    "source/xdj-xz-toolkit/mods/ui/extra_detail.c": "8bba387e20c596c8fac64f30468bea81680ff224ccf0b30045c08dfa47a0a8a9",
-    "source/xdj-xz-toolkit/mods/ui/extra_detail.h": "331d2d9c90a8100c3fde1f251129ba33d00dd4b76f39c9ea7e4042e0bda15715",
-    "source/xdj-xz-toolkit/mods/ui/extra_lane.c": "16a9b5b31c2aac310798ceff2c66404eb4f1f2255b984fc67ea04faf6607406b",
-    "source/xdj-xz-toolkit/mods/ui/extra_lane.h": "3568a9904116fc59e0437f4422726a33fed0c79e3c31d8ee5415c43f3c29d52c",
+    "source/xdj-xz-toolkit/mods/ui/extra_detail.c": "2fcaa12f10404a728f18533df216bc7a7e4507e66db865f4833ac1c844f9337b",
+    "source/xdj-xz-toolkit/mods/ui/extra_detail.h": "39e1b7747947dd805eb3d2505f5f7a1cb7346943b9be0c8376744e9c4943e202",
+    "source/xdj-xz-toolkit/mods/ui/extra_lane.c": "e44da5b29d0b3d8a2d4f4381a0a86204a629e15d606c37de6fd250c12b3c16b6",
+    "source/xdj-xz-toolkit/mods/ui/extra_lane.h": "c2da2bc2bbe04abdcbefe3a9b502722cc683e908d43bac6281e9d93227108236",
     "source/xdj-xz-toolkit/mods/ui/font_atlas.h": "7ae8675b85482b8290fe5e62b4c44c4e24a58db9ebea7a48846fa82cc06d272f",
     "source/xdj-xz-toolkit/mods/ui/key_frame_cache.h": "d81219c878de381b27db2fd5a63497c73c2249853274488726e40d4c5bc8fbfc",
-    "source/xdj-xz-toolkit/mods/ui/key_strip.c": "6cf1ad06e062f251cf8778768f84da53d6cd018899c72d5e9cccf42c48cec336",
+    "source/xdj-xz-toolkit/mods/ui/key_strip.c": "cc013e6734d0618aa426c400a79242dd14ea061f63535a074df62e9afd0d3352",
     "source/xdj-xz-toolkit/mods/ui/key_strip.h": "1a678c8b1d8a19134df01259c0f97343573a46e0e65524c9f59024d964e516aa",
     "source/xdj-xz-toolkit/mods/ui/l10n.h": "ff011dd8102a21191caf45795755673f8ffc1cc8ebe31f525d6171895cdbbfaf",
-    "source/xdj-xz-toolkit/mods/ui/l10n_data.h": "2417658f9dbf6ccdb5afb076f8f476042fac187391fc3a8e64881dcab218b238",
-    "source/xdj-xz-toolkit/mods/ui/layered_wave.c": "74f8b2ba7382cc2a9b3d503d55ce0ea8aeb90d0871584b1ae726c2efeaddb3d7",
-    "source/xdj-xz-toolkit/mods/ui/layered_wave.h": "9bd54693b7bad8d22439c26aa28c145ebbaefb006fac725dc959e3edbee8b75c",
-    "source/xdj-xz-toolkit/mods/ui/layered_wave_runtime.c": "ef5fb3c639053c97a83372575db07f91a107cc265dd507bf04a4271bbcf40f79",
-    "source/xdj-xz-toolkit/mods/ui/layered_wave_runtime.h": "f883945a5891896f511816a75d0e87c8226675fa12ae0355691bfd1311ec15dd",
-    "source/xdj-xz-toolkit/mods/ui/layered_wave_source.c": "5036ecf9ab5a9d76f5860b6d3c983a1a1d35136dfb47d16f0eb46d48dc8238a2",
-    "source/xdj-xz-toolkit/mods/ui/layered_wave_source.h": "c1b4520c5da95aba3cef9d8ca12c94256d26366a2387bc51cb05f1e6f7fe7ab9",
+    "source/xdj-xz-toolkit/mods/ui/l10n_data.h": "8c8a5220fa99e524028ef53a48f90e0870dcabaa67fcdaf148de2a0e64ce3cab",
+    "source/xdj-xz-toolkit/mods/ui/layered_wave.c": "42446d18c92885e257bd6b3801738813598bac774182ebc60ae2385a9a333531",
+    "source/xdj-xz-toolkit/mods/ui/layered_wave.h": "f3ac38a6fc4f67b8cb3188818aefff8943bd8c39bfed4cb79da7b0f4c7d91d81",
+    "source/xdj-xz-toolkit/mods/ui/layered_wave_runtime.c": "763fb84e111b206eba8b9d16597b1590120f4f5d4032868dd6f66220cd279f7b",
+    "source/xdj-xz-toolkit/mods/ui/layered_wave_runtime.h": "22488e3f66aee1eb740f30fb690081e10728434f71748a24a63c3f9da30db820",
+    "source/xdj-xz-toolkit/mods/ui/layered_wave_source.c": "c8853084dfa8082be6deb428c47da396a6c59e874b1f83dd59fd072a928de5a8",
+    "source/xdj-xz-toolkit/mods/ui/layered_wave_source.h": "0cae838873da9533384feee2f40ff3c8e4bb1c830b980d7c73901a062f5c2214",
     "source/xdj-xz-toolkit/mods/ui/layout_cycle.c": "e0bbb8e2d5de8c88886fcf83f77120d4673deaffa69e193daf19a19fc8d9caeb",
     "source/xdj-xz-toolkit/mods/ui/layout_cycle.h": "93c7451ddda0bd99f1fcd96e87173c13914407d12edb8207163afc2972cee2eb",
     "source/xdj-xz-toolkit/mods/ui/logo_assets.h": "d27df1590c9f78358d95c3339f0c78c2baea4d9d6e1a0b3de9d266454e2791ed",
@@ -171,41 +179,41 @@
     "source/xdj-xz-toolkit/mods/ui/native_glass_theme.h": "0248c439fd1b9b2567d1e98e1ecd670acdc41acd435f170f2eadf7867358b77a",
     "source/xdj-xz-toolkit/mods/ui/native_lcars_assets.h": "1c93235db88516db96dba6004303c95f03960a83dc7cc7c431c654275d5d033e",
     "source/xdj-xz-toolkit/mods/ui/native_lcars_wave.h": "9579fcb453f4cd6040b659158c0a17f8b18dbcd1cf9878e2cec72b43915250d3",
-    "source/xdj-xz-toolkit/mods/ui/native_led.c": "00cc0c1f63cfdb6c5965525dbe543414e7318d21b43286e62c5a1a530c2a8b01",
-    "source/xdj-xz-toolkit/mods/ui/native_led.h": "90cfc5159b157feed19ecbe89acfda7ebb4a4b316d5a157687d8848fbcc41a86",
+    "source/xdj-xz-toolkit/mods/ui/native_led.c": "254f3438dc43713f074507f1e73348cdccefb77ac9bc966729ab614f047806fc",
+    "source/xdj-xz-toolkit/mods/ui/native_led.h": "df6f3e835c0d41a1038979f68d26ec70181022f93583c4f06dfeb356779942ae",
     "source/xdj-xz-toolkit/mods/ui/native_main_theme.h": "be860861f1cf55449c3e74f3cbc83df07357e0046f860dac834c4fccea015438",
     "source/xdj-xz-toolkit/mods/ui/native_palette.h": "f67eb575200c0dddfd3d3347dc0fb130b795e22993ffe0299911bf83a05f28bc",
     "source/xdj-xz-toolkit/mods/ui/native_pixel_glyph.h": "5ca3b9a17b3e16747577f670e8bc787ec1a8827df2511c3ae54d2310bc8fd0e8",
     "source/xdj-xz-toolkit/mods/ui/native_raw_skin.c": "6cd0743beb81bbb965a8c2e4007c96a89cbb84228a50919407fa9c8eae0ec480",
     "source/xdj-xz-toolkit/mods/ui/native_raw_skin.h": "8c0fba4d2dd0a0761314986fcf084dc9472669926b1406cae34417111c35ea93",
     "source/xdj-xz-toolkit/mods/ui/native_retro_theme.h": "b6ba15c3737e2dba3be352b502e3816bc6dd0537820c53f7c7e65e03389a39e3",
-    "source/xdj-xz-toolkit/mods/ui/native_skin_runtime.c": "5258bff2eb177e3c0f31bbc1bf897c5f99fa6c572dab2ab9cc45240803485411",
+    "source/xdj-xz-toolkit/mods/ui/native_skin_runtime.c": "5348f2d6eb55972179e86782bd3b856c8b68a5d29e79d1408443ebd97fdcc380",
     "source/xdj-xz-toolkit/mods/ui/native_skin_runtime.h": "0712259fb410e695ce4b8b53dbc7806692e21fff04523febef696bb165a5f6bc",
     "source/xdj-xz-toolkit/mods/ui/native_text_theme.h": "21f0599097084c0db4db3038ef4950dc82e701b04ec4c68db0f662dd780610f2",
     "source/xdj-xz-toolkit/mods/ui/native_title_theme.h": "6d55fe596fedd03d165a81c856f150b196b562405d6b347452961c9c538dadf4",
     "source/xdj-xz-toolkit/mods/ui/native_touch.c": "fdce1dbc5ba6d7711199d90901b793cdf8bed58a8b793afb326151dc40426f41",
     "source/xdj-xz-toolkit/mods/ui/native_touch.h": "bc61a05eaa0bcba7f7b9886c0f7915eac07d9b21f977a74bba7aa4104d1deb92",
-    "source/xdj-xz-toolkit/mods/ui/native_wave.c": "e5110a51c04cb616d7ca6d61113aaf9214b78d23bf0c06ffb88d884ac7ffa090",
-    "source/xdj-xz-toolkit/mods/ui/native_wave.h": "b7546269b3890555ef900af88b2bd24cd8bbdcdbcaa8d308874759d18692abe3",
-    "source/xdj-xz-toolkit/mods/ui/native_wave_runtime.c": "ff2857d9e189132f15be837eda4fdb704a8593510f73fe6f93e3dab334cf581e",
+    "source/xdj-xz-toolkit/mods/ui/native_wave.c": "7da2e9d123a48f467341082d4f71a9faa3c7dd41e11a8fc1403b828124f6733d",
+    "source/xdj-xz-toolkit/mods/ui/native_wave.h": "e7fc1ea4c23ac68505b06c866b71701d358d6472ee4effe17403503a40acfd5f",
+    "source/xdj-xz-toolkit/mods/ui/native_wave_runtime.c": "ed93e81f9a923c0623751d78e8e61f3bc6347b7abd9bdf2223a00956368dae73",
     "source/xdj-xz-toolkit/mods/ui/native_wave_runtime.h": "4c93b7e8c251ae3ecb5e316be8581658b66903a678627863431ca553a462ef78",
     "source/xdj-xz-toolkit/mods/ui/native_wave_style.h": "dab0b92c98c6f0349d519a9cf080b1063262e135f0288a5ccfc53337b317fd88",
     "source/xdj-xz-toolkit/mods/ui/native_window_keys.c": "6512d7f384f98c66358123778af49acb57aaa059c086c8620d6b2df7b39155cb",
     "source/xdj-xz-toolkit/mods/ui/native_window_keys.h": "4cce29fc178010b0fe103eae1b12c6bdfd4b7559ea50e0cbe033211ca2ce6c0e",
     "source/xdj-xz-toolkit/mods/ui/notice_policy.h": "e01a91820e9cd832b8fcec4236ca9d3136185055109785e0be97f7c2811f596f",
     "source/xdj-xz-toolkit/mods/ui/picture_data.h": "dc4e7cbeb5ceef78e5a93b0b88e9d44ed4be3e1bd98ba14b87badf338fa51358",
-    "source/xdj-xz-toolkit/mods/ui/pictures.c": "11f830c6e1991ca1167a5b3471b8ee608fc466f48349b6e33ee99c4caf61d0e2",
+    "source/xdj-xz-toolkit/mods/ui/pictures.c": "e6c6f7354c37fd2869f483c5436feb533c94984a67e218e620586ee99aa9b345",
     "source/xdj-xz-toolkit/mods/ui/pictures.h": "866ca0987c9b1f61697ad3e083cb08892170ade687d042a4c911c08604018107",
     "source/xdj-xz-toolkit/mods/ui/pixel_font.h": "3e4a1733242648e3d9c8f853fcc6f49b74cc3ae32b8ab0d6baf8352c545c40b6",
     "source/xdj-xz-toolkit/mods/ui/play_key.h": "2926ba1876d4f0693139973f74a7a61bbaeca4d6ca5f73bed9d2b8f66900e2a7",
     "source/xdj-xz-toolkit/mods/ui/play_key_classic.h": "a40c192178e74e195d73acc91105163eb52354809fe8e719ba18db4e5cc1c27a",
-    "source/xdj-xz-toolkit/mods/ui/play_notice.h": "8c206767a3c911cd1332eb9348ea5a976bfc218be62ca1ba073fe7b7872bdb4e",
+    "source/xdj-xz-toolkit/mods/ui/play_notice.h": "3c1782a75fd3ff20028b597d9505c94e2ca7b0c6d60b5a0ae299484e0c515030",
     "source/xdj-xz-toolkit/mods/ui/preview.c": "4a373e9ad5536226f66b98d3cf57be8ef92fa774a92eee9221f7040ac9f31067",
-    "source/xdj-xz-toolkit/mods/ui/preview_classic_mixer.c": "633a2eb80e0819157d7c0e0804612bce3e62a4fbe67c6d416e05e903e7a4e977",
+    "source/xdj-xz-toolkit/mods/ui/preview_classic_mixer.c": "33d2efa67a099a2fba5eafce2a0bc33fb24b3fc457edaae06c13dc75e52b38f8",
     "source/xdj-xz-toolkit/mods/ui/preview_four_deck.c": "1abaafa070837114df9ab0f6d15e553e0efd3a14890a8fcc202919d23bf69b9b",
     "source/xdj-xz-toolkit/mods/ui/preview_layered_wave.c": "71add4143e14adf0055c9176e6363de35ede960c9730ba9a1542a51018df49df",
     "source/xdj-xz-toolkit/mods/ui/preview_live_stems.c": "5f0b56992b79b87f377c8f9a64177e4524e6afc379a3390c67ff7fcb5b94c569",
-    "source/xdj-xz-toolkit/mods/ui/preview_live_wave_classic.c": "5207777050de31467c7c833ad916e1198d43c9053b4f048962efef45c8544ce8",
+    "source/xdj-xz-toolkit/mods/ui/preview_live_wave_classic.c": "6e2270ea242128d5d1e7783f8096d9cdcbd9967620045fa15e7ec78f04f71d64",
     "source/xdj-xz-toolkit/mods/ui/preview_play_key_r1.c": "47d3a2dd5decf84024ae50f8b08922ea046ab3539d580caf5d49a9e86e741603",
     "source/xdj-xz-toolkit/mods/ui/preview_rec.c": "e1d9bbf08d9e9f2ebd8a15b83ceff189bc05d49bd8cdae31ea26562a8da35719",
     "source/xdj-xz-toolkit/mods/ui/probe_layered_wave.c": "5e70edd0b8cd7f2f07d6b7d6412bd5672bdf2c06ffe9380833fbeedae7e4c2ec",
@@ -227,7 +235,7 @@
     "source/xdj-xz-toolkit/mods/ui/stem_colors.h": "797776fb8ed24d38f89cfdbe7825021870deb298125c54097f3d43413ec420d5",
     "source/xdj-xz-toolkit/mods/ui/stem_pads.c": "fab3b47227ab52fc881c60e8b0b0e9e8161aeb6c29ecb8610738bcc4f1a77349",
     "source/xdj-xz-toolkit/mods/ui/stem_pads.h": "4de4a745303679e2ed7ce2588b01d7995651a2adf9c71512dc6009078b15792d",
-    "source/xdj-xz-toolkit/mods/ui/stem_rows.c": "266f75714e8b94d467d8c8935dd1c9b690f1be3e4c7cd5aeb91c822ed21efab8",
+    "source/xdj-xz-toolkit/mods/ui/stem_rows.c": "d05ed97ab93e9c815b5fe6a8cf3482a1af5422dcb251ef2e0906d27f50a06970",
     "source/xdj-xz-toolkit/mods/ui/tempo_text.h": "d3dc6bae2762aa74c0d1f602ad84923ace28002d25f5cf8a0dcc8b8de0fa7adf",
     "source/xdj-xz-toolkit/mods/ui/test_about_runtime.c": "41f5d57f4ec8d07d11aaef1068590a14ec2c90b7fc0995a82f379855a3309a5e",
     "source/xdj-xz-toolkit/mods/ui/test_async_notice_runtime.c": "b8dd4bd06d53df707469a0706a588351970e079d476aff3f52851c54ad60bbb0",
@@ -236,17 +244,23 @@
     "source/xdj-xz-toolkit/mods/ui/test_cable_anim.c": "65347949b3a69cb2ac8ba8f9c6ab16d8bd122da2f03010aa0963dd3507a8c726",
     "source/xdj-xz-toolkit/mods/ui/test_calm_cards.c": "3c6aae0af85673d1b7a684545434ffe5e464d38639ec30b74eddaf17dfd06080",
     "source/xdj-xz-toolkit/mods/ui/test_classic_column.c": "d75ee24cfd3f494dc55e64bf30d2e2190aecad162f3a29b34ef2f439b434036b",
-    "source/xdj-xz-toolkit/mods/ui/test_classic_mixer.c": "d838cb03ddee26cf52e60d65376a120669316cd6d57ce12d7a88c862cd3e164d",
-    "source/xdj-xz-toolkit/mods/ui/test_classic_mixer_runtime.c": "5f8b2551e3eff1472bd84ed8d2bd56ea97f267d5e061d505a5e6f97d7d4e6a6c",
+    "source/xdj-xz-toolkit/mods/ui/test_classic_master_age.c": "c6f7e6f77165aef08c0cc03659376646928fc63d13a35d2cefc1dfdb5f88c61f",
+    "source/xdj-xz-toolkit/mods/ui/test_classic_mixer.c": "18efbfeab315c65d224ee3502e4d7b16edca16873bfbf303d70cb110f1e3efe6",
+    "source/xdj-xz-toolkit/mods/ui/test_classic_mixer_runtime.c": "5b0a08a7c6d12181a9b1e555b4b3eebd6f74c2d63a7068dd8846aa3d3650e279",
     "source/xdj-xz-toolkit/mods/ui/test_classic_mixer_touch.h": "48db6f1db28ecfc51fb2fdc7bba791b2dee5d89e0bd685343e1d7b5d40baf748",
+    "source/xdj-xz-toolkit/mods/ui/test_classic_observe.c": "1e6b1854dccdd9c51e8a70b82ff63f336077201521d9dc866ca2c6e26c4e0054",
+    "source/xdj-xz-toolkit/mods/ui/test_classic_refresh.c": "218de975cb0b6ac122a297533929d3e1ca6ff1d5a8c65f2d57898222d2a17191",
+    "source/xdj-xz-toolkit/mods/ui/test_classic_wave_align.c": "a9a205f6e7aca38c176e17d445926e8a82f2d08d7f4f071b3c08206c90118232",
     "source/xdj-xz-toolkit/mods/ui/test_content_ownership.c": "9bfa01fe5b8c6e5f5d4e6db06696ca92e24247e6efe875cb05c5a84736cc9738",
-    "source/xdj-xz-toolkit/mods/ui/test_deck_caps.c": "5eec25df21f2e03b76a15312af9cc00e7c425745c94c140f220855151393d1ee",
+    "source/xdj-xz-toolkit/mods/ui/test_deck_caps.c": "3183ebb7720db082e5b6c5dc5c8059aa5fc085d0a2af543504e134b5d3964162",
     "source/xdj-xz-toolkit/mods/ui/test_deck_view.c": "a98a1aa67a48fd93d8b3998f3676fa56e1f84e666f37ae76b02d27c7099df9d6",
     "source/xdj-xz-toolkit/mods/ui/test_deck_view_runtime.h": "d2444dd18bf1661db7d8abdd5df35f0aeaf0d9e31a871148736da2e22e022146",
     "source/xdj-xz-toolkit/mods/ui/test_deck_view_settings_runtime.h": "1b312a0909cb51c72e52cf7b0f2818f7bf18a0c3b3f11552e1bc3e48602243ba",
     "source/xdj-xz-toolkit/mods/ui/test_encoder_parity.c": "fdf1b6b4382fc2858b6e793d44e461436420818965a638c7fda930bad98bbd96",
     "source/xdj-xz-toolkit/mods/ui/test_extra_detail.c": "cd71a8285d0b2aa33336470d407eee295e4e9a71a435139edd982801f0fa8fd6",
-    "source/xdj-xz-toolkit/mods/ui/test_extra_lane.c": "5c34636778b200b15e0e2827e553c21c2ff9c79f11f38b206fb6daf6773df773",
+    "source/xdj-xz-toolkit/mods/ui/test_extra_lane.c": "b33af1a9f6af08dcd7768b5a92bbf5ccbecb5abe3b53a9e0c34c1c9101060653",
+    "source/xdj-xz-toolkit/mods/ui/test_extra_lane_steps.c": "2f2478020155ae1c45fd28faba5791bc8b82e28d3aeae8b078b644c4d32dfbf4",
+    "source/xdj-xz-toolkit/mods/ui/test_extra_stem_controls.c": "7e108e327badf5e92fbc04d9ee766a947fa6edbd4e7499bd05e4af3dfd950906",
     "source/xdj-xz-toolkit/mods/ui/test_font.c": "73c56a80e8e55922423336fadf4072ab0034e7d473f39bd5917487703a51b446",
     "source/xdj-xz-toolkit/mods/ui/test_four_detail_runtime.h": "efc9c1905a0dd8f5b057eda449d6f5bc775f53140ba4b1ed7f2769b79b1529b9",
     "source/xdj-xz-toolkit/mods/ui/test_four_layout.c": "b61487152f104bdd806f0735d0af5cd59035dc0d75ff0af9549434a0432dccf8",
@@ -254,10 +268,10 @@
     "source/xdj-xz-toolkit/mods/ui/test_four_preference.c": "422715249c1e334918088b0dae756a539b60a4dac2b2dccb8878b9a1848a7071",
     "source/xdj-xz-toolkit/mods/ui/test_four_stems.c": "6b4db0b5d5ac0235f705974ad16c2fe93c5c7197cf41429cc6bc0e2be5c580a4",
     "source/xdj-xz-toolkit/mods/ui/test_general_menu.c": "01198d631f6ae8401d23eb84a416b4accebd55ce6e4ff100241e8929dafac7b0",
-    "source/xdj-xz-toolkit/mods/ui/test_global_jog_entry.c": "09d475517eee7f908fcf7bc9236376b9eb8a11fc80e0695185038fcf045c5c40",
+    "source/xdj-xz-toolkit/mods/ui/test_global_jog_entry.c": "6f9ab7be83ea52b3720254af3a022faae772c846c90752a24b4684d0805e9bcf",
     "source/xdj-xz-toolkit/mods/ui/test_help_parity.c": "7ac4d1aae4d4a5627d1e72080b19322ef22ab8ccdf102e5f586acb2a4a902665",
     "source/xdj-xz-toolkit/mods/ui/test_inline_stems.c": "5e9188a417cc8c757038922d440936fd27b091076fa349358ba831af8c9a761a",
-    "source/xdj-xz-toolkit/mods/ui/test_input_regression.c": "09e27ce1a66ee3b95ebbb250534d248f674906d4932507f18831a4db8cb80540",
+    "source/xdj-xz-toolkit/mods/ui/test_input_regression.c": "7184920df944d055095e3a13018c9591c177295dc94a547abaf417c0e7fe5aaa",
     "source/xdj-xz-toolkit/mods/ui/test_interface_stability.c": "8215ce02a964c6df1fd62955519e94fd21083f1b154a107584e63bbf30b217e1",
     "source/xdj-xz-toolkit/mods/ui/test_interface_window.c": "bee88db7ceaf3daee87b6e8d74ba71abf3d7939db50912b74607fc57ac3db77f",
     "source/xdj-xz-toolkit/mods/ui/test_key_feedback_ui.c": "17fac77119bef1350893eac8b66c24f6433f411561d4b4f1357a054b7df37e1b",
@@ -265,32 +279,37 @@
     "source/xdj-xz-toolkit/mods/ui/test_key_publication_r4.h": "b6a210737cc31d455d86c6d47950b5b2fe50c948d498e96d6401cac2d418fd3e",
     "source/xdj-xz-toolkit/mods/ui/test_key_review_r5.c": "222e52a7919eae0f14fd0a5c78f5500636cfca2e51d435fcdd2c5fbd2db6ec6e",
     "source/xdj-xz-toolkit/mods/ui/test_key_strip.c": "99df46a700afb2ec330cac4f00f773cc94cffd772e7bc64f48b8c03a9abbf0f4",
-    "source/xdj-xz-toolkit/mods/ui/test_layered_wave.c": "af7fb2e073a471577ac30bed81b2ab2a5218b4d2e36b23270d5a12e46420b45e",
+    "source/xdj-xz-toolkit/mods/ui/test_layered_column.c": "e317da7de0cf4357edd0d83586cf2558450a9b9c1adb0985861ca11497197a24",
+    "source/xdj-xz-toolkit/mods/ui/test_layered_columns.c": "28500127ee4673090e387b21212ce169c74c778aca45380dfa1bedc25bba8695",
+    "source/xdj-xz-toolkit/mods/ui/test_layered_overview.c": "8514fb194f4127cca39b63932ca825010305041ec9869c86c8e1176fc43e7f4d",
+    "source/xdj-xz-toolkit/mods/ui/test_layered_wave.c": "c234369bc69b59c520fe2fb2db9f6bb794e9a3e1792d3d179d59f03afd45008f",
     "source/xdj-xz-toolkit/mods/ui/test_layout_cycle.c": "d397a82e412348cd82a67cb89325b40599b884ffb939ac757229d1b4c9ae6798",
     "source/xdj-xz-toolkit/mods/ui/test_layout_runtime.c": "08e88d51c1668e46b5d8d46eefea38f85efe761de8d42d44ecfc2c5a120b5f37",
     "source/xdj-xz-toolkit/mods/ui/test_link_churn.c": "6dd4a9d424b3c1d7f7a9c38583f4fbb9d988e926fa73799f07ea3639aa5959a3",
     "source/xdj-xz-toolkit/mods/ui/test_logo.c": "c6ec0faf2517d60f3aefcb96b2cf23718ef3cf02de5526c2e030ce4c5273c8f2",
     "source/xdj-xz-toolkit/mods/ui/test_menu_history.c": "da56af71d331c7c6403ac254a6254c63cded38728aff31edd9b5c19b9c35ee4c",
-    "source/xdj-xz-toolkit/mods/ui/test_menu_runtime.c": "d6e5c63daa38f6f93f094fa0b8cdc8c7be96823d02f56486043e6be2869b7b86",
+    "source/xdj-xz-toolkit/mods/ui/test_menu_runtime.c": "2aca4b39332214cb93e5339937136d665d0a73ffcbaf84283c2565cf64876388",
     "source/xdj-xz-toolkit/mods/ui/test_metrics.c": "9838ef40204e52fa0573dee5e646ccc500057b05933a67ca2f1ac55aeca0fdbd",
     "source/xdj-xz-toolkit/mods/ui/test_native_asset_theme.c": "59fa0c9ce15900cb57c27d6d8ac6c134a405d5d683d4d668992d6c598d0227ab",
     "source/xdj-xz-toolkit/mods/ui/test_native_asset_view.c": "fa46070f615dcd7ca08fbd748c5d2cde82ce91c52b17d636ff68da5e1309080d",
     "source/xdj-xz-toolkit/mods/ui/test_native_flagship_assets.c": "95a240ed376d863dc8b4039e82f2e584956d67116f081b06f64158f1150e8ebd",
     "source/xdj-xz-toolkit/mods/ui/test_native_glass_theme.c": "8a15a37c13a737d878aa22a6679836ed76df4c3aebf21b6c3b74680ec7ba94f2",
     "source/xdj-xz-toolkit/mods/ui/test_native_lcars_assets.c": "b332ad93f8d266a0fce0074896466a43e03e59367271c90751eac5358832f7bf",
-    "source/xdj-xz-toolkit/mods/ui/test_native_led.c": "e828a610399f273b96bc811baf69ef5303196d0670eead5c8785d539656698d5",
+    "source/xdj-xz-toolkit/mods/ui/test_native_led.c": "64f69dd8050c5950e41f50bb7c063a63ee2c94bbcdce1f1b36a19b8ab880f810",
     "source/xdj-xz-toolkit/mods/ui/test_native_main_theme.c": "247e54558621e935c3febd38b07845697c5521f10ef5e9ea7047ef303decbe27",
     "source/xdj-xz-toolkit/mods/ui/test_native_palette.c": "5011caa82192c5f1489230e3c4d84a34a3db2adc452f7d500ce69c2728662f3b",
     "source/xdj-xz-toolkit/mods/ui/test_native_pixel_glyph.c": "3aa030d43dcaba4d05a1dac8165797f77f4324df3e544bc771d9e36f5a6a7dc2",
     "source/xdj-xz-toolkit/mods/ui/test_native_raw_skin.c": "c838d69d0e4921644e90637fe7e6d7deeab36dd08591ab5be1fe2753f8f19c11",
     "source/xdj-xz-toolkit/mods/ui/test_native_retro_theme.c": "f341fe996829fb27b7019db7d6b6abf0ce0882221886c268a8660e931f462de5",
-    "source/xdj-xz-toolkit/mods/ui/test_native_skin_runtime.c": "17421e098a76d475ca96ac540b04ccf70951f4e4083e0d08864817a48d2f812d",
+    "source/xdj-xz-toolkit/mods/ui/test_native_skin_lazy.c": "c2225ca19f6f4c5420d6de4d4929a24f1c8dfd371fdb044790669f985294ab8e",
+    "source/xdj-xz-toolkit/mods/ui/test_native_skin_runtime.c": "7d9fe5680f55f56c169785749a36545aae36dc992e80e6f753d1f242c9e92b5c",
     "source/xdj-xz-toolkit/mods/ui/test_native_text_theme.c": "109081f80fb87219b877827b64f338a65a266a869e091430bf2f9c566497d8d0",
     "source/xdj-xz-toolkit/mods/ui/test_native_title_contrast.c": "e8d6d7c091bab5c3319b24ec762d87e203f8336bfc49ca32978ed0984d55c854",
     "source/xdj-xz-toolkit/mods/ui/test_native_title_theme.c": "e6964b8a85c33dd42f35d8236b6bbbe592c2bcf8258acd846faa0b9822a74d1a",
     "source/xdj-xz-toolkit/mods/ui/test_native_touch.c": "6d55be05518a122e526840472fa3ad3ce9d9c6ac739283af8b772d0eeeef92fb",
     "source/xdj-xz-toolkit/mods/ui/test_native_wave.c": "44764965aae56a7c8b31323d5863161be53facdf5c80ba4b9d7eaacc0380024f",
     "source/xdj-xz-toolkit/mods/ui/test_native_wave_four.c": "90654ba52fdc525b04ac779944370392effbbb17b1afc30cb7e8a4b4a8c1e07c",
+    "source/xdj-xz-toolkit/mods/ui/test_native_wave_inplace.c": "fa89f7165e47405245de71c27c2f289450844fb6b477bf910377b52a007da356",
     "source/xdj-xz-toolkit/mods/ui/test_native_wave_material.c": "5df1899dd2c04e9ca54fecf4b577a64363d4baf25b40e9d29edbba52366c67a1",
     "source/xdj-xz-toolkit/mods/ui/test_native_wave_skin.c": "19060d2003033dd0c77b5d3cad2b3e96d9d94a48b2850f52cfd9d3de78f1ce75",
     "source/xdj-xz-toolkit/mods/ui/test_native_wave_style.c": "5f92e442520c9f9cfbc9b2527d588c5a3c1a6501846016c2a280b2d71db6a31d",
@@ -298,24 +317,24 @@
     "source/xdj-xz-toolkit/mods/ui/test_network_runtime.c": "5a2896af3dd44ec3bf97fbdd49aff0c66e6a8f056076f7653b2a42c872549c8d",
     "source/xdj-xz-toolkit/mods/ui/test_network_ui.c": "7d10e465e121e3fcfd404cf8e05141c71f84b605fe1d70f3aaf4b7934156e4ff",
     "source/xdj-xz-toolkit/mods/ui/test_notice_badge.c": "9f85bed4a5b19f49193fd48f6d9d0cba9fc758cc6e30a3ed3122d3ba24683c43",
-    "source/xdj-xz-toolkit/mods/ui/test_notice_place.c": "96b4fd35a86977e9b6205ab951d07965228cf6ea20d3ba3070301deb7e9f42c4",
+    "source/xdj-xz-toolkit/mods/ui/test_notice_place.c": "7376831e73bc5b0facda31cfa9d906495578ba0684d10d1ef7cea58a78f69478",
     "source/xdj-xz-toolkit/mods/ui/test_owner_refresh.c": "d0a4a4ffde28f118cfc29d0f1998090dece00f18d3a0f632711dc012cdc7b07a",
     "source/xdj-xz-toolkit/mods/ui/test_pad_order.c": "be56b16890986b00830792d66e155fa63d53cb053dfdde3074055cdc7bb7d80b",
     "source/xdj-xz-toolkit/mods/ui/test_pc_runtime_controls.h": "3150fb48dde90ee13ff7b6a8bcdb45dd60d166cb3dd09bbf74951f7cccc47d04",
     "source/xdj-xz-toolkit/mods/ui/test_pc_runtime_refresh.h": "b3f9f5a3447a8f69251fb180122d55ea6f64219fae83859039e571f840053c64",
     "source/xdj-xz-toolkit/mods/ui/test_pc_runtime_stubs.h": "9bd16fa444b8513ae45ee37818f834326ad0010c1602db21ba43c90a357aa970",
-    "source/xdj-xz-toolkit/mods/ui/test_pc_wave_runtime.c": "dd5c4077b51f9d9ee5b7cd088e011436c1f292ad31c63ce9ecb28eb383bbaffc",
+    "source/xdj-xz-toolkit/mods/ui/test_pc_wave_runtime.c": "572389a48a258799855ac590d4b82f9f88c9ed089c95ca4e40a80f0c79258583",
     "source/xdj-xz-toolkit/mods/ui/test_pixel_font.c": "80aa13750dd59a23d3e3f00e53d65a6f2299b3c3a60db682ba3c350e32662a2a",
     "source/xdj-xz-toolkit/mods/ui/test_play_key_classic_r2.c": "4bcce8d8c38d40843f7c45084ab7a4d122a51a18a6f4ae578ea640e81120f5e4",
     "source/xdj-xz-toolkit/mods/ui/test_play_key_r1.c": "be8fc67f5bd577cc59f43c0676ea628f65f7ded113e1973debf5b7a4cdea6a1d",
     "source/xdj-xz-toolkit/mods/ui/test_play_key_runtime_r1.c": "3dda3c34f63a1b56ed52d3cf87df7d285f9f47ca039d7f1e7b75f5021deaebb1",
-    "source/xdj-xz-toolkit/mods/ui/test_push_entry_runtime.c": "2ab09b48c5bd257233d72f7394091fe1f32df50ac9428c7a80804a558385d34c",
+    "source/xdj-xz-toolkit/mods/ui/test_push_entry_runtime.c": "2b95333062e574a177c7d11618a71ae2686c2705084936e74e761c3b710c30dd",
     "source/xdj-xz-toolkit/mods/ui/test_ram_runtime.c": "a015c6dd9822f6271e5dab297855f549c475f31ffc45c71b9f5f70aea6ba2b75",
     "source/xdj-xz-toolkit/mods/ui/test_rec_mark.c": "e147efee0c91a2b7c3c5fba3457107fa61ab02306eaf2e02e7b27d332cd6c524",
-    "source/xdj-xz-toolkit/mods/ui/test_rekordbox_runtime.h": "a1f593831b8f7a0270f0bfedbfae766aa125cdb9afcf06bf35aeb0271cea4122",
+    "source/xdj-xz-toolkit/mods/ui/test_rekordbox_runtime.h": "97b311140038199716579c77bd5492fe9103b518a4abd605d540de751294b6f6",
     "source/xdj-xz-toolkit/mods/ui/test_rhythm_lab_stubs.h": "8fc8606515e311a1c6ccf8307305fa271e47fa9f5d1fc2f9df3128f72f2117da",
     "source/xdj-xz-toolkit/mods/ui/test_route_card.c": "b1b28b98519ffa4c576921ee1e4fb4f9430c447825187d86eb05a98e76cf1eea",
-    "source/xdj-xz-toolkit/mods/ui/test_runtime_controls.c": "6c93f565dc1260a518c048a05bba315aecd6e0553b3de8f39dfa3a53c39f10e3",
+    "source/xdj-xz-toolkit/mods/ui/test_runtime_controls.c": "6df5c3e5f997c2356bd477fa0ef2ae783c716cd0da23de22cd9cb52f44a65bd0",
     "source/xdj-xz-toolkit/mods/ui/test_runtime_controls_entry.c": "c15cb0cc88ce031faf1ab3ab2ea9e410170ac05f24b368d57ff95e148745b2f1",
     "source/xdj-xz-toolkit/mods/ui/test_sdk_ui.c": "4bb09c8a795f12424c125992da9af249f26eb75c861704230474cf7322d5b0a8",
     "source/xdj-xz-toolkit/mods/ui/test_sdk_ui_runtime.c": "be4e9d1dafa92a4666efc6672f5e5e38f32c847df94044e986730487056987b4",
@@ -326,51 +345,51 @@
     "source/xdj-xz-toolkit/mods/ui/test_stem_layouts.c": "342e5df9d1f66b2900817971cdd7e8d832f68ab0d8895252ab8c0cd21abcafaa",
     "source/xdj-xz-toolkit/mods/ui/test_stem_order.c": "a1646d0e84dcdb1177f4fef521819a14c67593c6f3930a7f482fb6b1ef2b811e",
     "source/xdj-xz-toolkit/mods/ui/test_stem_pads.c": "d808039b0afdbd1d2647c7c07be0b41494bfe3c3dd13bf075628e3e8c057b1f6",
-    "source/xdj-xz-toolkit/mods/ui/test_stock_dialog_runtime.c": "f37f3ac58f39a13854dff3d6f3378bcfae16a0294c40bb0156db2f390a402bf8",
-    "source/xdj-xz-toolkit/mods/ui/test_stock_dialog_wave.c": "9e001bdcf8b44ab32236e5c34b27b1acd23c901aba3e080a7864e7d81bbe6f6b",
+    "source/xdj-xz-toolkit/mods/ui/test_stock_dialog_runtime.c": "26668010d856dc7ab7070d96b6166ac3c86f420053a018bc32782306060835b5",
+    "source/xdj-xz-toolkit/mods/ui/test_stock_dialog_wave.c": "4ea308d1a79cde4c8f823ff7d663789a3ef4fd83c7bc6ea6f630fde559efceeb",
     "source/xdj-xz-toolkit/mods/ui/test_support_ui.c": "adf5b1911d903cf4729cc0087ea5f5471db337a86f88670ba09a581a88cf8668",
     "source/xdj-xz-toolkit/mods/ui/test_takeover_pref.c": "fa7508ae15a79e740025672c8892c6c55c388ba5d0d838d627adc8a47ee1a6bc",
     "source/xdj-xz-toolkit/mods/ui/test_themes.c": "9e55d154b63a5fd09f22d72db4182baa7fe0d2b9560125a7d93a14c3aa6dc333",
     "source/xdj-xz-toolkit/mods/ui/test_top_bar.c": "afcc83ed0851fc5309d491b3334e092c6ef2ac45fe9491be59a13e6d67917714",
-    "source/xdj-xz-toolkit/mods/ui/test_two_pair_runtime.c": "23e76d893c4af6c91cff2b5fc6ebd731d915a7f557dd7a9211e2915b4759446e",
-    "source/xdj-xz-toolkit/mods/ui/test_two_pair_touch_runtime.h": "8b980196d655801818917742af2cc2455b2c1217cfeb401a9fe0d80b1691e465",
-    "source/xdj-xz-toolkit/mods/ui/test_ui.c": "c425d8a4ad2e2543f71c385dca9bacd156aa79d1ec517a8cc342fabd86d0414d",
-    "source/xdj-xz-toolkit/mods/ui/test_ui_draw.c": "6c6255e984b3889807a4eda0ee683a6292e0b741d1d675902e0e539d2657e279",
+    "source/xdj-xz-toolkit/mods/ui/test_two_pair_runtime.c": "b01dcdea0fd988e977c98cf89df22581cf5c5825a4e9b98b4558127b286d7796",
+    "source/xdj-xz-toolkit/mods/ui/test_two_pair_touch_runtime.h": "2397c01347ffc61a0274c020f6ef5b5c6506ef17558e9a7d6a74eb2f8c8153dd",
+    "source/xdj-xz-toolkit/mods/ui/test_ui.c": "c4fc18e13a9f68496e67dc4f8aa4e87026d91494f860a3a014bd5c6c87a013e3",
+    "source/xdj-xz-toolkit/mods/ui/test_ui_draw.c": "468f227b643471df2852a1b6702f78afad2546cb09be82a328340f69f50fa759",
     "source/xdj-xz-toolkit/mods/ui/test_ui_startup_bounds_r2.c": "e6c40692ead40b8dfcbb2587b1a60a40f8a044275e76e7b3fda8cc1a30915893",
     "source/xdj-xz-toolkit/mods/ui/test_usb_stem_reason_runtime.h": "6a21cc0e37f0d49cc4d852280d11dbc675eee19d29f5f5c23181de18a7f108ce",
     "source/xdj-xz-toolkit/mods/ui/test_wave_rider_stubs.h": "482a044a188a78c4359d24801c05627caa2c067529ccb62fcf79ef5c7f3215b9",
-    "source/xdj-xz-toolkit/mods/ui/test_wave_viewport.c": "e84d4d0da8abd609a3680c1e092d16f911624fad58b87f7915f02bec0ada2905",
+    "source/xdj-xz-toolkit/mods/ui/test_wave_viewport.c": "5d27a781c2f541dc1646383645d0e891512a87823eb84d2edd08df30adc16896",
     "source/xdj-xz-toolkit/mods/ui/theme_analog.h": "19e86d9d203dc43bd1caff6793f6a17beabc468eb9fa1cb807572ea4fcfc8ad8",
-    "source/xdj-xz-toolkit/mods/ui/theme_draw.h": "66534d646063a7d8098cd709f1a39121ff76dfcc78aa8c1ae2acd975dd4cb622",
+    "source/xdj-xz-toolkit/mods/ui/theme_draw.h": "5e53b71e9b8ccfb159a9dd546b5a19d448a01b4b062dd9aab9896dc6f14647d4",
     "source/xdj-xz-toolkit/mods/ui/theme_flagship.h": "29a1ac974588d12816207f0c7b457e58339c9fc1c748ace781b58e7d38537536",
     "source/xdj-xz-toolkit/mods/ui/theme_lcars.h": "20f7614e6bae1012ac77c93f266d96151ae41133c5906f05c0abb8206d8ce195",
     "source/xdj-xz-toolkit/mods/ui/theme_matrix.h": "1eb570f4549ac57f3c5353b3d8c2f4ff3bc5b339b04308f260095a448983ca51",
     "source/xdj-xz-toolkit/mods/ui/themes.h": "4b6eb6a84a3ecce52f6a6126b4d0c301ec6294788069c3ced3e745f6f82bc08c",
     "source/xdj-xz-toolkit/mods/ui/top_bar.h": "ba7507c10b36f48377697bc3344baf1f6fddf3c352c46c0bd96d9fb2ca078ad2",
     "source/xdj-xz-toolkit/mods/ui/transient_notice.h": "f61cbf18a8a398a019ba38d6e8fa2d7e3b0f4e5405f5be8a6d1fc3148983ac1b",
-    "source/xdj-xz-toolkit/mods/ui/ui.c": "d2adb660d7f45d325c102050150dac5fa2d7cb41160e604baaad0b0ad9bb22d5",
+    "source/xdj-xz-toolkit/mods/ui/ui.c": "5898f55e6f5cbd448615f70f045a67c064e385494be6b401ee6243e5aea90aec",
     "source/xdj-xz-toolkit/mods/ui/ui.h": "e303868476730bfd8736a15a379df05a88ea2ad4b5cdfe57a67041c0d828ca72",
     "source/xdj-xz-toolkit/mods/ui/ui_about.c": "880d9d6430d498524cda35f0f1865e433fb94cc9ee3b3552500169d3e1d5ee67",
     "source/xdj-xz-toolkit/mods/ui/ui_about.h": "990ad3fba51f43075849962307f73224986c46935fcef9434066d838a8f3a823",
     "source/xdj-xz-toolkit/mods/ui/ui_chrome.c": "d482d5c54ab723b98b46b913b1bf0c4b8f0d8c6a01f5e87f871a91cb172fde04",
-    "source/xdj-xz-toolkit/mods/ui/ui_draw.c": "3c567efc4c661e9a6eab715d4e269e24fb90d4039ebabeb0741d14da597c48b1",
-    "source/xdj-xz-toolkit/mods/ui/ui_focus.c": "66e647190fe426171a38e8c8ddc4fb46721e3cdff2cf5b08d7e9948f0bd9e6d8",
+    "source/xdj-xz-toolkit/mods/ui/ui_draw.c": "8e1d56df45be6cae398a9d1054dca6226d562d7022a630460b3548363755c9c2",
+    "source/xdj-xz-toolkit/mods/ui/ui_focus.c": "7e285be981d966667142b77463cab2fb37db0e675f4f199ce6d6fd87fefe33a0",
     "source/xdj-xz-toolkit/mods/ui/ui_layout.c": "03fada47d11f3de6e5e44c154b06a67541779b161b77f530bdb39c84d2904ff8",
     "source/xdj-xz-toolkit/mods/ui/ui_network.c": "61b8206042120550f64fe791a228e42c1ccef0b12de12d249a3938a793e15245",
     "source/xdj-xz-toolkit/mods/ui/ui_network.h": "cf3d86d57b996250893004db7ccffa4a6a743d1ebe6086a3770bc9cda89bfc83",
     "source/xdj-xz-toolkit/mods/ui/ui_profile.c": "265a3e585b04e9ecd74d5c525253083dac2af856ff3caf525fceaff67d923815",
     "source/xdj-xz-toolkit/mods/ui/ui_sections.c": "6453b1178c4303ea2e22f81072aa74ad1047e4869fb8ec0699cc08e7d1ded2e0",
     "source/xdj-xz-toolkit/mods/ui/ui_sections.h": "edfeb3379ed341115cf3dac0ec80782ee2567eeb1ab29b48258dd0af69c9689b",
-    "source/xdj-xz-toolkit/mods/ui/ui_skin.h": "1d786f127a4a00caa6934e55e6142318743d6a4d60f67dc812cf5e4c6add39ef",
+    "source/xdj-xz-toolkit/mods/ui/ui_skin.h": "80c3f0bccdc645b69dbfa31e9a50f6316bd3943ee7cfda1ce069b1ffc4045578",
     "source/xdj-xz-toolkit/mods/ui/ui_support.c": "2958a578ed16e6fcc25eb83b12493e047e23ac3755e8fd086dea922e3c00a13a",
     "source/xdj-xz-toolkit/mods/ui/ui_support.h": "94fd397b37e13ce49867352455b76e5df47240b4e1c7c74c67ce5d0de953f7c5",
     "source/xdj-xz-toolkit/mods/ui/wave_viewport.c": "73eb8cfa1d25139d17c0be5bb9971d350fcb0732b745ac2142380ff7c8e3363a",
-    "source/xdj-xz-toolkit/mods/ui/wave_viewport.h": "c6b05d4b3481a54b497f8e0a1b743718e9df00cd4204710e9e3c9464644ee851",
-    "ui/app.js": "dd4d3d0a59f4356e3170408fd6b5514295c3fb6a1c1b75f6db24b4e566fe4919",
+    "source/xdj-xz-toolkit/mods/ui/wave_viewport.h": "addb0f710b9c4578f94f5c066a499f92f41c4ebd7c12f0f9f43a2ac982f90f43",
+    "ui/app.js": "e4f2211f16527bb2bde01ffc8391f96264bba588bb4fbad87a027e35caca44f8",
     "ui/device-themes.js": "c84ee29a7d8c4d43c58d9925bcea2e740b625f9828a4a577f09e5b9520a3d329",
     "ui/dj-profile.js": "955754228a658b8756043bd2c6bc3263dfce94ebdca2e8897826ca475d95f1c4",
     "ui/games.js": "10d8727e8d33e164ee87e6b0c1bbf24896d129c725ad90fda22ce2d41168b198",
-    "ui/index.html": "342b11383388d2789e97e9c29a510d9f045ed9854748db7733ff59887fda498e",
+    "ui/index.html": "40e629149aff970e1f755029f7fd2399b32a2283b162dc4fc1d30a10b4be6fb8",
     "ui/live-stems.js": "9e9056313cb26239a50d78cb91c381fdb012308872dd06d36d884ba7ebb97dc5",
     "ui/live-stream.js": "91614257d9649b0c49c4974ca38e6a877ff842421524aa5c6bc3429424e30037",
     "ui/manual-art.js": "5d27f7a5d561836c901943d137f7c8840b550ca20c612112be30b258823a733c",
@@ -380,7 +399,7 @@
     "ui/mod-update.js": "2c9de17b8ab8e9994a539c5c87eb313cb02f5bbc0fab005a9d4f77eba54624a2",
     "ui/my-reports.js": "7a5152000464b9a5068d1fc4e188f8531e222999ee43783385b6e23df7199b24",
     "ui/profile-chip.js": "c69eaec2fa512d828c94df22affc20c44fbfb3fd0e17a8855b60eb7030de523a",
-    "ui/setup.js": "c95c70f9f02336f2e107d153ea2ef7e5feb87397fb2a8f4a23c34520654b9f8a",
+    "ui/setup.js": "481465fb4907f9112ddcee7407280e32c08d08a9aa55bdf93e28caf0ef1f9de0",
     "ui/support-contract.js": "ea63a986cfabf424352c4b064c19ccd1cf67b9bcebe27c5b316e43248570f612",
     "ui/support-kb.js": "083f464665018267fa8e0175b6f05ef53f7c531b9f071a385d7a2ecc625ea8d5",
     "ui/support-knowledge.js": "0be0ce72378c3fbafc63225dac23e34bf125645f111fd70bc31e7fc21b595971",
@@ -398,7 +417,7 @@
     "ui/live-stream.css": "37155534ba87df4265091d2126b65265b56ba36aa399159fb3560d64c3e7f3c0",
     "ui/manual-map.css": "899c3d1d09a97b6980493f9fa59bad21fd432a646b9e4c36cb1058ac9e7bab15",
     "ui/manual.css": "c3e4901e545ef24eef083be72c0aabb13c460687537884de46c1ebd19302c16b",
-    "ui/setup.css": "ac9d0931c3c3b7bdd1c9e229f42a3eccb8bfe6d2fcff8cf60c86d4f419e777ea",
+    "ui/setup.css": "d7bb8e403658ee1b7be145bcf609e03d48eec33ce5b410444dca9b925dc9c09c",
     "ui/style.css": "5a444ea2255af53bea824e009dbb596d66f9c0c934c65791c4ec74f9964171e5",
     "ui/support.css": "16e8fbfecdf3e03d906c65d1d276b9ed8bff22141db3cedf632e91298e26cbdf",
     "ui/xz-l10n.css": "21fc593e86ea51ef696fd0f03fa5bb1a0344b567e8d61e9f5a82bbb1e0df20d4",
@@ -436,7 +455,7 @@
         "ui/index.html:text:170",
         "ui/index.html:text:172",
         "ui/app.js:310:text:1",
-        "ui/setup.js:891:text:1"
+        "ui/setup.js:899:text:1"
       ]
     },
     "desktop:69aba886b8bf348c62d8": {
@@ -626,6 +645,19 @@
       "immutable": false,
       "contexts": [
         "ui/index.html:text:44",
+        "ui/index.html:text:170"
+      ]
+    },
+    "desktop:c7ee423799fef2b18408": {
+      "source": "0.9.0-community.1",
+      "surface": "desktop",
+      "source_sha256": "c7ee423799fef2b1840860e673d4b2bfc5e6f29bcc568f7377e816012fe0bede",
+      "placeholders": [],
+      "protected": [],
+      "immutable": false,
+      "contexts": [
+        "ui/index.html:text:44",
+        "ui/index.html:text:155",
         "ui/index.html:text:170"
       ]
     },
@@ -3405,7 +3437,7 @@
       "immutable": false,
       "contexts": [
         "ui/index.html:text:173",
-        "ui/setup.js:862:text:1"
+        "ui/setup.js:870:text:1"
       ]
     },
     "desktop:bb827c083815a61090e6": {
@@ -4071,7 +4103,7 @@
         "ui/manual-map.js:633:text:1",
         "ui/manual.js:88:text:1",
         "ui/manual.js:379:text:1",
-        "ui/setup.js:929:text:1"
+        "ui/setup.js:937:text:1"
       ]
     },
     "desktop:bda2185f52579c8f060e": {
@@ -5003,6 +5035,17 @@
       "immutable": false,
       "contexts": [
         "ui/app.js:333:text:1"
+      ]
+    },
+    "desktop:be5b9bce3507bdaf3b95": {
+      "source": "Community build. Newer versions are on the download page.",
+      "surface": "desktop",
+      "source_sha256": "be5b9bce3507bdaf3b95d38968e4b3a1bfd4cf04c5a1493b5c0990191125e366",
+      "placeholders": [],
+      "protected": [],
+      "immutable": false,
+      "contexts": [
+        "ui/app.js:347:text:1"
       ]
     },
     "desktop:cad866fda0324e5f50c5": {
@@ -6887,7 +6930,7 @@
         "ui/app.js:417:text:1",
         "ui/dj-profile.js:553:text:1",
         "ui/setup.js:525:text:1",
-        "ui/setup.js:871:text:1",
+        "ui/setup.js:879:text:1",
         "ui/support.js:309:text:1",
         "ui/support.js:427:text:1"
       ]
@@ -12934,7 +12977,7 @@
         "ui/dj-profile.js:42:text:1",
         "ui/setup.js:330:text:1",
         "ui/setup.js:731:text:1",
-        "ui/setup.js:847:text:1"
+        "ui/setup.js:855:text:1"
       ]
     },
     "desktop:a2e9704ef0c37bbdefbb": {
@@ -14175,7 +14218,7 @@
       "immutable": false,
       "contexts": [
         "ui/dj-profile.js:430:text:1",
-        "ui/setup.js:855:text:1"
+        "ui/setup.js:863:text:1"
       ]
     },
     "desktop:492afdc60eb44d385cef": {
@@ -21011,7 +21054,7 @@
       "immutable": false,
       "contexts": [
         "ui/setup.js:429:text:1",
-        "ui/setup.js:766:text:1"
+        "ui/setup.js:773:text:1"
       ]
     },
     "desktop:b789fe8f8144fd8b19d1": {
@@ -22040,6 +22083,39 @@
         "ui/setup.js:737:text:1"
       ]
     },
+    "desktop:86681da6aaf94d777238": {
+      "source": "check wz-live-insert",
+      "surface": "desktop",
+      "source_sha256": "86681da6aaf94d777238a5f716a622bf0f7fd094cab298ae6ab34ab1587bdfdb",
+      "placeholders": [],
+      "protected": [],
+      "immutable": false,
+      "contexts": [
+        "ui/setup.js:759:text:1"
+      ]
+    },
+    "desktop:1b77877802a8c25766f6": {
+      "source": "Restart a running XZ on plug-in",
+      "surface": "desktop",
+      "source_sha256": "1b77877802a8c25766f6b4dfabfaf002eca47076b02461f33ec1a43adc577295",
+      "placeholders": [],
+      "protected": [],
+      "immutable": false,
+      "contexts": [
+        "ui/setup.js:761:text:1"
+      ]
+    },
+    "desktop:b8c8ecc8d204974d4bb4": {
+      "source": "Off by default: keeps playback going until the next start.",
+      "surface": "desktop",
+      "source_sha256": "b8c8ecc8d204974d4bb43737d005bdd546749835dff9f9368cd8f6ebf6407296",
+      "placeholders": [],
+      "protected": [],
+      "immutable": false,
+      "contexts": [
+        "ui/setup.js:762:text:1"
+      ]
+    },
     "desktop:f377753647cf9d52b97f": {
       "source": "Music, playlists and prepared stems are never touched.",
       "surface": "desktop",
@@ -22048,7 +22124,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:757:text:1"
+        "ui/setup.js:764:text:1"
       ]
     },
     "desktop:b3bd3332490c68bf3078": {
@@ -22059,7 +22135,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:760:text:1"
+        "ui/setup.js:767:text:1"
       ]
     },
     "desktop:e230169452e43c25de5e": {
@@ -22070,7 +22146,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:763:text:1"
+        "ui/setup.js:770:text:1"
       ]
     },
     "desktop:345b98739668bc657173": {
@@ -22081,7 +22157,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:763:text:1"
+        "ui/setup.js:770:text:1"
       ]
     },
     "desktop:f422ad1575773a2b5102": {
@@ -22092,7 +22168,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:763:text:1"
+        "ui/setup.js:770:text:1"
       ]
     },
     "desktop:4fa3da68c9aa5ab215fb": {
@@ -22103,7 +22179,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:765:text:1"
+        "ui/setup.js:772:text:1"
       ]
     },
     "desktop:78c876aec6a25d77ae6c": {
@@ -22114,7 +22190,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:772:text:1"
+        "ui/setup.js:780:text:1"
       ]
     },
     "desktop:ed589b63c04426522858": {
@@ -22128,7 +22204,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:775:text:1"
+        "ui/setup.js:783:text:1"
       ]
     },
     "desktop:3dd58be0a6df83e8babc": {
@@ -22139,7 +22215,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:787:text:1"
+        "ui/setup.js:795:text:1"
       ]
     },
     "desktop:1a59d756b327e6814688": {
@@ -22152,7 +22228,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:794:text:1"
+        "ui/setup.js:802:text:1"
       ]
     },
     "desktop:dc15641a2942e133681e": {
@@ -22163,7 +22239,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:794:text:1"
+        "ui/setup.js:802:text:1"
       ]
     },
     "desktop:a1966b9031672e91c287": {
@@ -22176,7 +22252,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:799:text:1"
+        "ui/setup.js:807:text:1"
       ]
     },
     "desktop:ecd28f144be1b1fa984c": {
@@ -22187,7 +22263,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:805:text:1"
+        "ui/setup.js:813:text:1"
       ]
     },
     "desktop:22a7d433edbde7b2e301": {
@@ -22198,7 +22274,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:806:text:1"
+        "ui/setup.js:814:text:1"
       ]
     },
     "desktop:dc4778dd6680173300fb": {
@@ -22209,7 +22285,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:808:text:1"
+        "ui/setup.js:816:text:1"
       ]
     },
     "desktop:e31823387f38a5c90d29": {
@@ -22222,7 +22298,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:811:text:1"
+        "ui/setup.js:819:text:1"
       ]
     },
     "desktop:b4d2a43d0fa715a58381": {
@@ -22233,7 +22309,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:813:text:1"
+        "ui/setup.js:821:text:1"
       ]
     },
     "desktop:8db29517854442b17068": {
@@ -22244,7 +22320,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:818:text:1"
+        "ui/setup.js:826:text:1"
       ]
     },
     "desktop:4efe869129935522c851": {
@@ -22257,8 +22333,8 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:821:text:1",
-        "ui/setup.js:836:text:1"
+        "ui/setup.js:829:text:1",
+        "ui/setup.js:844:text:1"
       ]
     },
     "desktop:99916115047f86cc4f43": {
@@ -22269,7 +22345,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:833:text:1"
+        "ui/setup.js:841:text:1"
       ]
     },
     "desktop:c13d5c2cfc73829636d2": {
@@ -22282,7 +22358,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:843:text:1"
+        "ui/setup.js:851:text:1"
       ]
     },
     "desktop:4c3365883723ce7fa87b": {
@@ -22293,7 +22369,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:843:text:1"
+        "ui/setup.js:851:text:1"
       ]
     },
     "desktop:e959ad8b04b17f9d67e9": {
@@ -22306,7 +22382,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:844:text:1"
+        "ui/setup.js:852:text:1"
       ]
     },
     "desktop:a8104c935ee6a8c70af1": {
@@ -22317,7 +22393,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:845:text:1"
+        "ui/setup.js:853:text:1"
       ]
     },
     "desktop:2ab645db95c065f8c2bc": {
@@ -22330,7 +22406,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:846:text:1"
+        "ui/setup.js:854:text:1"
       ]
     },
     "desktop:2da0b645b9722336d754": {
@@ -22343,7 +22419,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:847:text:1"
+        "ui/setup.js:855:text:1"
       ]
     },
     "desktop:66b49a1e57526f84427f": {
@@ -22356,7 +22432,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:850:text:1"
+        "ui/setup.js:858:text:1"
       ]
     },
     "desktop:7b5cf8e4c22929f13d4d": {
@@ -22367,7 +22443,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:852:text:1"
+        "ui/setup.js:860:text:1"
       ]
     },
     "desktop:59683e3fe0a6e9dc6e83": {
@@ -22380,7 +22456,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:852:text:1"
+        "ui/setup.js:860:text:1"
       ]
     },
     "desktop:68e30c2090535775a512": {
@@ -22396,7 +22472,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:856:text:1"
+        "ui/setup.js:864:text:1"
       ]
     },
     "desktop:c010e1792a52f27b03bb": {
@@ -22412,7 +22488,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:856:text:1"
+        "ui/setup.js:864:text:1"
       ]
     },
     "desktop:a4dd4e3753235e018031": {
@@ -22426,7 +22502,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:857:text:1"
+        "ui/setup.js:865:text:1"
       ]
     },
     "desktop:394c843f078a5ee74081": {
@@ -22437,7 +22513,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:858:text:1"
+        "ui/setup.js:866:text:1"
       ]
     },
     "desktop:20946ae843e3dae102b9": {
@@ -22448,7 +22524,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:859:text:1"
+        "ui/setup.js:867:text:1"
       ]
     },
     "desktop:fa1ae52b3f9fb9cfa374": {
@@ -22459,7 +22535,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:860:text:1"
+        "ui/setup.js:868:text:1"
       ]
     },
     "desktop:355bc2583ea8e11aa4cd": {
@@ -22470,7 +22546,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:870:text:1"
+        "ui/setup.js:878:text:1"
       ]
     },
     "desktop:6e75ab140fd7aea133f5": {
@@ -22481,7 +22557,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:872:text:1"
+        "ui/setup.js:880:text:1"
       ]
     },
     "desktop:4bf0212cf82cde0af146": {
@@ -22492,7 +22568,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:873:text:1"
+        "ui/setup.js:881:text:1"
       ]
     },
     "desktop:4dc71a39f8f8498f2b5d": {
@@ -22503,7 +22579,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:874:text:1"
+        "ui/setup.js:882:text:1"
       ]
     },
     "desktop:b91ea376b0ff80cfa37a": {
@@ -22514,7 +22590,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:875:text:1"
+        "ui/setup.js:883:text:1"
       ]
     },
     "desktop:58203e92618e57f4caed": {
@@ -22527,7 +22603,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:875:text:1"
+        "ui/setup.js:883:text:1"
       ]
     },
     "desktop:53354f675eac2ef7df29": {
@@ -22540,7 +22616,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:878:text:1"
+        "ui/setup.js:886:text:1"
       ]
     },
     "desktop:e1bd7d781d86a6705bb4": {
@@ -22551,7 +22627,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:879:text:1"
+        "ui/setup.js:887:text:1"
       ]
     },
     "desktop:e67bb01cc26b518d908d": {
@@ -22564,7 +22640,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:879:text:1"
+        "ui/setup.js:887:text:1"
       ]
     },
     "desktop:95b499b4720550f6ad33": {
@@ -22575,7 +22651,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:883:text:1"
+        "ui/setup.js:891:text:1"
       ]
     },
     "desktop:ec0f84cc9ffe5f58447c": {
@@ -22586,7 +22662,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:883:text:1"
+        "ui/setup.js:891:text:1"
       ]
     },
     "desktop:92cd28d3ea2a9d1e05de": {
@@ -22597,7 +22673,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:891:text:1"
+        "ui/setup.js:899:text:1"
       ]
     },
     "desktop:e117ca16bf5a3dfddf08": {
@@ -22608,7 +22684,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:892:text:1"
+        "ui/setup.js:900:text:1"
       ]
     },
     "desktop:1209c56ad4007d1de07f": {
@@ -22621,7 +22697,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:893:text:1"
+        "ui/setup.js:901:text:1"
       ]
     },
     "desktop:1551de173a88004357ac": {
@@ -22634,7 +22710,7 @@
       ],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:894:text:1"
+        "ui/setup.js:902:text:1"
       ]
     },
     "desktop:449b71d8d11a5cc21f57": {
@@ -22645,7 +22721,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:895:text:1"
+        "ui/setup.js:903:text:1"
       ]
     },
     "desktop:f638449a5bbd1461161a": {
@@ -22656,7 +22732,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:896:text:1"
+        "ui/setup.js:904:text:1"
       ]
     },
     "desktop:eeb31765015d900f763c": {
@@ -22667,7 +22743,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:896:text:1"
+        "ui/setup.js:904:text:1"
       ]
     },
     "desktop:177482958e339b1875df": {
@@ -22678,7 +22754,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:897:text:1"
+        "ui/setup.js:905:text:1"
       ]
     },
     "desktop:56541f987d789d338a14": {
@@ -22689,7 +22765,7 @@
       "protected": [],
       "immutable": false,
       "contexts": [
-        "ui/setup.js:898:text:1"
+        "ui/setup.js:906:text:1"
       ]
     },
     "desktop:6b2661f0300921cb0302": {
