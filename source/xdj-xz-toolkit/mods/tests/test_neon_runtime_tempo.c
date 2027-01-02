@@ -44,6 +44,7 @@ int xz_cue_native_decode(struct xz_cue_native *n, void *self, const void *in, st
 int xz_cue_native_verify(struct xz_cue_native *n, int fd, int (*prot)(uintptr_t, size_t)) { (void)n; (void)fd; (void)prot; return 0; }
 int xz_fns_guard_install(void) { return 0; }
 void xz_crash_record_start(void) {}
+int xz_pipe_guard_start(void) { return 0; }
 int xz_kernel_guard_start(void) { return 0; }
 void xz_kernel_guard_stop(void) {}
 int xz_jog_display_runtime_start(void) { return 0; }

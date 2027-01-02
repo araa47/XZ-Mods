@@ -4,6 +4,7 @@
 #include "runtime.h"
 #include "network/fns_guard.h"
 #include "crash_record.h"
+#include "pipe_guard.h"
 #include "diary/diary.h"
 #pragma weak xz_diary_start
 #pragma weak xz_diary_stop
@@ -858,6 +859,7 @@ __attribute__((constructor)) static void start(void) {
        and record any fatal signal or exit() the player takes (crash_record.c). */
     (void)xz_fns_guard_install();
     xz_crash_record_start();
+    xz_log(xz_pipe_guard_start() ? "NETWORK CLIENT GUARD on: a client that hangs up in the middle of an answer no longer ends the player" : "NETWORK CLIENT GUARD not needed: the signal was taken already");
     if(xz_bench_control_start&&xz_shell_runtime_bench_gate){
      int bench=xz_bench_control_start(enabled("XZ_MODS_TEST_CONTROL"),4194302ull|(1ull<<22)|(1ull<<23)|(3ull<<24)|(1ull<<26)|(31ull<<27)|(7ull<<32)); /* ops 1..21; 14..21 bench_keys.h; 22 UTILITY item; 23 live_stems.h; 24..25 bench_lights.h; 26 bench_keys.h USB STOP; 27 RAW KEY (deck 4) / stock jog (decks 1-2), 28 LOAD KIND, 29 STOCK DECK READ (decks 1-2) / PLAY active deck (deck 4), 30 SHELL ACTION, 31 SHOWN LIST, 32 shell key, 33 AUTO CUE, 34 deck key (test only) */
      if(bench<0)xz_log("Local benchmark control unavailable");
