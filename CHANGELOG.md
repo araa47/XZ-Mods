@@ -17,8 +17,7 @@ Four stems on four decks, and long mixes that hold.
 - Decks 3 and 4 hold a 4-beat emergency loop when their USB stick is pulled by accident. USB STOP and EJECT unload them as before.
 - UNLOAD in the INFO tab empties a paused deck 3 or 4, so the other decks get its stem memory.
 - Preparing stems on an Apple silicon Mac is about 12 times faster.
-- Both decks no longer stay in loading when two tracks are loaded right after each other. A guard of XZ Mods, in 0.6.0 to 0.8.0, could stop the player's database in the middle of a load. The window "Device library is corrupted." came with it, although the library was fine.
-- Long mixes with four decks, stems and MASTER REC: loads that hang, dropouts, short repeats in the recording and lost recordings that turned up in our test mixes are fixed.
+- Long mixes with four decks, stems and MASTER REC: dropouts, short repeats in the recording and lost recordings that turned up in our test mixes are fixed.
 - Stems are ready sooner after a load. With three other decks playing, they were up about 6 seconds after LOAD in our tests, 11 at worst.
 - The first minutes after a start with a big library no longer leave stems silent for seconds after a jump.
 - The waveforms of decks 1 to 4 line up on the screen when the tracks are in time, at any tempo and under SYNC.
@@ -30,6 +29,7 @@ Four stems on four decks, and long mixes that hold.
 - Hardening: the player is protected from a signal that a network connection closed in the middle of an answer could raise. We have not seen it happen on a player.
 - A community build, made from the pull requests to OpticMystic/XZ-Mods. OpticMystic did not publish or test it. Experimental, for the XDJ-XZ on firmware 1.26 only.
 - Update the app, then update the loader on every XZ Mods USB with it. Keep a working spare and test with your music before a set.
+- Decks 1 and 2 can both stay in loading after many fast loads right after each other. Only a restart of the player ends it. We are looking for the cause.
 - A player program that stopped by itself was seen once in our tests, and its cause is not known yet.
 - A deck with a muted stem can go silent for a moment after a big jump, most often while another deck still loads a track. Give the other deck three seconds after it has loaded.
 - On a slow USB stick that also records, a jump on decks 3 and 4 can land late. Record to an SSD, or not to the stick the tracks play from.

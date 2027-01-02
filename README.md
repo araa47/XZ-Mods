@@ -15,7 +15,7 @@ takes over will come from there, and we will follow it.
 | | What you get | Offered to the original in |
 |---|---|---|
 | **Four stems on all four decks** | VOCALS, HARMONICS, BASS and DRUMS, each with its own level, lossless, in about half the space of a three-stem set. A command in the source code prepares them for now | [#68](https://github.com/OpticMystic/XZ-Mods/pull/68) |
-| **Long mixes that hold** | Fixes for loads that hang, dropouts, short repeats and lost recordings with four decks, stems and MASTER REC | [#63](https://github.com/OpticMystic/XZ-Mods/pull/63), [#68](https://github.com/OpticMystic/XZ-Mods/pull/68) |
+| **Long mixes that hold** | Fixes for dropouts, short repeats and lost recordings with four decks, stems and MASTER REC | [#63](https://github.com/OpticMystic/XZ-Mods/pull/63), [#68](https://github.com/OpticMystic/XZ-Mods/pull/68) |
 | **More of a CDJ-3000 in MODERN** | Phase meter, rekordbox phrases, hot cue names, bars to the next cue, track comments | [#69](https://github.com/OpticMystic/XZ-Mods/pull/69) |
 | **Stems sooner, and for M4A** | Stems load 4 to 6 times faster, AAC (M4A) tracks play on decks 3 and 4 and can have stems, and Instant Doubles works between decks 1/2 and 3/4 | [#64](https://github.com/OpticMystic/XZ-Mods/pull/64) |
 | **Browsing** | Tracks in a matching key in green, TRACK FILTER as on the player, fast track search with LOAD LOCK on, large libraries | [#65](https://github.com/OpticMystic/XZ-Mods/pull/65) |
