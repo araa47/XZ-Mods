@@ -343,8 +343,8 @@ async function loadAppInformation(){
     document.documentElement.dataset.platform=info.platform;
     document.documentElement.dataset.updateChannel=info.update_channel||'stable';
     // The Beta badge beside the version shows only on a beta build (a version with a pre-release tag); a full release has none.
-    $('beta-badge').classList.toggle('hidden',info.update_channel!=='beta');
-    $('update-channel-note').textContent=(info.update_channel==='beta'?XZText('Beta channel. Checks for beta updates automatically at launch.'):XZText('Stable channel. Checks for updates automatically at launch.'));
+    $('beta-badge').classList.toggle('hidden',info.update_channel==='stable');
+    $('update-channel-note').textContent=(info.update_channel==='community'?XZText('Community build. Newer versions are on the download page.'):info.update_channel==='beta'?XZText('Beta channel. Checks for beta updates automatically at launch.'):XZText('Stable channel. Checks for updates automatically at launch.'));
     if(info.release_page)$('app-downloads').href=info.release_page;
     if(info.portable_url)$('portable-downloads').href=info.portable_url;
     $('update-install-note').textContent=info.platform==='macos'?XZText('The update replaces the app and reopens it when finished.'):info.installed?XZText('The Windows installer updates the app and reopens it when finished.'):XZText('You are using the portable app. Updating here installs the Windows version; it does not replace this portable folder. After installing, open XZ Mods from the desktop shortcut. To stay portable, download the current ZIP below and replace the old folder.');

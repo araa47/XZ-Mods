@@ -10,6 +10,10 @@ pub const PORTABLE_URL:&str="https://github.com/OpticMystic/XZ-Mods/releases/lat
 pub const PORTABLE_URL:&str=RELEASE_PAGE;
 pub const BETA_PAGE:&str="https://beta.xzmods.com/";
 pub const BETA_PORTABLE_URL:&str=concat!("https://github.com/OpticMystic/XZ-Mods/releases/download/v",env!("CARGO_PKG_VERSION"),"/XZ-Mods-Builder-preview-win64.zip");
+/* A community build (1.2.3-community.N) is not published by OpticMystic: it neither follows nor is replaced by the signed feeds
+   of the releases it is based on. Its page lists its own newer versions. */
+pub const COMMUNITY_PAGE:&str="https://github.com/araa47/XZ-Mods/releases";
+fn community_build(version:&str)->bool{semver::Version::parse(version).is_ok_and(|v|v.pre.split('.').next()==Some("community"))}
 const BETA_FEED:&str="https://beta.xzmods.com/updates/latest.json";
 const BETA_FEED_MIRROR:&str="https://xzmods.com/updates/latest.json";
 fn beta_build(version:&str)->bool{semver::Version::parse(version).is_ok_and(|v|!v.pre.is_empty())}
@@ -81,7 +85,7 @@ pub fn app_information(app:tauri::AppHandle)->Result<Value,String>{
     let installed=std::env::current_exe().ok().and_then(|p|p.parent().map(|d|d.join("uninstall.exe").is_file())).unwrap_or(false);
     #[cfg(target_os="macos")]
     let installed=std::env::current_exe().ok().is_some_and(|p|p.components().any(|c|c.as_os_str().to_string_lossy().ends_with(".app")));
-    Ok(json!({"version":version,"installed":installed,"platform":std::env::consts::OS,"portable_url":if beta_build(&version){BETA_PORTABLE_URL}else{PORTABLE_URL},"release_page":if beta_build(&version){BETA_PAGE}else{RELEASE_PAGE},"update_channel":if beta_build(&version){"beta"}else{"stable"},"automatic_update_checks":cfg!(any(windows,target_os="macos")),"show_release_notes":show_notes,"release_notes":bundled_notes(),"test_build":cfg!(feature="updater-test")}))
+    Ok(json!({"version":version,"installed":installed,"platform":std::env::consts::OS,"portable_url":if community_build(&version){COMMUNITY_PAGE}else if beta_build(&version){BETA_PORTABLE_URL}else{PORTABLE_URL},"release_page":if community_build(&version){COMMUNITY_PAGE}else if beta_build(&version){BETA_PAGE}else{RELEASE_PAGE},"update_channel":if community_build(&version){"community"}else if beta_build(&version){"beta"}else{"stable"},"automatic_update_checks":cfg!(any(windows,target_os="macos")),"show_release_notes":show_notes,"release_notes":bundled_notes(),"test_build":cfg!(feature="updater-test")}))
 }
 #[tauri::command]
 pub fn acknowledge_release_notes(app:tauri::AppHandle)->Result<(),String>{
@@ -113,6 +117,7 @@ async fn check_beta(app:&tauri::AppHandle,current:&str)->Result<Value,String>{
 async fn check_inner(app:&tauri::AppHandle)->Result<Value,String>{
     let _=rustls::crypto::ring::default_provider().install_default();
     let current=app.package_info().version.to_string();
+    if community_build(&current){return Ok(json!({"phase":"not_ready","channel":"community","current_version":current,"message":"This is a community build. Newer versions are on its download page.","checked_at":now()}));}
     if beta_build(&current){return check_beta(app,&current).await;}
     let api=RELEASE_API.parse::<reqwest::Url>().map_err(|e|e.to_string())?;
     #[cfg(feature="updater-test")]
@@ -246,6 +251,10 @@ mod tests{
         assert!(beta_comparison("0.5.1-Beta.2","0.6.0").is_err());
         assert_eq!(beta_comparison("0.5.1-Beta.2","0.6.0-release").unwrap(),std::cmp::Ordering::Greater);
         assert_eq!(beta_comparison("0.3.0-preview.13","0.6.0-release").unwrap(),std::cmp::Ordering::Greater);
+    }
+    #[test]fn community_builds_stay_off_the_signed_feeds(){
+        assert!(community_build("0.9.0-community.1"));assert!(community_build("1.0.0-community"));
+        for other in ["0.9.0","0.5.1-Beta.2","0.6.0-release","0.9.0-beta.community","garbage"]{assert!(!community_build(other),"{other}");}
     }
     #[test]fn versions_do_not_downgrade(){assert_eq!(newer("0.1.7","v0.1.5").unwrap(),std::cmp::Ordering::Less);assert_eq!(newer("0.1.7","0.1.8").unwrap(),std::cmp::Ordering::Greater);assert!(newer("0.1.7","garbage").is_err());}
     #[test]fn download_origin_is_restricted(){

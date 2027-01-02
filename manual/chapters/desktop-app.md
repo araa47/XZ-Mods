@@ -356,6 +356,8 @@ The app is up to date.
 
 The app checks for updates by itself at launch, on Windows and on a Mac, and shows **Review update** at the top of the page when one is ready. **Download and install update** updates the app and opens it again. On a Mac, keep XZ Mods in the Applications folder so the update can replace it.
 
+A community build, with a version such as 0.9.0-community.1, does not update itself. **View downloads** opens the page with its newer versions.
+
 > **Caution.** Updating the app does not change the loader on your USB. Open the USB page afterward and choose **Update USB**.
 
 ### XZ Mods version
