@@ -215,5 +215,8 @@ To make a release:
 - Set the version in `src-tauri/tauri.conf.json`, `Cargo.toml` and `Cargo.lock`, `ui/index.html`, `builder/service.py`,
   `release-notes.json` and `CHANGELOG.md`, as `X.Y.Z-community.N`. `python tools/community_release.py version` names what disagrees.
 - After any change under `source/xdj-xz-toolkit`, run `python tools/community_release.py record --repository https://github.com/araa47/XZ-Mods`.
-- After a change of texts in `ui/`, bring the translations up to date (`localization/README.md`); `tools/xz_check_quality.py` checks them.
+- Bring the manual up to date (`manual/README.md`). Its hashes are those of an Apple silicon Mac; on one, `tools/zig-cc.sh` is the
+  zig for `build_manual.py render`. Without the 3D model's clips, `tools/refresh_nav_videos.py` puts the screens of a new capture
+  into the published navigation videos.
+- After a change of texts in `ui/` or the manual, run `tools/xz_translate_changed.py`; `tools/xz_check_quality.py` checks the result.
 - Merge, test the image on a player, then push the tag `vX.Y.Z-community.N` and publish the draft.

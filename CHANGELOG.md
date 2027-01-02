@@ -26,12 +26,14 @@ Four stems on four decks, and long mixes that hold.
 - A drive that has become read-only is named, instead of REC ERROR or USB FULL.
 - The first tap after MODS closes, and in the browse sidebar, is no longer lost.
 - If the player stops by itself, the reason and the end of the log are kept in XZ_CRASH.TXT on the XZ Mods USB. Send it with a report.
+- The manual in the app describes this version: new chapters and pictures, and every navigation video with the new screens. In the videos the player itself is still OpticMystic's 3D model.
 - A community build, made from the pull requests to OpticMystic/XZ-Mods. OpticMystic did not publish or test it. Experimental, for the XDJ-XZ on firmware 1.26 only.
 - Update the app, then update the loader on every XZ Mods USB with it. Keep a working spare and test with your music before a set.
 - A player program that stopped by itself was seen once in our tests, and its cause is not known yet.
 - A deck with a muted stem can go silent for a moment after a big jump, most often while another deck still loads a track. Give the other deck three seconds after it has loaded.
 - On a slow USB stick that also records, a jump on decks 3 and 4 can land late. Record to an SSD, or not to the stick the tracks play from.
 - The player sometimes does not switch off at once. It is now ended after 110 seconds at most.
+- The manual's new texts are translated by a computer and nobody has checked them. When one reads strangely, switch the app to English.
 - The app is not signed and does not update itself. New versions are on github.com/araa47/XZ-Mods/releases.
 
 ## 0.8.0 - 2026-12-15

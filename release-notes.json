@@ -33,10 +33,12 @@
         "A deck with a muted stem can go silent for a moment after a big jump, most often while another deck still loads a track. Give the other deck three seconds after it has loaded.",
         "On a slow USB stick that also records, a jump on decks 3 and 4 can land late. Record to an SSD, or not to the stick the tracks play from.",
         "The player sometimes does not switch off at once. It is now ended after 110 seconds at most.",
+        "The manual's new texts are translated by a computer and nobody has checked them. When one reads strangely, switch the app to English.",
         "The app is not signed and does not update itself. New versions are on github.com/araa47/XZ-Mods/releases."
       ],
       "changes": [
-        "If the player stops by itself, the reason and the end of the log are kept in XZ_CRASH.TXT on the XZ Mods USB. Send it with a report."
+        "If the player stops by itself, the reason and the end of the log are kept in XZ_CRASH.TXT on the XZ Mods USB. Send it with a report.",
+        "The manual in the app describes this version: new chapters and pictures, and every navigation video with the new screens. In the videos the player itself is still OpticMystic's 3D model."
       ]
     },
     {
