@@ -191,6 +191,14 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: player-resources
+      - name: Manual matches the screens
+        # manual/shots.lock.json holds hashes of PNG files as an Apple silicon Mac writes them; another system's differ.
+        # In this job and not its own: GitHub often has no second Apple silicon machine and drops the job after 15 minutes.
+        if: matrix.arch == 'aarch64'
+        run: |
+          python -m venv "$RUNNER_TEMP/manual"
+          "$RUNNER_TEMP/manual/bin/pip" install ziglang==0.16.0 pillow==12.3.0 fonttools
+          PATH="$RUNNER_TEMP/manual/bin:$PATH" XZ_ZIG="$PWD/tools/zig-cc.sh" "$RUNNER_TEMP/manual/bin/python" -B tools/build_manual.py gate
       - name: Resources and backend for this Mac
         run: |
           set -euo pipefail
@@ -303,27 +311,10 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-  manual:
-    name: Manual matches the screens
-    # manual/shots.lock.json holds hashes of PNG files as an Apple silicon Mac writes them; another system's differ.
-    runs-on: macos-15
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.13'
-      - name: Draw every screen from the source and compare with the manual
-        run: |
-          python -m pip install ziglang==0.16.0 pillow==12.3.0 fonttools
-          XZ_ZIG="$PWD/tools/zig-cc.sh" python -B tools/build_manual.py gate
-
   draft-release:
     name: Draft pre-release
     if: github.ref_type == 'tag' && github.event_name == 'push'
-    needs: [player, arm-tests, mac, windows, manual]
+    needs: [player, arm-tests, mac, windows]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
