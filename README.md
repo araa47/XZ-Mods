@@ -1,3 +1,52 @@
+# XZ Mods: community builds
+
+**XZ Mods is made by [OpticMystic](https://github.com/OpticMystic/XZ-Mods).** All of it stands on that work: the loader, the
+MODS menu, MODERN, stems, decks 3 and 4, and the desktop app. If you like XZ Mods, [star and support the original](https://github.com/OpticMystic/XZ-Mods).
+
+This fork carries features and fixes that are offered to the original as pull requests. The first were opened on 24 December
+2026, more than a week ago, and they are waiting for review there. That is normal for a project someone runs in their free time.
+DJs have been asking to try the new features, so tested builds are published here in the meantime. What the original
+takes over will come from there, and we will follow it.
+
+**[Downloads](https://github.com/araa47/XZ-Mods/releases)** for Mac and Windows · [What changed](CHANGELOG.md) · [User guide](docs/USER-GUIDE.md)
+
+## What these builds add to XZ Mods 0.8.0
+
+| | What you get | Offered to the original in |
+|---|---|---|
+| **Four stems on all four decks** | VOCALS, HARMONICS, BASS and DRUMS, each with its own level, lossless, in about half the space of a three-stem set. A command in the source code prepares them for now | [#68](https://github.com/OpticMystic/XZ-Mods/pull/68) |
+| **Long mixes that hold** | Fixes for dropouts, short repeats and lost recordings with four decks, stems and MASTER REC | [#63](https://github.com/OpticMystic/XZ-Mods/pull/63), [#68](https://github.com/OpticMystic/XZ-Mods/pull/68) |
+| **More of a CDJ-3000 in MODERN** | Phase meter, rekordbox phrases, hot cue names, bars to the next cue, track comments | [#69](https://github.com/OpticMystic/XZ-Mods/pull/69) |
+| **Stems sooner, and for M4A** | Stems load 4 to 6 times faster, AAC (M4A) tracks play on decks 3 and 4 and can have stems, and Instant Doubles works between decks 1/2 and 3/4 | [#64](https://github.com/OpticMystic/XZ-Mods/pull/64) |
+| **Browsing** | Tracks in a matching key in green, TRACK FILTER as on the player, fast track search with LOAD LOCK on, large libraries | [#65](https://github.com/OpticMystic/XZ-Mods/pull/65) |
+| **USB hubs** | The four-deck cable and guest USB sticks on one powered hub, with its own EJECT for each stick, and a faster start | [#63](https://github.com/OpticMystic/XZ-Mods/pull/63) |
+| **Emergency loop** | Decks 3 and 4 hold a 4-beat loop when their USB stick is pulled by accident | [#58](https://github.com/OpticMystic/XZ-Mods/pull/58) |
+| **Faster stems on a Mac** | About 12 times faster on Apple silicon | [#66](https://github.com/OpticMystic/XZ-Mods/pull/66) |
+| **Simulated four-hour gig** | The test that found six USB, loop and library faults, and their fixes | [#62](https://github.com/OpticMystic/XZ-Mods/pull/62) |
+| **For developers only** | Screen, controls and logs of the XZ over its network port. Off, unless you put a key file you made yourself on the USB. [How it works](docs/DEV-BRIDGE.md) | [#67](https://github.com/OpticMystic/XZ-Mods/pull/67) |
+
+[#69](https://github.com/OpticMystic/XZ-Mods/pull/69) holds everything together, with the test results and the open issues. [#49](https://github.com/OpticMystic/XZ-Mods/pull/49) lists the older parts.
+
+## Before you play with one
+
+- **Pre-releases.** They ran for many hours in test mixes, on one XDJ-XZ with firmware 1.26. Your USB drives and library are different. Play
+  a few hours at home first, and take a USB that works for you as a spare.
+- **Nothing is installed on the player.** Start it without the USB and it is as it was.
+- **Known issues** are in the [changelog](CHANGELOG.md). Read them before a set.
+- **The apps are not signed.** macOS and Windows warn you the first time you open them. Each release has `SHA256SUMS.txt` to check a download.
+- **The app does not update itself.** New versions are on the [release page](https://github.com/araa47/XZ-Mods/releases).
+- **Something is wrong?** [Tell us here](https://github.com/araa47/XZ-Mods/issues), with the version number. Please do not report
+  problems of these builds to OpticMystic: first check if the original has them too.
+
+## Branches
+
+`main` is what the releases are built from. [`upstream-main`](https://github.com/araa47/XZ-Mods/tree/upstream-main) follows the original's `main`
+without changes, and the pull requests keep their own branches. [BUILDING.md](BUILDING.md#community-releases) says how a release is made.
+
+---
+
+*The original README follows.*
+
 # XZ Mods
 
 XZ Mods is a desktop app for preparing XDJ-XZ USB loaders, saved settings,
@@ -97,8 +146,8 @@ workflows write the [open OverCue format](https://github.com/OverCue-gg/overcue-
 under `CDJMODS` and never replace stems OverCue made. They write 44.1 kHz stems, the
 XDJ-XZ's own rate; choose **XDJ-XZ and OverCue players** for a USB you also play on
 players running OverCue, and they write 96 kHz stems instead. The source must be a
-44.1 kHz stereo WAV or FLAC track that your DJ software already exported to the USB's
-`Contents` folder. Separation runs on the CPU. The beta is not hardware-qualified,
+WAV, AIFF, FLAC, MP3 or AAC (M4A) track that your DJ software already exported to the
+USB's `Contents` folder. Separation runs on the CPU. The beta is not hardware-qualified,
 so check playback alignment on the player.
 
 ## Stem controls

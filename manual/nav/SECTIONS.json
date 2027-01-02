@@ -7,7 +7,7 @@
       "title": "Browsing in MODERN {modern}",
       "level": 2,
       "chapter": "browse.md",
-      "sha256": "fad6c8b98d20df6db0edfd928f09f021eae3a9945ec34c3fa69db898ab04412e",
+      "sha256": "a91c6d7979ddf093d24c087262cac302cb9eeb329d795b1e049fde3ed6b13662",
       "flows": [
         "browse-category-folder"
       ],
@@ -25,6 +25,16 @@
       "scope": "Scripted excerpts only; assignment does not assert every operation in the section is captured."
     },
     {
+      "section": "browse#tracks-that-mix-with-the-master-deck",
+      "title": "Tracks that mix with the master deck {modern}",
+      "level": 3,
+      "chapter": "browse.md",
+      "sha256": "fe19a12df83502a4e5966c06077241291309d3ce3fc400daf78fe1e859222436",
+      "flows": null,
+      "reason": "informational",
+      "detail": "Explains what the player shows or does; no separate navigation procedure is scripted for it."
+    },
+    {
       "section": "browse#loading-a-track",
       "title": "Loading a track {modern}",
       "level": 3,
@@ -36,11 +46,21 @@
       "scope": "Scripted excerpts only; assignment does not assert every operation in the section is captured."
     },
     {
+      "section": "browse#stepping-through-the-list-from-the-deck",
+      "title": "Stepping through the list from the deck {modern}",
+      "level": 3,
+      "chapter": "browse.md",
+      "sha256": "efd3d749f4f1605d951bbfcfe0ff6ddcc939f4457f6594ebb5b02f2c53f26e04",
+      "flows": null,
+      "reason": "informational",
+      "detail": "Explains what the player shows or does; no separate navigation procedure is scripted for it."
+    },
+    {
       "section": "browse#info-panel",
       "title": "INFO panel {modern}",
       "level": 3,
       "chapter": "browse.md",
-      "sha256": "225140dcb2023e2d2005fb2c30a739a209ca7e1e031e6d1977a437a95cae9104",
+      "sha256": "1ff899fa2a026470d5c3d0117fea4dc1046388552de83c240215b6b5a07fccaa",
       "flows": [
         "browse-rating-edit"
       ],
@@ -51,7 +71,7 @@
       "title": "Sort, columns and the track menu {modern}",
       "level": 3,
       "chapter": "browse.md",
-      "sha256": "1255caf939031ae0090e9a36893525aa6b60e5b121ff620e9e644c63b96e51bb",
+      "sha256": "d853523b44769eca59520da891e50f3d5be5972d40402e916a9fa175e5b2a17f",
       "flows": [
         "browse-cue-loop-load",
         "browse-loop-load",
@@ -66,7 +86,7 @@
       "title": "Filter {modern}",
       "level": 3,
       "chapter": "browse.md",
-      "sha256": "718598f20371271c2ca45aad0d1f1adad15b6eea1b6b3f90bb1b97b5c842b43a",
+      "sha256": "ee7d47f47e3c76a907b3e4ed4c87b0709b696951c8d8151a10e6f5bcf9247393",
       "flows": [
         "filter"
       ],
@@ -100,7 +120,7 @@
       "title": "Playlists {modern}",
       "level": 3,
       "chapter": "browse.md",
-      "sha256": "83d6953c3f0acf96832264af4d93d2b5f9ad6e58ebb56e607e73ecc45c251ae9",
+      "sha256": "bed33777df55a1fcf093a5cd0689d91a2d9b0408346fc942e52df38ac34c3426",
       "flows": [
         "playlists"
       ],
@@ -118,6 +138,16 @@
       "scope": "Scripted excerpts only; assignment does not assert every operation in the section is captured."
     },
     {
+      "section": "browse#several-sticks-on-a-hub",
+      "title": "Several sticks on a hub {modern} {experimental}",
+      "level": 3,
+      "chapter": "browse.md",
+      "sha256": "a942b09c35c5d61e924cee8192cc7d006fc5d489f04f76d1a871ea055a75b38a",
+      "flows": null,
+      "reason": "physical_usb",
+      "detail": "Hubs, cables and pulled sticks need physical USB."
+    },
+    {
       "section": "browse#a-usb-without-a-library",
       "title": "A USB without a library {modern}",
       "level": 3,
@@ -132,7 +162,7 @@
       "title": "INFO {modern}",
       "level": 2,
       "chapter": "browse.md",
-      "sha256": "ad5420acc93e440f561958a3e008c3ab28ce728ce4d70ee12c95f4782e4b3a4c",
+      "sha256": "60fb7401e499be2b58beacf69f5d4b7b48e786051136c040eb8c75c629043ee1",
       "flows": [
         "browse-rating-edit",
         "info"
@@ -164,7 +194,7 @@
       "title": "Browse settings",
       "level": 2,
       "chapter": "browse.md",
-      "sha256": "b4c071df1f472446e54c05edbbdd4c7202ca42215ba17a5543b1a02168ba59a1",
+      "sha256": "dbed96f70b64a03a2a738ddd510608922012c5f7f0e6b4a4d997d05b63da8ee5",
       "flows": [
         "nav-a-browse-settings"
       ],
@@ -175,7 +205,7 @@
       "title": "If browsing goes wrong",
       "level": 2,
       "chapter": "browse.md",
-      "sha256": "883c383e8b03753b79a654cd154f38444b1f8c9231cefea27d58022ef0b0af04",
+      "sha256": "533e989babe4c1cd8f153c08efa1bfb6342d52b66ac439f534eca85f311f13d2",
       "flows": [
         "nav-a-browse-recovery"
       ],
@@ -347,7 +377,7 @@
       "title": "Install or update XZ Mods",
       "level": 3,
       "chapter": "desktop-app.md",
-      "sha256": "efa987abcd3b727ce888e0d8a65ada69b4ad8b61619a1b050006e60eb046153b",
+      "sha256": "9e50dd00fa9d38d2a792156164b98dd076550a1770b0c36bb26878699cb04473",
       "flows": null,
       "reason": "desktop_platform",
       "detail": "Desktop app actions require a separate desktop capture task."
@@ -377,7 +407,7 @@
       "title": "Stems",
       "level": 2,
       "chapter": "desktop-app.md",
-      "sha256": "9400483f6ee6df8bcf1730c0d6f446c82ef764b1f0521d8e9a100b7dc09a2ba5",
+      "sha256": "e4df213f711cfb7514b9316a4925ebb65d5d89f584469594bd61e29fe5f7500d",
       "flows": null,
       "reason": "desktop_platform",
       "detail": "Desktop app actions require a separate desktop capture task."
@@ -407,7 +437,7 @@
       "title": "Import stems you already have",
       "level": 3,
       "chapter": "desktop-app.md",
-      "sha256": "fdc3a81d2a93191e1062722005fc8babc588cf8bd1ff13257f862e2237443cbb",
+      "sha256": "45dd37eefeebd9ef7c58b005e0a4b8300e1944bc77073e5fca169c7e8aaf4b4c",
       "flows": null,
       "reason": "desktop_platform",
       "detail": "Desktop app actions require a separate desktop capture task."
@@ -437,7 +467,7 @@
       "title": "App updates",
       "level": 3,
       "chapter": "desktop-app.md",
-      "sha256": "9a8b1e35a503c192b0b91efc8f8500243fe64252c61799e7b5af119e1adf69de",
+      "sha256": "7ebe72c54a1b1dbcf8e4e82faeb9f15f14c3117df5c3af2b907f7ed8418f0e9c",
       "flows": null,
       "reason": "desktop_platform",
       "detail": "Desktop app actions require a separate desktop capture task."
@@ -517,7 +547,7 @@
       "title": "Manual",
       "level": 2,
       "chapter": "desktop-app.md",
-      "sha256": "b615ca280d54a6b5cd021fde240dc6a4a939682093a9378a82040667d54e3955",
+      "sha256": "b7f49f24909a2a885e68636938712f4ffb50910a14e8642e904f96776d218c17",
       "flows": null,
       "reason": "desktop_platform",
       "detail": "Desktop app actions require a separate desktop capture task."
@@ -752,10 +782,40 @@
       "title": "Recording",
       "level": 2,
       "chapter": "extras.md",
-      "sha256": "7679557c914e0f3d70e26c3a00496e712d6dfd0d440c1afb5dc4a471603acf8b",
+      "sha256": "e3e282f7b8d37b5bb6c546083b6d3f07138ffec8a7ebf3e90cae061384c377ce",
       "flows": null,
       "reason": "informational",
       "detail": "Explains what the player shows or does; no separate navigation procedure is scripted for it."
+    },
+    {
+      "section": "extras#a-stick-that-is-too-slow",
+      "title": "A stick that is too slow",
+      "level": 3,
+      "chapter": "extras.md",
+      "sha256": "a023876e4dd57dd4943e0ecf5c7c64730f4141c84a65fd3298d4f573dd9fde1c",
+      "flows": null,
+      "reason": "physical_usb",
+      "detail": "Hubs, cables and pulled sticks need physical USB."
+    },
+    {
+      "section": "extras#a-drive-that-is-read-only",
+      "title": "A drive that is read-only",
+      "level": 3,
+      "chapter": "extras.md",
+      "sha256": "54e2dbb30c4332c55f97f08e499ee4e6f8be9dd662fcec6d5929e28e97ffca4f",
+      "flows": null,
+      "reason": "physical_usb",
+      "detail": "Hubs, cables and pulled sticks need physical USB."
+    },
+    {
+      "section": "extras#a-recording-that-was-cut-off",
+      "title": "A recording that was cut off",
+      "level": 3,
+      "chapter": "extras.md",
+      "sha256": "80a6e59e7707e36893ef2de31f9fcd3d678cb235199404d8e2d063e5774631c1",
+      "flows": null,
+      "reason": "physical_usb",
+      "detail": "Hubs, cables and pulled sticks need physical USB."
     },
     {
       "section": "extras#recording-tracklist",
@@ -861,10 +921,50 @@
       "title": "Add music and a USB hub {experimental}",
       "level": 2,
       "chapter": "four-decks.md",
-      "sha256": "08b7ca30fcc0b6c444f3967f8c6627d5cd29c19f1119b64dc645b081e306db64",
+      "sha256": "db604dd66f150b588acb01967acc749616988ca29d728a019ea12f3ae7eb5bd9",
       "flows": null,
       "reason": "physical_usb",
       "detail": "Connecting hubs and waiting for USB enumeration needs physical USB."
+    },
+    {
+      "section": "four-decks#the-cable-and-guest-sticks-on-one-hub",
+      "title": "The cable and guest sticks on one hub {experimental}",
+      "level": 3,
+      "chapter": "four-decks.md",
+      "sha256": "0e05e73beca0b3f55f5c2698e7bd8b586f0ce3e6954d31f854ade52348ec8920",
+      "flows": null,
+      "reason": "physical_usb",
+      "detail": "Hubs, cables and pulled sticks need physical USB."
+    },
+    {
+      "section": "four-decks#which-deck-plays-from-which-stick",
+      "title": "Which deck plays from which stick {experimental}",
+      "level": 3,
+      "chapter": "four-decks.md",
+      "sha256": "965a6a42144ed87ca34c7baff10fc921cf8a11249ef315bdf88f32e8caf01b75",
+      "flows": null,
+      "reason": "physical_usb",
+      "detail": "Hubs, cables and pulled sticks need physical USB."
+    },
+    {
+      "section": "four-decks#change-a-guest-stick-during-the-set",
+      "title": "Change a guest stick during the set {experimental}",
+      "level": 3,
+      "chapter": "four-decks.md",
+      "sha256": "cb1be1a4a981496519e32bdb0c4da7881ec46fbe9d0ff64e9e7dd43653e3092a",
+      "flows": null,
+      "reason": "physical_usb",
+      "detail": "Hubs, cables and pulled sticks need physical USB."
+    },
+    {
+      "section": "four-decks#if-a-stick-is-pulled-while-it-plays",
+      "title": "If a stick is pulled while it plays {experimental}",
+      "level": 3,
+      "chapter": "four-decks.md",
+      "sha256": "bc0c4f57ec4adb789ef3aadd9251001f8e80fb48209965c353032aed792af3b0",
+      "flows": null,
+      "reason": "physical_usb",
+      "detail": "Hubs, cables and pulled sticks need physical USB."
     },
     {
       "section": "four-decks#the-4-decks-page-in-mods",
@@ -882,7 +982,7 @@
       "title": "The card in every state",
       "level": 2,
       "chapter": "four-decks.md",
-      "sha256": "c8172e2123567a58b6743d65f3e1db283871a7bb9e76582bfaf2d7b74f9c152e",
+      "sha256": "1707f2c7250aa549c78c436df60915ffc25bc898f054c17bcc48787da4d680c5",
       "flows": [
         "nav-a-route-states"
       ],
@@ -893,7 +993,7 @@
       "title": "With the loopback cable in {experimental}",
       "level": 3,
       "chapter": "four-decks.md",
-      "sha256": "b3bf518df6061d94d0ea3afd816361f0354f5d6510c0cd1502f2522882076938",
+      "sha256": "414cb3676e3248a7e8a5c3097beace9fcd111c826e63e858ac197554abb646c1",
       "flows": null,
       "reason": "physical_usb",
       "detail": "The loopback cable and music hubs need a real player; no hardware touched."
@@ -938,7 +1038,7 @@
       "title": "The MODERN four-deck screen {modern}",
       "level": 2,
       "chapter": "four-decks.md",
-      "sha256": "37c5b400a31242574539c509aeb40d0bd38ba82438a95108e484984addea825f",
+      "sha256": "96c1e19588805876a7172131156eade34a74913fc7c261224c3ecb04316c9e24",
       "flows": [
         "nav-a-four-detail"
       ],
@@ -949,7 +1049,7 @@
       "title": "The side mark {modern}",
       "level": 3,
       "chapter": "four-decks.md",
-      "sha256": "a37b03d974774f50d40cd85a0803dc13a91acf951770c750aa9c99d41d65ddf8",
+      "sha256": "cd87ac88d8e07282feabe0ec4d532f24c1954331db1764356f3c5c5f8b2ab1c2",
       "flows": null,
       "reason": "informational",
       "detail": "Explains what the player shows or does; no separate navigation procedure is scripted for it."
@@ -978,11 +1078,22 @@
       "scope": "Scripted host excerpts with local snapshots; see REPORT-A.md for acceptance limits."
     },
     {
+      "section": "four-decks#unload-deck-3-or-4",
+      "title": "Unload deck 3 or 4 {modern}",
+      "level": 3,
+      "chapter": "four-decks.md",
+      "sha256": "e2ed94ec753643ee4d8afed4c93a00c71e0016455539721b3ba6f5899a002544",
+      "flows": [
+        "deck-unload"
+      ],
+      "scope": "Scripted excerpts only; assignment does not assert every operation in the section is captured."
+    },
+    {
       "section": "four-decks#info-source-and-utility-with-four-decks",
       "title": "INFO, SOURCE and UTILITY with four decks {modern}",
       "level": 2,
       "chapter": "four-decks.md",
-      "sha256": "77cd7de243a76ae884d1f5ea210d63162c1ebbe843bdf92bd36f29df808e4ea7",
+      "sha256": "55c084b52bab1220c0f0c703ee21e6aa71b16d1df1641459357a191501b6959f",
       "flows": [
         "nav-a-four-fullscreens"
       ],
@@ -993,11 +1104,31 @@
       "title": "What decks 3 and 4 can do {experimental}",
       "level": 2,
       "chapter": "four-decks.md",
-      "sha256": "1e98dfe10652b9e238f5fcd0dd9004e6e0f57c340daa5a4a6f3952d007aad75d",
+      "sha256": "e6a53780d702524d9fc5390a8e96c0ef62dd2c0fd8a7d261e2c36b9425a18a92",
       "flows": [
         "nav-c-player-3",
         "nav-c-player-4"
       ]
+    },
+    {
+      "section": "four-decks#the-jog-display",
+      "title": "The jog display {experimental}",
+      "level": 3,
+      "chapter": "four-decks.md",
+      "sha256": "7206e6cedfdec7a8e00ef9eb183e1ed9a396e42dfada1012ab18233f013993a4",
+      "flows": null,
+      "reason": "informational",
+      "detail": "Explains what the player shows or does; no separate navigation procedure is scripted for it."
+    },
+    {
+      "section": "four-decks#instant-doubles",
+      "title": "Instant Doubles {experimental}",
+      "level": 3,
+      "chapter": "four-decks.md",
+      "sha256": "10c0c114340a196956bf8cc32be951ca93d192df2ab8fcd90e6920e1b5d7de8e",
+      "flows": null,
+      "reason": "informational",
+      "detail": "Explains what the player shows or does; no separate navigation procedure is scripted for it."
     },
     {
       "section": "four-decks#sync-on-decks-3-and-4",
@@ -1015,7 +1146,7 @@
       "title": "Limits",
       "level": 2,
       "chapter": "four-decks.md",
-      "sha256": "dce2beab3ef68edb47852aef1cd2931cabaebfcd5eacb94c9a65b1a6e0222f98",
+      "sha256": "9db300b41389b04e2802a2c611b102b89a843c9ac96565d793fe71cbdabd4d36",
       "flows": null,
       "reason": "informational",
       "detail": "Format, readiness, master handover and experimental-limit reference; no additional navigation procedure."
@@ -1066,7 +1197,7 @@
       "title": "First start",
       "level": 2,
       "chapter": "getting-started.md",
-      "sha256": "5ba4fb5d23b36900e3763111b7570e003f7e33b5512f059089f68d8ba2e6fe16",
+      "sha256": "a3115699c3033b59220cd7bfc703dc056b11142b4eb56e1e060c8f0b6bd68394",
       "flows": [
         "b-first-menu"
       ],
@@ -1077,7 +1208,7 @@
       "title": "MODERN on first start {modern}",
       "level": 3,
       "chapter": "getting-started.md",
-      "sha256": "97a9649b4e583bb2866661523a5f8bf879173fc76ded60345a0e5744140771bb",
+      "sha256": "7ac854b7c8a24c695b374584f54c4ae6938004c683e590d34706eca69cc83f9e",
       "flows": [
         "b-first-menu",
         "deck-view",
@@ -1145,7 +1276,7 @@
       "title": "Browse section keys",
       "level": 2,
       "chapter": "hardware.md",
-      "sha256": "a6d5df3974a8a2c1d31ab038bcd0e069796b4dd4a126262378a6d818795564dc",
+      "sha256": "25e972f0b5a7c9e0aabf9ebcb286e252cff69f4ed593ff7f1c42b161e82d421f",
       "flows": [
         "b-browse-keys",
         "encoder-settings",
@@ -1158,7 +1289,7 @@
       "title": "The button above LINK",
       "level": 2,
       "chapter": "hardware.md",
-      "sha256": "0459b48db43f5558a75226231f4d252aa720dfc71f5c46f600b4ea5910e6e365",
+      "sha256": "709e80e507eeb773b129448e734ecaa80fc6aadc813439d5206083e79e76df8b",
       "flows": [
         "physical-above-link",
         "above-link-button",
@@ -1182,7 +1313,7 @@
       "title": "Deck keys",
       "level": 2,
       "chapter": "hardware.md",
-      "sha256": "8f2b4cb5f3e50ac03bc61d04b856b58805627b3643da10685d54331d72809223",
+      "sha256": "e6f66c7ac2a8fadfedfad22b5cd0e1611534430601671c8b021a808ae29da67f",
       "flows": [
         "b-master-tempo",
         "physical-key-sync",
@@ -1209,7 +1340,7 @@
       "title": "Stem pads",
       "level": 3,
       "chapter": "hardware.md",
-      "sha256": "e12ad74fb2a76e5d59b1fcea8cc7c0f890d276085061360ca5ae1b0390e3fb90",
+      "sha256": "f813eba37027ae7b850fc55956833a9feda5121158f302c6e270067dc9fed96f",
       "flows": [
         "stem-pads-values",
         "physical-stem-pads"
@@ -1221,7 +1352,7 @@
       "title": "Pad lights",
       "level": 3,
       "chapter": "hardware.md",
-      "sha256": "0863b58709f16769a1c2e378d4621b4f37592d2ca106c07993a398963585d769",
+      "sha256": "6ab79c488d637c1380eb6a1e0d9c56b996d8c3b5e5619f28c5e33a321c508b66",
       "flows": [
         "stem-pads-values",
         "physical-pad-mode-pages"
@@ -1303,7 +1434,7 @@
       "title": "STEMS",
       "level": 2,
       "chapter": "mods-menu.md",
-      "sha256": "23d1f87c15ff96713c4701eae1861c384a2bb4ca335fd6daf1bb2cc9b6d174e4",
+      "sha256": "c45afc789c8a9e13551386dbd98d40fd6e3ec87e9c166dcfe7a60729107900eb",
       "flows": [
         "mods-stems",
         "mods-stems-values",
@@ -1512,7 +1643,7 @@
       "title": "From the deck",
       "level": 3,
       "chapter": "performance.md",
-      "sha256": "a62e6fbeab98025828c49d083ae28d9e588b85bef51755ba6194e4bb5d3f8371",
+      "sha256": "f30f881de94c4ee176335286be9d97d6b54fc7dff05098287c97ac2fc3ef03c6",
       "flows": [
         "physical-key-sync"
       ],
@@ -1567,7 +1698,7 @@
       "title": "RAM tracks {experimental}",
       "level": 2,
       "chapter": "performance.md",
-      "sha256": "300a6c4f77adfa51f6d407d748b264b7723fdd9827b56a5d158a65bcd9661248",
+      "sha256": "4d5c81690718ef3509576ae21ab2376dca7f5818349358880034d75d9859d67d",
       "flows": [
         "ram-copy-error",
         "ram-tracks"
@@ -1612,7 +1743,7 @@
       "title": "Top bar {modern}",
       "level": 3,
       "chapter": "play-screen.md",
-      "sha256": "6f66ea4f9558cb2eaef48fa749257393f2ce87ed20cbc3b477322398d089b10d",
+      "sha256": "177829e3931995a2fe3332477ab5bcf0f52296c855881ed0ee2081a712033021",
       "flows": [
         "nav-a-four-stems",
         "nav-a-play-zoom-time"
@@ -1634,22 +1765,52 @@
       "title": "Deck column and waveform lanes {modern}",
       "level": 3,
       "chapter": "play-screen.md",
-      "sha256": "41b279e922d85a63a20c573a69bcc2ef3df1813e790c403fa438ecbe61557bea",
+      "sha256": "4e6c1e5e43742026f20748d15543d196079888dfc62b3993033e97a2129f7d24",
       "flows": [
         "nav-a-play-zoom-time"
       ],
       "scope": "Scripted host excerpts with local snapshots; see REPORT-A.md for acceptance limits."
     },
     {
+      "section": "play-screen#phase-meter-cue-names-and-deck-status",
+      "title": "Phase meter, cue names and deck status {modern}",
+      "level": 3,
+      "chapter": "play-screen.md",
+      "sha256": "15b98af0c9168f2169aeb79f6c155d2348075747feb0d81f847942fe4115ea09",
+      "flows": null,
+      "reason": "informational",
+      "detail": "Explains what the player shows or does; no separate navigation procedure is scripted for it."
+    },
+    {
+      "section": "play-screen#look-ahead-in-a-playing-track",
+      "title": "Look ahead in a playing track {modern}",
+      "level": 3,
+      "chapter": "play-screen.md",
+      "sha256": "4ccc712015f5e192c1a23f254a8da9c2ac46ab1bb929437cf30e6571ed657be2",
+      "flows": null,
+      "reason": "informational",
+      "detail": "Explains what the player shows or does; no separate navigation procedure is scripted for it."
+    },
+    {
       "section": "play-screen#deck-strip",
       "title": "Deck strip {modern}",
       "level": 3,
       "chapter": "play-screen.md",
-      "sha256": "00d9aed820c2353b975c91110f5e53d96a7cefbcb974ae378150c42dd0fc7798",
+      "sha256": "55a7c1e334a8f4c4156aef0575bec6c112fa9f486ae11a7801f59f6f8c56fce0",
       "flows": [
         "nav-a-play-zoom-time"
       ],
       "scope": "Scripted host excerpts with local snapshots; see REPORT-A.md for acceptance limits."
+    },
+    {
+      "section": "play-screen#phrases",
+      "title": "Phrases {modern}",
+      "level": 3,
+      "chapter": "play-screen.md",
+      "sha256": "da0b0d46106affe4f97439149f509f64e85142bd72cd4de7d33dab225f05ca75",
+      "flows": null,
+      "reason": "informational",
+      "detail": "Explains what the player shows or does; no separate navigation procedure is scripted for it."
     },
     {
       "section": "play-screen#key-and-key-sync",
@@ -1678,7 +1839,7 @@
       "title": "Notices {modern}",
       "level": 3,
       "chapter": "play-screen.md",
-      "sha256": "53fe5a621ed6c0830078e8606a9014f0c36fa3236ca49590ee40906f6636276e",
+      "sha256": "0ee748480e2601a922b81a28d6446555473925b13b199e6522de078273a90f76",
       "flows": [
         "nav-a-choose-track-error"
       ],
@@ -1689,7 +1850,7 @@
       "title": "SHORTCUT {modern}",
       "level": 2,
       "chapter": "play-screen.md",
-      "sha256": "0eb1aace4491fa0c960853f7043a3475d1fd3effb23f6c45977d06e4723bebe8",
+      "sha256": "708ca931315c1916a4ac7bef23521ce2b3968870c541d315e411c02dec46faaf",
       "flows": [
         "shortcut"
       ],
@@ -1723,7 +1884,7 @@
       "title": "If something looks wrong",
       "level": 2,
       "chapter": "play-screen.md",
-      "sha256": "328ac4703c0ca50d7b579f4d1e5281d29cb075af20a06f9fa05003007286aab6",
+      "sha256": "99f57f42a6a3204c93ddb6614be7fe91c9bc93d5b25207338ccbc1520e04a218",
       "flows": [
         "nav-a-playing-key"
       ],
@@ -1745,7 +1906,7 @@
       "title": "MODERN and CLASSIC",
       "level": 2,
       "chapter": "screen-and-themes.md",
-      "sha256": "cbf4291a461b56d615499857b7de4d8fd92214d8b5de92896923c4ac430b235b",
+      "sha256": "7af95e78b8e2f5c36b3f076e649a320d403c79ceeebd0a37a563911611ef73d1",
       "flows": [
         "interface-choice",
         "physical-above-link"
@@ -1851,7 +2012,7 @@
       "title": "Key match colours and key before title",
       "level": 3,
       "chapter": "screen-and-themes.md",
-      "sha256": "a4a016d6c10ee1ddff27135656e062602939ede23415d68e02f5758b7435c9dd",
+      "sha256": "127bb17a8cbecf05bbc29a48d139776acdb0c52e01bb06a4ff86c30e81cf1092",
       "flows": [
         "mods-screen-values-all"
       ],
@@ -1934,7 +2095,7 @@
       "title": "Prepare stems",
       "level": 2,
       "chapter": "stems.md",
-      "sha256": "2367c6466d07d2b87753e52545ed042ea92d97295466fc831d808f08f3a455ab",
+      "sha256": "174eb1d90c4b0127ad9f0b682b7d147f8fd8abe6643685687e52ccb6d1a48394",
       "flows": null,
       "reason": "desktop_platform",
       "detail": "Preparation and media copy take place in the desktop app and on USB."
@@ -1950,11 +2111,41 @@
       "detail": "Stems are made on the computer, in the app or in OverCue Desktop; no player action."
     },
     {
+      "section": "stems#stems-you-already-have",
+      "title": "Stems you already have",
+      "level": 3,
+      "chapter": "stems.md",
+      "sha256": "b7d58963d813eca4bd8e1f6296d7475583565e31a8656c4f8d33409f1fa120ba",
+      "flows": null,
+      "reason": "desktop_platform",
+      "detail": "Preparation and media copy take place in the desktop app and on USB."
+    },
+    {
+      "section": "stems#four-stem-sets",
+      "title": "Four-stem sets",
+      "level": 3,
+      "chapter": "stems.md",
+      "sha256": "962821011d852955a3c7fab6aca244e8d85b5028355c8ff3a508a49fe10c60d6",
+      "flows": null,
+      "reason": "desktop_platform",
+      "detail": "Preparation and media copy take place in the desktop app and on USB."
+    },
+    {
       "section": "stems#stems-are-held-in-memory",
       "title": "Stems are held in memory",
       "level": 3,
       "chapter": "stems.md",
-      "sha256": "d34fd92f0a3609c7b71fc085024e74b99e1be4c46c1b0cf1a199420c45bc478d",
+      "sha256": "72b6b62c5c8d88fb9521f2db7db02a8fb5c4c13bc247b09a5120fe0a7a57f4d3",
+      "flows": null,
+      "reason": "informational",
+      "detail": "Explains what the player shows or does; no separate navigation procedure is scripted for it."
+    },
+    {
+      "section": "stems#right-after-a-big-jump",
+      "title": "Right after a big jump",
+      "level": 3,
+      "chapter": "stems.md",
+      "sha256": "5fa775a363ec84b8254948fd0412d1f423adb84f5159b8d22bdba893c1689818",
       "flows": null,
       "reason": "informational",
       "detail": "Explains what the player shows or does; no separate navigation procedure is scripted for it."
@@ -1974,7 +2165,7 @@
       "title": "Turn stems on",
       "level": 2,
       "chapter": "stems.md",
-      "sha256": "838c763c5841c7636da7a6e191b5dafdef116a46bc66bd127b49863edc9dcabf",
+      "sha256": "7662204be46cb4ed74bf171ffe5c2762eb8db1790d70b6bb54cb39a52cb985d8",
       "flows": [
         "nav-a-stem-toggle"
       ],
@@ -1985,7 +2176,7 @@
       "title": "Stem buttons on the play screen",
       "level": 2,
       "chapter": "stems.md",
-      "sha256": "97e3238eef20e21a076d05c891d8e2c74e1011a7894508d111ac39ebc02f07a2",
+      "sha256": "2206135a98487365390845d9cb1f3d51c94f34d986c1f55f37e446c4f30a516e",
       "flows": [
         "nav-a-stem-layouts"
       ],
@@ -1996,7 +2187,7 @@
       "title": "MODERN stem buttons {modern}",
       "level": 3,
       "chapter": "stems.md",
-      "sha256": "0827037ea8d8cc749a906c900d93f6d51c25dc777cf11f426287c6fd65840f6b",
+      "sha256": "f88b3934de07c0de731dc3cf2827e07413bcb3c465866d9186d158cfcac3bb3e",
       "flows": [
         "stem-mute-bypass"
       ],
@@ -2007,7 +2198,7 @@
       "title": "Stem buttons in 4 DECKS {modern}",
       "level": 3,
       "chapter": "stems.md",
-      "sha256": "fafc1e29240343b2c82b231cddf71b70985fd83ce78a672227ad97ff1a0ae647",
+      "sha256": "23b3270ea3d68bbe8833c958b720f0928185be8c9d18a8ae9fe739f0448e21e7",
       "flows": [
         "nav-a-four-stems"
       ],
@@ -2029,7 +2220,7 @@
       "title": "Stem pads",
       "level": 2,
       "chapter": "stems.md",
-      "sha256": "7883aa17202023aea08d65d50ec747b70c053e721e3a1fac167843199d6aba1e",
+      "sha256": "da5cb5cbf8f74687c6fdd01d114010a1be6346dddba5d9fcdb349a039aa6c2a9",
       "flows": [
         "physical-stem-pads",
         "stem-pads",
@@ -2042,7 +2233,7 @@
       "title": "Stem order",
       "level": 3,
       "chapter": "stems.md",
-      "sha256": "d74bda24e2ba7e808567360e8cf395e8288532afa40fc437ac7e2c112b531e76",
+      "sha256": "d10fdabcc484be074b9c050fd0dd5b4a90c96d0a29880312a0927ef7ed78ad63",
       "flows": [
         "mods-stems-values-all"
       ],
@@ -2053,7 +2244,7 @@
       "title": "Stem colours",
       "level": 2,
       "chapter": "stems.md",
-      "sha256": "b729f64e437f8314d3ce805a35f6bce72b5285f7ae237008979c2f4c99849954",
+      "sha256": "5c8a9379729fea8686a7322cab23e28892269d39b7b44aa2cc2f654d952abab1",
       "flows": [
         "stem-colours",
         "stem-colours-values"
@@ -2065,7 +2256,7 @@
       "title": "Stem readiness",
       "level": 2,
       "chapter": "stems.md",
-      "sha256": "462559cd343ef358c497fcc7f1b7a747afc4ba00a7811b9cd8ce549b98c001f2",
+      "sha256": "c7f0182319e118e4a9cf521a5194bffa4b232ebce57360bddc4a72256f58c5d4",
       "flows": [
         "nav-a-usb-setup"
       ],
@@ -2098,7 +2289,7 @@
       "title": "If stems do not play",
       "level": 2,
       "chapter": "stems.md",
-      "sha256": "994eb89d220118b8251396d9191911fba8200ad95498aa875b5b3417259a6714",
+      "sha256": "ed2a117a69c4dbca552d4eedb227f6ab0a2cdf42cb35be9f2bb28cc24f7ad842",
       "flows": [
         "nav-a-stem-toggle",
         "nav-a-stem-layouts"
@@ -2122,7 +2313,7 @@
       "title": "Stems on the USB",
       "level": 2,
       "chapter": "troubleshooting.md",
-      "sha256": "f92beae8fdc6cb5e5957ce737ebb075028a8029b9fecff9b45504f112193c130",
+      "sha256": "94097996097e8ec3865dd4a5aee30347c2c91fc155177e7b7de237da356069dd",
       "flows": [
         "b-stem-setup"
       ],
@@ -2133,7 +2324,7 @@
       "title": "Notices on the play screen {modern}",
       "level": 2,
       "chapter": "troubleshooting.md",
-      "sha256": "eb920e9191de66e00db899c488230ab540b2d5103b1df0017a6fbcf544230025",
+      "sha256": "51014019e1e30ae68ead5c9cd0b29e6e09ac39bc9e4d4ef00f74051f8196a829",
       "flows": [
         "b-notice-load-recovery",
         "nav-c-notice-00",
@@ -2173,6 +2364,16 @@
       "scope": "Scripted host excerpts. Physical USB/boot/network/audio and closed stock UI remain separate platform acceptance; see REPORT-B.md for operation-level limits."
     },
     {
+      "section": "troubleshooting#if-a-deck-stays-in-loading",
+      "title": "If a deck stays in loading",
+      "level": 2,
+      "chapter": "troubleshooting.md",
+      "sha256": "3ab2f493c283bead4cc63169fda56fc5c733c8dafe2472f59a18eac80fa1ffff",
+      "flows": null,
+      "reason": "informational",
+      "detail": "Explains what the player shows or does; no separate navigation procedure is scripted for it."
+    },
+    {
       "section": "troubleshooting#the-players-own-warnings",
       "title": "The player's own warnings",
       "level": 2,
@@ -2191,6 +2392,16 @@
       "flows": null,
       "reason": "informational",
       "detail": "Explains the cable card; no player action in this section. Actual cable detection needs hardware."
+    },
+    {
+      "section": "troubleshooting#a-usb-that-became-read-only",
+      "title": "A USB that became read-only",
+      "level": 3,
+      "chapter": "troubleshooting.md",
+      "sha256": "897f0ae64f9d82e8adb0bf7ba0c605d71aa8e6c75b4dcace2a5e8d2e8c1bf0e7",
+      "flows": null,
+      "reason": "physical_usb",
+      "detail": "Hubs, cables and pulled sticks need physical USB."
     },
     {
       "section": "troubleshooting#when-settings-cannot-be-saved",
@@ -2222,6 +2433,26 @@
       "flows": null,
       "reason": "informational",
       "detail": "Explains automatically written diagnostic files; no on-player control. Actual USB diary persistence requires USB runtime."
+    },
+    {
+      "section": "troubleshooting#if-the-unit-stays-on-after-its-power-switch",
+      "title": "If the unit stays on after its power switch",
+      "level": 2,
+      "chapter": "troubleshooting.md",
+      "sha256": "593671747f6a38946662fc0638318048dc8c376f93c131f94beec2555bb6ac17",
+      "flows": null,
+      "reason": "informational",
+      "detail": "Explains what the player shows or does; no separate navigation procedure is scripted for it."
+    },
+    {
+      "section": "troubleshooting#if-the-player-stops-by-itself",
+      "title": "If the player stops by itself",
+      "level": 2,
+      "chapter": "troubleshooting.md",
+      "sha256": "fec7b3263d2a6f35d2d7598452bfd458b768029919572946f34d269d79b6135b",
+      "flows": null,
+      "reason": "informational",
+      "detail": "Explains what the player shows or does; no separate navigation procedure is scripted for it."
     },
     {
       "section": "troubleshooting#report-a-problem",

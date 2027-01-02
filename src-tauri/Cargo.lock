@@ -5138,7 +5138,7 @@ dependencies = [
 
 [[package]]
 name = "xz-mods-builder"
-version = "0.8.0"
+version = "0.9.0-community.1"
 dependencies = [
  "reqwest",
  "ring",

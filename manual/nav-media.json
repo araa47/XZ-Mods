@@ -1,5 +1,5 @@
 {
- "capture_inputs_sha256": "7692aa424ad0cf604d22b51c791f4c924e74ef40d2774b6188a3b10895163019",
+ "capture_inputs_sha256": "834b91bd46c9e721640363e03ce5009c6b7ea2230166ce399715e1ac77a446b3",
  "compositor_sha256": "6e1982915100c029ae4c8f1a2479e4b427224b976fa0d99ca355d1e254b09ccb",
  "controls": "out-v2",
  "crf": 30,
@@ -13,17 +13,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/about.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.452,
    "sha256": {
-    "capture": "d3ea4e3409bf2c934dafe2de727b6fea31a73c81bd60913ff68fa091c68c1e76",
+    "capture": "e797f5e0dba83cb7dd64820c4c31812d89a8a07875c6f80fa4498d95a776f06d",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "389de4d298c398fe8a710490462e2e74fcc016389d7fd016e4d1ea79d023deb7",
+    "poster": "cd38fae32e7165773acb827e615dad7fa60887fdd7816d1f572570b5a84f22b8",
     "script": "1ae1e1cea29000c794aa938d69a7b66dbf255a3dfad8bd42c2e7c44b5550a242",
-    "video": "e45680d091b7eadde38c642f0562826b582c88402f66bb6e6fd55743dab27b1a"
+    "video": "1a29bee9fa5fa5ce8f199e1287403adfe775300f9f82e927df6901613141ee26"
    },
    "steps": [
     {
@@ -56,17 +57,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/apps-setup.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.772,
    "sha256": {
-    "capture": "888b98e59da7514715d50d6d6c63e431197bec0cab0b7fdf895111aa4c2f0447",
+    "capture": "86659351d2d34b67ad5f269ed0ac81484e30f5e2ae4237348af7258ef89ec143",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "f42b99e494d5e60d764dfaf9a0d7966770ca69cf8c47a197eb33ee3204e06deb",
+    "poster": "84218af40f138bbdb14f1524a6f42ce495cb6fa324606a4329167258b6949637",
     "script": "f5b851b754e4d213a46e018a69da809ea73ba015084d7a2f9aaf6da1bb5152aa",
-    "video": "1aa90aa80fb329d99cd28cfe6f87cf2dc53a4e479ae066d7901ec637e135f1ce"
+    "video": "927962b6c18e983208d778bc0eae590b4992b19b81d398b986f52a7c00213898"
    },
    "steps": [
     {
@@ -105,9 +107,10 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/b-arcade.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 6.032,
    "sha256": {
-    "capture": "3e06e0802f9f462e94dc6612e66476caa219305b0b8326f0f1abb91d5e190194",
+    "capture": "485ca8ab3205f0a54da40acca998d6638eeb3195aac41c2a87d2e4ee82b4eca5",
     "clips": {
      "left-cue": "54bdd617ea5b49bb8cbfe54093e985361dacb8e259b44804a7bddf22bb54e0ab",
      "left-pad-g": "1e44ff22a73e68ae4bd6939936b978b5fbdaa08764d59e707361163c1842114c",
@@ -115,9 +118,9 @@
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "f9486ab0d40e8d7b96a8e26db0c8231755fa4e777542a9e6b1b5b98c53dce347",
+    "poster": "155e7fa12ac01a111e02bb511eac18ea97582b28435899f17c14350fcab3bacb",
     "script": "337ae51cee41a2be1f93ec5675575ea98cb43b69b3a5b0d36b969d78b83eb07a",
-    "video": "84029a7267883de2bfdd9492cb82469535a5f139126d144f1da023597e8f8bad"
+    "video": "4ff593403ba2a9f3d4058adb9d2751460570d08bb63cb41ee5fd1b92d679c4cb"
    },
    "steps": [
     {
@@ -177,9 +180,10 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/b-browse-keys.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 8.512,
    "sha256": {
-    "capture": "01cad49329df97ae378c5bf41457e09393de4c7c3ee874659e749669b356fe5d",
+    "capture": "4f9e119d9c35450185df5866dd58da616bd0101d37fd3ae8daf018ee31dcbaac",
     "clips": {
      "back": "43c62a9237d47d6868cbdb573fce2dc39d867658233bf69c63fce1843bc6ad13",
      "info": "dc9e7ab30394ba3fa7141e25303dcbf5a2527cb6408df2750105670cc7cf9521",
@@ -187,9 +191,9 @@
      "shortcut": "88e54d50e6f8a28baa6b37de8f308a6a9fa2a9759cd6646b9ab8f3001347d6d8",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "c4848a1872a0224e78c6d433cf8c146b8955cee5d82d08374b2f8190b88df609",
+    "poster": "e3bf8e0205e49401e85699f46540611bc03e556bc4f3625bec2478f8fb31c979",
     "script": "350aa1d94eae8f6f05260f0bd49ac838c8c97898e43e180fc221fae4691ab477",
-    "video": "14effaa990f7c68e183f3ef529fe7e8828e9df879abf486fa837df843a0ca87a"
+    "video": "146cb4c83167f1beca966e475f185de72018588bd8ccf2eae13b426410ce903c"
    },
    "steps": [
     {
@@ -257,18 +261,19 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/b-deck-error-recovery.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.232,
    "sha256": {
-    "capture": "85845c9c01251732cefa239b647338e364b115134188ce0d616994adac524492",
+    "capture": "6423fc58397bcb1399621ccbc6162b1a5ef5dcafda20f9551eb5a56b618e65f8",
     "clips": {
      "back": "43c62a9237d47d6868cbdb573fce2dc39d867658233bf69c63fce1843bc6ad13",
      "load": "def377c8e04ff052b98b95e970e444182a0696d8c658c69278d8160ceeb0b785",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "324f0472001792bd22d2702ab59201e1947962541613dcb8cbe070858da1c3be",
+    "poster": "2f03c2c61d63135b889408e0179f80dee341d12ab96825134277f1c26c82143d",
     "script": "b087c7a7ef4538527c1dc7f01d533d4ae444a7fbdf2201bdb3ac86c731a1d66d",
-    "video": "eb6e32d599d5b4111e998efce68f2e57a9ea33c0b1f9a693d198382da7c3e934"
+    "video": "a0ba1172759aecd22b5a28786f31244c8bcf6829457984d57179733695129cb3"
    },
    "steps": [
     {
@@ -304,9 +309,10 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/b-first-menu.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 6.072,
    "sha256": {
-    "capture": "596a090e1e68b7991b9c735e211d618e9770654014b4b4dd07055beb70144770",
+    "capture": "fe3571bad5a343cb80c7ff627027761415d44afd8d54b00a9538f1cecad1bc7a",
     "clips": {
      "back": "43c62a9237d47d6868cbdb573fce2dc39d867658233bf69c63fce1843bc6ad13",
      "browse": "8ab3144d1e0424e71d135a23df83a0d522160710c36d09a208b7c2109f79bb8b",
@@ -315,9 +321,9 @@
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "ff067e9209d086334cbf512ea13ddbbd5293b3bd58e2361a9b41ca7179b94bde",
+    "poster": "e258dd9e8e90ac0804f1000ca0fb0decf1721ba0b3edd9e564c4f61279557e89",
     "script": "ed476e2e1a062b6cb211b822cfd7e65f1ffde0c035dbad98f1253597fda5f273",
-    "video": "e0b787b1a06b5f42224e12595dc5429f4ce47febf5fd6fa03b9e2e9ae4f0c8f8"
+    "video": "11db42a245c6bcd4acab665401184e9022bd50cd8ac00a1c27dfcba22aaa0a4a"
    },
    "steps": [
     {
@@ -370,18 +376,19 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/b-master-tempo.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 2.352,
    "sha256": {
-    "capture": "90928f9e3a0c9b9251a9054f1a3b8e51bc940b9ccc8b1eb5cc63a98cf52f7d66",
+    "capture": "92e2583b43ac275562b17170cf0e20bb6a86d9b33c8c4a6b85180132400be14a",
     "clips": {
      "left-master-tempo": "f942376bed3baca68b85793f79f1c4c8fa813cd87605a87951d9f7d9730b99dc",
      "left-shift": "2666c7eb987bd64375363a71188f773510441ce48c1904ad05e9ea84de3ac146",
      "left-sync": "b23e38c6f68a2f420c499209f5e91af1fca3e7f0278e54f75165da759772af78",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "b74eed769687eca5ab0346a5cc9f5ed0cea534c42cbd689d2810a20df4f30a4a",
+    "poster": "ba87821cc74175d9841920957d5a50a3402170831e5ca5753353140211729a21",
     "script": "26cd88c053fdecf4ba712dee62aba5f7ed3aae6bdcc4633946b699e243dbd051",
-    "video": "7b5dda750524e4cb6eb619509e84b60ae6b719bb187e714cfe5ab277a25db94e"
+    "video": "0daf809898862f748f9d172d287cb8400f95051213bb4aaa919f4e01a131c7da"
    },
    "steps": [
     {
@@ -407,9 +414,10 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/b-notice-load-recovery.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.212,
    "sha256": {
-    "capture": "20468fd5dffa8d69a8a2fcdb3bd5764781566b1fe03e1b30ff59ec481312dd3f",
+    "capture": "4f8d1f0957fc4bde2dd05ee8be234f41003cbe10955b449ca0fc1071c3d863f0",
     "clips": {
      "back": "43c62a9237d47d6868cbdb573fce2dc39d867658233bf69c63fce1843bc6ad13",
      "browse": "8ab3144d1e0424e71d135a23df83a0d522160710c36d09a208b7c2109f79bb8b",
@@ -417,9 +425,9 @@
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "324f0472001792bd22d2702ab59201e1947962541613dcb8cbe070858da1c3be",
+    "poster": "680041f90a71c97472218059d1f69b9c8b68894d9f9999c6c1957111a4520667",
     "script": "bfa1edf14dfd2638c1b0e0bccaf92a7166aee7d06b14cc86ab4fe1cdddbe2804",
-    "video": "d4be8c486ecb96548f4e74c35a92b5b171199fd41a55cc3290ba4c87ce29071f"
+    "video": "4b85ef9ec40958d4a6cec1aeded16ba951530fbf29ea123fcd312f1e31a4a959"
    },
    "steps": [
     {
@@ -452,17 +460,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/b-profile-rescan.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 4.592,
    "sha256": {
-    "capture": "f5dc62324f979601b1623cf2b84ce331e658b5e30daa430e518ff81eaf246d1f",
+    "capture": "0ae17efaae24650f087a75972e20d68ee46aa72679d7be5f7d31b3748e647150",
     "clips": {
      "back": "43c62a9237d47d6868cbdb573fce2dc39d867658233bf69c63fce1843bc6ad13",
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "34ff990e67a6c69b708eabd7c9831c1e8add3c4ac58971f2d6640a92d9318daa",
+    "poster": "bf565c0f47d1a917914863ebccb5692c82eedf0fe98e1f7ff338607304222b49",
     "script": "6737f21d4eaab9290adeac033c8e3413b94966288d084e06332f19ffd73d6cef",
-    "video": "6ed895d402c4e48d12be059c8579cab58c8084fd05069e2307f48e7e83cacc54"
+    "video": "37d38d4a8b1100b752c9d35c03b06de17ba329f998b8df389bbcd8044d0883e1"
    },
    "steps": [
     {
@@ -504,18 +513,19 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/b-rider.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 7.212,
    "sha256": {
-    "capture": "82f9ca0c393e432b079f1ae89adba18c20486cd37ec6853eda90a314f7d358ae",
+    "capture": "de697a9a0d61d1d61242f6862a74f85e50912139d5a2c1f7d49907dfd6fff635",
     "clips": {
      "left-cue": "54bdd617ea5b49bb8cbfe54093e985361dacb8e259b44804a7bddf22bb54e0ab",
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "f4d6e8dfa335984edcc5a43534b83f95a113a7a8d3a8b828f3a30c4e5c7f88d2",
+    "poster": "845a395a86800687b6f76afe78966aa72f954c086a056dddc0c6d2716dcd17af",
     "script": "529c9c91a92712caa6ff925bf4aced64644b9e503ab417232877e7b639c02a76",
-    "video": "f72c896f0aee234950886e7edb33847e2966626d84e8322f4fd4a0ec9b1011e0"
+    "video": "8674cc1dfb52872c9767cf1f77ac871f691a8c9438a86bb99fd42e60d3809c64"
    },
    "steps": [
     {
@@ -581,16 +591,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/b-save-recovery.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 6.572,
    "sha256": {
-    "capture": "57847b807781d9be638fbee0295aa2f1a969db5b23d16ea3b1d50d2a69815642",
+    "capture": "cddeeac99cb3646afb6e130f8329b4a7723db8ee13876fcf059981e6b549bb72",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "adc3ec959731a715b17e0ba898255c3da4d92789d31f2eb06acee55d8d8e869e",
+    "poster": "bd33f84ec251f716aebe8549777f0a2edbe508ab88bb6b4df1ffaa4ee274a370",
     "script": "0830ee5b04140a1954568a478adfe21a156469261942668d630743bd3dd56429",
-    "video": "fbfd08cfe53ad4599f243a01959e0eebdb75f176a6c8a74af9547d032d9d6755"
+    "video": "d62cbd02a0c0aefbb521e2a927da4806c43842a6aedeb4e2dd41686bed830ce1"
    },
    "steps": [
     {
@@ -626,16 +637,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/b-stem-setup.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 5.632,
    "sha256": {
-    "capture": "741f72f4ae4118c7b65743db88465eff1d314f44e015215dc4b7750d562c57b0",
+    "capture": "90588f0262b5a79c16cc944df5174cee5d691bdc2a583c719c25033010fbad12",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "adc3ec959731a715b17e0ba898255c3da4d92789d31f2eb06acee55d8d8e869e",
+    "poster": "bd33f84ec251f716aebe8549777f0a2edbe508ab88bb6b4df1ffaa4ee274a370",
     "script": "af50575c7006fa9864cedbb6c79d47edafbc116294edb30db286fef3f4503d12",
-    "video": "db19814d3e300e3c0585f7244df3bc264571e98adffa7ba78663893907d0b833"
+    "video": "560d0c5c6db0bc2975da404a80df2779bee8f9ebf261cfeb3d26827c71baff2d"
    },
    "steps": [
     {
@@ -684,17 +696,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/b-theme-recovery.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 20.172,
    "sha256": {
-    "capture": "dab8709e9a5011f5e617e0710d2f8fc30d62d74ddeeb28453584178f12d5994b",
+    "capture": "637cc9789cee66c08cc4fca09ea7e9d02599f4d9cef94e59fbfe1b4dba2b9357",
     "clips": {
      "back": "43c62a9237d47d6868cbdb573fce2dc39d867658233bf69c63fce1843bc6ad13",
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "69fa75907b3b9fc7ac1a93b10367129983d4189defeae9d6be1b0ea643fc9f90",
+    "poster": "c9a1310afe7335cf1f220d2e2117b6db72784f078c4feb7d731d5ef5b43bd89d",
     "script": "4501084793d970d3c232f5def88f6c21ec5626727ab7ff383f645e83b51fe1f7",
-    "video": "76059985f8ddc94ec92bcf3dc829d206eaaa3e286a58ebd2d677d709a3d82277"
+    "video": "cd87c95f7c4018e1b42748df5b2ea9551782da2d1105c24d87872d760017ab90"
    },
    "steps": [
     {
@@ -855,17 +868,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/band-colours.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.452,
    "sha256": {
-    "capture": "a16e36e28681b2560169f6235b068d27d921213d233b6ced719e548c0785eb4c",
+    "capture": "f78906759e4814abec6ffebac646c727cb1dbc259d4d1f46bb8303941b71108b",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "9f51f57453a90719b42ae69e4fc38e440141a271649f765333587c21af804c24",
+    "poster": "7326f948b2cf34839dee11a504e7fbaf16de03a889e19a6cf03eb7daefbc451d",
     "script": "803a1ac4dfe396962eec733b9f54781d26e7565a450124c9c9bfbce51d7c4b6c",
-    "video": "c6895c075f9916d587992f5faa6ef7730f09fd5591a12eae1b824e554f8adaf4"
+    "video": "aab79f11b376323348445f6766bd475517be5b5c6f62e785fc4efb782738f3a3"
    },
    "steps": [
     {
@@ -898,17 +912,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/beat-jump.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.452,
    "sha256": {
-    "capture": "e4ba474c46fdb79a1b3fb73c5ced6f9331c2dd533c328ec62354a495ca18f03e",
+    "capture": "a73d671043b6e2284e333d6c6bd2aad40389bfa6115e41480d5842a044cfbe9a",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "652a2d4a8884e26b00b1cfe94ec87ab7f4bdf58f278ef6389a67ecb23e238e88",
+    "poster": "af62ef1c36abb9936f7e6c6ec71de0133303c55fcdeb8e5761abe7393994981a",
     "script": "7dd53eba75a5ef011f8bef62e4a4f211b2486aa72b2e1382d6ded288a6a1c0f0",
-    "video": "ecdd7c1b84c2799b1aa9a77d924af348cb307909b1cb86c0d2f60373236e5d5a"
+    "video": "5e9fdd391c05a07471433f4188053f8e864b577e1ee705fd0ce7d8dec24c63c0"
    },
    "steps": [
     {
@@ -941,17 +956,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/beat-jump-pages.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 13.532,
    "sha256": {
-    "capture": "78d05aa9c4ceab2b3c627d523beed5d1057032514da4b041ea2fe3dd94f5e4a4",
+    "capture": "a6cfeaa19750e9281ba61a1aaace2a57272cd6d2fd5a63442ab84111efc92f88",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "4e28c90959e315da06f951f5707d5aee07b3fad08f06792df8ace7b44da85a85",
+    "poster": "355eb4805c0386dbe45591dba2006e8bb2bd0028ee0e2df8f2ff94ea77a47972",
     "script": "e6d8d197e91b718517e8dae036217aa13929a2fe6f5ca85f578a15d7b0c56dd4",
-    "video": "76e9f1ce708352b740a585ffa1ada3f63d77f97aaf2750335891c2bae31c213e"
+    "video": "2c1d3bed5a4ccc3b33c8152708ab85038af74a2af308f81e3599ac4bb8b75f3c"
    },
    "steps": [
     {
@@ -996,18 +1012,19 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/browse-category-folder.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 5.612,
    "sha256": {
-    "capture": "69632746d7cb8ce40a3ca1b337f14665f0101257136a10c086c304641937dfa0",
+    "capture": "6bc90a5fb3fe31373876fbac0fbcc99ee5a83f4ea15447df255d367c36ac552f",
     "clips": {
      "back": "43c62a9237d47d6868cbdb573fce2dc39d867658233bf69c63fce1843bc6ad13",
      "browse": "8ab3144d1e0424e71d135a23df83a0d522160710c36d09a208b7c2109f79bb8b",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "c6a4b0a67f6bfd18e7158b121af69afdf381c40b75964670fdd48dbcc0da5cc3",
+    "poster": "162e0b7075dd3b745caa25519869468cb22497d4346fb42bb5aa0f056fe2a26a",
     "script": "9f650b8ea273248dc261e5f422fdc4855b332237342ee1057eda4544f6a3ede5",
-    "video": "14ca33b74b87527dae6698842abddba3157624e8fc64ea8f2ca75f1a6233f2dc"
+    "video": "b4e196973f2b6e9872a562fd9f47ed27152043de550d491b6c23733abfd0122f"
    },
    "steps": [
     {
@@ -1045,18 +1062,19 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/browse-cue-loop-load.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 4.052,
    "sha256": {
-    "capture": "1a42f95618e76c97192ff565bd280a1b9c60b41359defd2cf71eac7427f84175",
+    "capture": "49b3e30ebaf67cecbb44d702631a7892e2b9b98502b26daf17f2bf24b3cb5daf",
     "clips": {
      "browse": "8ab3144d1e0424e71d135a23df83a0d522160710c36d09a208b7c2109f79bb8b",
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "e1809607cd3464467febd211074268a98b7ab2d84feb01a681d24349e7c3044e",
+    "poster": "81f2966d432e03b043f4b8dfcd4b1c8feb4c02eb5c58632c1b4e6a8b59e23aca",
     "script": "74a785a56fdd6a376281a7ac40ea1372d3d368ddb22b3648624c5f5980783394",
-    "video": "530093c294b0c2af61ad18aa118dc26fbf34a2e487a95ee9f47526c802d1541c"
+    "video": "a580591514e5d33622a22964c7acb7fbab6cb49c2dfbf6d26b5843ebd674c4c1"
    },
    "steps": [
     {
@@ -1094,9 +1112,10 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/browse-load.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 4.112,
    "sha256": {
-    "capture": "e72bd837e8035b340f81b99893f0e9a996cfc4a021d0f1e1c87d284dc3ea80f6",
+    "capture": "82b14e44e72bf6a2a1472a5d304ee405f9712672a4977e395098ffc16bc0da76",
     "clips": {
      "back": "43c62a9237d47d6868cbdb573fce2dc39d867658233bf69c63fce1843bc6ad13",
      "browse": "8ab3144d1e0424e71d135a23df83a0d522160710c36d09a208b7c2109f79bb8b",
@@ -1104,9 +1123,9 @@
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "7a3ef6a84f4e24bba5185252e8b25c2f3c0b32837c909e5e4307e7f803a50e19",
+    "poster": "4cc097b4c626869662b6f28a0c7223af0ce6f37054b4fbb9b75d6318e4429d66",
     "script": "77398a492c5c17f1c656f5ecc61f33a42a00a2d6600dd43360b61b1486bfabec",
-    "video": "776cef211e1481b4152c49a80bbd9632a3266e0818570fc3263bc4449d873e27"
+    "video": "e5986d28ab21f91efb70d2538ce36a8896555953990d3ff57976a608a2a70475"
    },
    "steps": [
     {
@@ -1142,16 +1161,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/browse-rating-edit.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 4.612,
    "sha256": {
-    "capture": "bfc1fbe282206a090db2b0b1384a0ce8b012d288f4622f28558591d6cbdaf86c",
+    "capture": "9ce1a4917aa1042e60abea6c74fe3e63056ed85ad3374a0df85237601cfc9ded",
     "clips": {
      "info": "dc9e7ab30394ba3fa7141e25303dcbf5a2527cb6408df2750105670cc7cf9521",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "2ba2d841fa9a506a3d64377afb341bfa3af8452174fd14d52295b86245c4ef88",
+    "poster": "fdee3cf7d8d8e92dca38fe315ea824134603777c67b90a2b9e4864921a887e06",
     "script": "e0f38be43dbfeb3054e817bab91d14ecf23bd7ab56dd27ad1997e74ec18cf3c6",
-    "video": "6544f8990a433fa3076321828190f250ed67f1fc85bd418b99e4f74e370c3eb4"
+    "video": "2918aacf4f8b636d36a0e83605ea6de3888966df9ea66e35d8a734d4f7a355ca"
    },
    "steps": [
     {
@@ -1190,15 +1210,16 @@
    "h": 480,
    "interface": "classic overlay over retained stock capture",
    "poster": "assets/manual/nav/classic-overlays-analog.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.152,
    "sha256": {
     "capture": "a4de5cdcb68be50d4f89f1f4ecfe9a3667ffeb4e7a0bcd3a8d3b20d9e91bb7ba",
     "clips": {
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "07f890bd447433e3ab5d86427cfb1cea31fc068706a2299a8e75358daa89d3e3",
+    "poster": "e00541a6f9f8a95dc0f5a55abd97c19b04a3b079cb37d186d1a80ba0cec501bc",
     "script": "032978cee2f8279ed910a834c53c6c4bf8038ef3a0cd7d2fc06e53a584215505",
-    "video": "3dce30389b288e69fc413c23a9b803b7b8423281014382c12e8a71ea09f35796"
+    "video": "839c12c662b3d4c2d03c98808cbffa77dc474412fcd4c94b255acb9e59be659e"
    },
    "steps": [
     {
@@ -1221,15 +1242,16 @@
    "h": 480,
    "interface": "classic overlay over retained stock capture",
    "poster": "assets/manual/nav/classic-stems.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.072,
    "sha256": {
     "capture": "74cbadb18c7e4e3f38610c2bf82c9401114fbabf46c2569ea0c4bd0ce0972199",
     "clips": {
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "90bd9a6c9a0f4d3bf5c44018da363687b9fe4a39fcb4d8b8a68d195fb59885a1",
+    "poster": "3ca654a871d2033bcb2a7e987eaf4cf70fce3069aa5bee30b0bab38b5a30ad91",
     "script": "f864f32d655b350b88be1ef32da8716b49aa0fa657662ec126c90cd825428c73",
-    "video": "479180791254233532691941b68beeebcec613f69872de0f8cbcbc1eb2c040dc"
+    "video": "066c7edb0fe747151b22a1e1836249aaa961a3ebcdc4a3c6d3fac52a711d2bcf"
    },
    "steps": [
     {
@@ -1258,17 +1280,18 @@
    "h": 480,
    "interface": "classic mods panel",
    "poster": "assets/manual/nav/classic-themes.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 4.472,
    "sha256": {
-    "capture": "bab6434061d669eafd7349159be3f55c26688ea05bf264a9c503a354242f1f98",
+    "capture": "ed6ae97ba743ede7c06ef36a3a13257bef6a42eca746336d87d2d4ccf1989951",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "50986eae11f7cc47ebf846d6c7280d8d276cbcd9064f95218a7df8a05d97e957",
+    "poster": "cc2312bbb0c79edd2ea2f964d6b6b97b6f5813b2f4b65fe9b893f2edcf5df151",
     "script": "ff9e7c10454b088113b8235c59d2d026a1dd6bef7972e72515035322d4507131",
-    "video": "163f3913f2249c68c13075efa2440a46e5d2564a32c3619f003c4505d90cfcbf"
+    "video": "ee9d317f82590944ce6cd217dcdd001e28476b9f9ba33c45c3a30df39c88b879"
    },
    "steps": [
     {
@@ -1304,16 +1327,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/deck-view.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.732,
    "sha256": {
-    "capture": "77e4eb5dcfcc6a39b3c4c4a1b7609211948ce752221b194c99b8149b2108cf11",
+    "capture": "1b267ac0b4376baa8ddc899410b869bdf5153777bd690f0f36eb72a4bd741b53",
     "clips": {
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "75ec948e3756ffcb49c24c1b6dbdb867231d5deaf6fefc7d8f5a2c4b77a75bc8",
+    "poster": "5d9087001569c926d97c0be406d674e8d10ceae31f714917ecc4bc25020f7ef7",
     "script": "d4ee41529b058b895c6ad4ea3ad10c6123fe50e5164fea985904463e8b4c54b2",
-    "video": "48ea9375751f5c62199656deb7a8bdb27a247bac25eb901abff9bd53d3ac5400"
+    "video": "e8914b5bfdde2c3c779dffaab7b634c0a3f2577605d938f386cacf68e90e5969"
    },
    "steps": [
     {
@@ -1338,17 +1362,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/dj-profile.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.972,
    "sha256": {
-    "capture": "3b4fcb10f3a52d76f4e08b5747c2ff1b4ee7eb553575af718af934bed712ef50",
+    "capture": "f675c692d185e7bf1caaff7b86a4ddbf2c6502aab97952ac0e4cc429094f3861",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "32d3e335060a7d599ced7382e11123f1e3b008e4e657a56bd3852f0b72d64112",
+    "poster": "662fbf984dc5184f87bf88804f4b7d87e6c98c797a79e7414ff416b3bd739d66",
     "script": "5e4eec0e5f1e1d7c97d9b1357689889a8056b1945cd0719d29bc9a00c235e9a3",
-    "video": "3bc8756f5b8e642ab28737e8d3355604e40a990fd3c5c948da9c5e9cd3231ae5"
+    "video": "39e8316167986f9f202645421f6894e7d97cdc6216181da841ebedaffe831231"
    },
    "steps": [
     {
@@ -1384,16 +1409,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/dj-profile-create-switch.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 24.372,
    "sha256": {
-    "capture": "121353008f7d2c29e9b0bfae0062cf94472b9f91aae7358faf449568b72545c0",
+    "capture": "4a754dca7d30ecbd4dd08a8de60d074b6b219c695641246e7ff06444553ec7a7",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "a2ffd3149a98e1fc77004d23f0bb5e476aaca3d30b506aa790f18ad90065c677",
+    "poster": "deaa972b5c3661e18a2162e7909f5a71371ca2a35a88c10467e252fb8003dd5b",
     "script": "67af921980987623641865c1df60c0fe52f8ff00d8ef620b058f2d89ad5221cd",
-    "video": "434700c6ac6fa0b2353693a32e83cc561200cf9fe0b0dc48fab4d0ccd0713cce"
+    "video": "4e0ca0a2a23ceaa60b272b3486112f6b69825307b4c76b4f6ee15376a9ca70bb"
    },
    "steps": [
     {
@@ -1494,18 +1520,19 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/encoder-list.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 4.012,
    "sha256": {
-    "capture": "ab9e20a0326b4838d675fdf1a4dca37f3c2cefc26fc5d28a58429dcf41f9a313",
+    "capture": "dc2c744a7da9882c35201915bb481b84518ca457708e2402ace8e2d4e49a5c8e",
     "clips": {
      "back": "43c62a9237d47d6868cbdb573fce2dc39d867658233bf69c63fce1843bc6ad13",
      "browse": "8ab3144d1e0424e71d135a23df83a0d522160710c36d09a208b7c2109f79bb8b",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "578b555fe888e35c33807bdd71e6eeb5f763a3280a09000f378681ec357d3431",
+    "poster": "82777c38dda7282e7efd56ee823bf1870c6a6190aa1e5945fb263acedde2b2bf",
     "script": "4ff9941fadc50418e33a28372bf56284851957893d58ca81a0fcee37c8e2c961",
-    "video": "eb19c0bf9be71f892c9cdd474e122254f5d315ff656fbd3033bac6a3fcfa1199"
+    "video": "44cd2a9840e2d0a71d0a3c9ec06e34b0d6c1395a89d5deb22427e8a6fc1d4489"
    },
    "steps": [
     {
@@ -1538,18 +1565,19 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/encoder-settings.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 4.332,
    "sha256": {
-    "capture": "a332df3979e291a5aa922b0bccddcc119f9a306846b8144cf2a5006ba1a25b09",
+    "capture": "b8a949cc4405ddc4a4e7a1410d3e8b700ca16d3f0ec0ed3f789db64ae6553311",
     "clips": {
      "back": "43c62a9237d47d6868cbdb573fce2dc39d867658233bf69c63fce1843bc6ad13",
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "f06724cc109d3363865cc5959d5ff78e8d1f6eb1c316f2fd83116b9662f91a87",
+    "poster": "1cd48a64652dce5e181aa33f5cf6f7ef49513acc415b32292c1c77d2cae64fca",
     "script": "a5c9648c32cbfa154d42a94c8c42fe1d19c43ed5e4c5c8dcca9d9d210ad77e96",
-    "video": "903d44ad36c1ece4cc6aece084f1d24e58d7b52896b5b81fcc10e453e5369893"
+    "video": "81434eab591829d5866ac0ecbdb08b270c52c5f06f1459caf12e0a34a75c1375"
    },
    "steps": [
     {
@@ -1587,9 +1615,10 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/filter.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.912,
    "sha256": {
-    "capture": "38bd4079028e693b8d3dbc0815941b8127f2fef16932c4c6d8e6ce8c0c74ec5d",
+    "capture": "633c65bd6377dca9879df51561de5517ec46ca59f71738802a86000971dc89d3",
     "clips": {
      "back": "43c62a9237d47d6868cbdb573fce2dc39d867658233bf69c63fce1843bc6ad13",
      "browse": "8ab3144d1e0424e71d135a23df83a0d522160710c36d09a208b7c2109f79bb8b",
@@ -1597,9 +1626,9 @@
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7",
      "track-filter": "80b54aa62e142fdd90570e92a76c93ba210881c77d44369cc0379ca8ace31b0e"
     },
-    "poster": "85c2bac5a6e3789e1781bc340846e3a452141187d462516b61249daa5a87f463",
+    "poster": "6c5d7862ff4537452421d0e39b84b0900c865067897d633610f7a06e5ce298e6",
     "script": "b8dad5e72dda484d63645203baa2fc38c33346c57727d0c81ea6189992fded40",
-    "video": "a3ff531f54b25f289e4345a7dd22335ffedef45341fe8899a3b5999b0604f474"
+    "video": "f9453b625fe9b77f56ebf3caa5735a96b13859671c452ecbbf7a9bce3c14222b"
    },
    "steps": [
     {
@@ -1632,17 +1661,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/games.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.452,
    "sha256": {
-    "capture": "a5fff7ba9aef686b223ddab03a3e99fbc0d96c55773162daab83aec707bd7e13",
+    "capture": "141f41d047a94a3fc4b899e6f48e45ddc886714f21674cf88b86c5f366ac3250",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "3171f299f585bcb63747662bdfab2cbe1d8afd749c6f8c73e4141f812e41acea",
+    "poster": "72d7e94c680cfab1840ba23f00cc1139761b8747afabf0b81dfdbef5f9ad3f66",
     "script": "ab8fe1b2751bc0eaeade4a6f6d378de3384f925a0a96418b480a8ef7b35b998c",
-    "video": "0111449247cc338f4970d323d8bdff00a897a5c473fb76a2c6342469e017cfea"
+    "video": "5f8623faa97b48c1bfa5947cfbac2ac11006a7c1129de089b787c1b04dc1cf53"
    },
    "steps": [
     {
@@ -1674,16 +1704,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/interface-choice.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.572,
    "sha256": {
-    "capture": "786fd11d5e7258b0eabeb020a9de450d6952462b361538db1877603f2f8ceafb",
+    "capture": "ff6de09b33f88719cf5a229e4c6ec84422d426f783a6818559323b1f5a6b1dfa",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "6707df0bced39b25bddcc97bff32205a06ca735cd43965319a1d9900660d4ba4",
+    "poster": "29631fbfd8beded8086d90b3fb08a7a80a14cb1ba1142027fb96b5b5c31076c0",
     "script": "0048dcefead0636b9b3d37044a43a7d480a8268e893aac85dc54eb3091d0d7d5",
-    "video": "a4c7bc5a35ba30d409e2e2826b24159a71ab3923fcbcd7a529bbdd0cf365f20a"
+    "video": "384dd2048fa7dacce2dd3de8a60807163fb30298b7f9744ba8026d2c1c70fa13"
    },
    "steps": [
     {
@@ -1716,17 +1747,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/key-shift-sync.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 8.252,
    "sha256": {
-    "capture": "28096a64ae0d26b08aa915947b244b0bbd32c082b18e7f59ec4e078dcf360c15",
+    "capture": "db7c094939a9a866230af6a29294d77e297985bd1fa33d70feaf3cd2a701991d",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "a64104c538d6e170f56ad81e1d852c9f4dc44f181fdbb3a5710b7bff5ba16c9a",
+    "poster": "2a54ee9133bac58f5f6d8efc80722c942de31a29f7e483d9726188949157ca58",
     "script": "f5b7192474288594a041e2bff53cd74bde3b246802be68ac8f6f9157e43a0894",
-    "video": "b7c5468d12762fc2d416529bbc461d5bf1fcf201a650f80c6a448df42972f0fe"
+    "video": "b6f0e9a4c09f527e2cf12df83f55d8973f40c20c9d3a9ff47cdf298873f0e5d7"
    },
    "steps": [
     {
@@ -1771,17 +1803,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/keys.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.452,
    "sha256": {
-    "capture": "069d1e70f5b8adff79b6c7e6e910b24a39f1e7909b2b95dab62f6e28746fb676",
+    "capture": "a084de25b60933b47724376f0a47c2facdca111071650112a05f5e4debcc5f45",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "cd8491e0448b5b311c2fed2c86b5dd76111ebdd51424a66185610d7e3b77983b",
+    "poster": "1532803b7ae3ce1e088d19d7c353c32ef6b272ab8652c13f49f04a6e4ff22ffb",
     "script": "cc29ab771543cc22e189227d5834d1cc2c2fb4e43cdd0837463cd450ba8eb5fb",
-    "video": "2d267d7bb7428e56f6f79f4c7aff16d36d195b58cdb6c74d3e6f888e79c1a129"
+    "video": "491cd235b621139dfa9f7a2e9c93f92c2a3378ea0eb510646ef1fbf12bc3b5d0"
    },
    "steps": [
     {
@@ -1814,17 +1847,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/lamps-and-titles.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.452,
    "sha256": {
-    "capture": "c8acdb40ed22a38e25197fda97032a853b6db38d55a180ca6ab6bb7951ef329c",
+    "capture": "764d220d8de6731b4dc50780c02b1f3373d53735414a82140f08115ef207414d",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "4d0d16d40e6021f9636d6739e11e1474ab64a8decaff251b54ad4d39edc3c5cf",
+    "poster": "b8c93e05482d641857cac3585089bf067d3b1ec22dc37364c2b4432f69c3b89d",
     "script": "71961324b1f2b997d26bdf55ddda2192706a4d5eec02792bea1c97f2a56057c9",
-    "video": "c97b00074ae0120a18041b0739ea7ab2aa340cc295396567d4516f7f570a2e11"
+    "video": "d341fad9a2449c7de81c8522c91abbdf6f2b048c0b1aad3fa07c1d9dd4b5ac2b"
    },
    "steps": [
     {
@@ -1856,16 +1890,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/menu-close.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 7.612,
    "sha256": {
-    "capture": "3661715cc18061e718d635bd1f258fc238a4f068166bb12ba251326c5e199c1b",
+    "capture": "e525de3230b70b65cddf7a2324269683f09ee8a0002435a2348126b82d9a0e7d",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "e5d88b1c7c40bef2e3ac951fc98f87134c67d8ecc2a564386324848b37bbbaf6",
+    "poster": "5978c914f790d61521e69ae78ed4d0718dbaef49b760dde600d145bac5b2ed00",
     "script": "a9b4e333cd74bb86cbde63ca0e02a2e031c7583be763ab8454ae48ca253decb5",
-    "video": "04a952019168f07ae3f110d3ae00b9afa824841002a375ca4fd930e4c6e2bdb3"
+    "video": "b2f0eeda925120f671109af93042b9c3592cebab1c7d8d60f52cee8bc9e6c2d5"
    },
    "steps": [
     {
@@ -1923,18 +1958,19 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/mods-connect.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.632,
    "sha256": {
-    "capture": "2c7785aaa8095bc1d189e83b642b10d9b632aa895520a7a326eb8d6d3e3a409c",
+    "capture": "f37097b7d745ecd6d0a72476401196d8f5f886938e9944850d2126d945f93b7f",
     "clips": {
      "back": "43c62a9237d47d6868cbdb573fce2dc39d867658233bf69c63fce1843bc6ad13",
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "32ada32f96ad13bfbf5b71a1be3d5638539ea690d9ebbe3966ba931805307390",
+    "poster": "070a8b118313225716eb276ad1c1f9b22213cb83f43377f3ab4cf44d024d525b",
     "script": "fa76d05f3e1e8046f0c849a4b507ee1176a8c5912720bf200f0f4d5eec6857d2",
-    "video": "186ac56cbac170938900c0165ff271884858c550bdc973722cf9b0fcd5936a12"
+    "video": "fda5f0a64c502a00672b4737895478585ae9a7d90d1798bd02357c7d5a383f7c"
    },
    "steps": [
     {
@@ -1968,18 +2004,19 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/mods-extras.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.632,
    "sha256": {
-    "capture": "0838c1c0630b239a5a339f7418ef264deca76974113a26a0d8739507f8aef4f5",
+    "capture": "511371d0ac905da521c7e456451f5460bfef287a6e46d532f3e4a4a5b4124cab",
     "clips": {
      "back": "43c62a9237d47d6868cbdb573fce2dc39d867658233bf69c63fce1843bc6ad13",
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "32ada32f96ad13bfbf5b71a1be3d5638539ea690d9ebbe3966ba931805307390",
+    "poster": "070a8b118313225716eb276ad1c1f9b22213cb83f43377f3ab4cf44d024d525b",
     "script": "26e80ea76a043e83d0f975fb2193e97f3b37696a14ebc6f6bd5475cc595b372d",
-    "video": "779957fa630fb3805288452b49101739c9629582bea5ebd94b889025c982c683"
+    "video": "85527a700f1399c57aa8e349e89c3b81f1df0679334d5ab96b682add641154fd"
    },
    "steps": [
     {
@@ -2013,18 +2050,19 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/mods-four-decks.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.632,
    "sha256": {
-    "capture": "cf175795a74d499404bd9c3ab2c7cf8840c301d9c5d94d2335d4834bff0d71c9",
+    "capture": "b6f87df3fcd19fbfb4090b6317153215369e401414954b19f068e520478eefcc",
     "clips": {
      "back": "43c62a9237d47d6868cbdb573fce2dc39d867658233bf69c63fce1843bc6ad13",
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "32ada32f96ad13bfbf5b71a1be3d5638539ea690d9ebbe3966ba931805307390",
+    "poster": "070a8b118313225716eb276ad1c1f9b22213cb83f43377f3ab4cf44d024d525b",
     "script": "33ca1ef0cded9602d1b2faa382188d2276421fbee62ba8e0c112b66c9db67666",
-    "video": "195265e552cdac95fc167fbeb9cf759ecca08f6620e2849605c28c76894da93d"
+    "video": "92d4c3bad6c3bd24cf9a83b9af4aff529bfdb3aded1decc35362e6579e23c9c3"
    },
    "steps": [
     {
@@ -2058,18 +2096,19 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/mods-home.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.632,
    "sha256": {
-    "capture": "8b39e06bee468fffc08e19553385901d8b93d34fd8c5582905a062514fcd698e",
+    "capture": "41482ed21763cb4124b2c6c808568292e9a05d03365ed180de39a99c1e7c6df0",
     "clips": {
      "back": "43c62a9237d47d6868cbdb573fce2dc39d867658233bf69c63fce1843bc6ad13",
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "32ada32f96ad13bfbf5b71a1be3d5638539ea690d9ebbe3966ba931805307390",
+    "poster": "070a8b118313225716eb276ad1c1f9b22213cb83f43377f3ab4cf44d024d525b",
     "script": "e04c08a5f4b02171b45a956b533a8054eea5b5bb379462465cdcf8b5a5e90749",
-    "video": "df0d20e9a11640fe83959790fa0401dee7efaefc29f9d56467ee567d6ae71dbe"
+    "video": "dae595fb752d3251294d22c92e6f2a779a5b290c5f951f33a9db4f090d1493cb"
    },
    "steps": [
     {
@@ -2103,18 +2142,19 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/mods-play.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.632,
    "sha256": {
-    "capture": "2c177d2d2cd836d2d7556d1d2bd7de6c9ff908d8dc726f689348ce6afb11ac39",
+    "capture": "ca65a6f424afd94d64805c9d3980f11800b0d9f387548d2ee79ff3339ee46d53",
     "clips": {
      "back": "43c62a9237d47d6868cbdb573fce2dc39d867658233bf69c63fce1843bc6ad13",
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "32ada32f96ad13bfbf5b71a1be3d5638539ea690d9ebbe3966ba931805307390",
+    "poster": "070a8b118313225716eb276ad1c1f9b22213cb83f43377f3ab4cf44d024d525b",
     "script": "d866f08ad623647ca6ef4492e45b727672841df8d97ce0090400d43df24facf2",
-    "video": "873e9c66352abee7da611c81979c922565b6261764ee51d5c210d0d4b7d78458"
+    "video": "47fa91aa2dc159a1fe34abcb4896a871af7c989157cc53da7bbf36b07e8d491e"
    },
    "steps": [
     {
@@ -2148,18 +2188,19 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/mods-screen.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.632,
    "sha256": {
-    "capture": "ad9e30a4be385f0dfe2ba2fc8cfd065087ccd385b8679a55c8717c4082d1aedf",
+    "capture": "f1bb7f82ab638560762170e26233a54548366d48ea1a256a853944b0454eaa79",
     "clips": {
      "back": "43c62a9237d47d6868cbdb573fce2dc39d867658233bf69c63fce1843bc6ad13",
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "32ada32f96ad13bfbf5b71a1be3d5638539ea690d9ebbe3966ba931805307390",
+    "poster": "3a1eb5d2e6ec89a6a3c9c643c139f0ccf7bc0c820c5eb74e091435404238acbe",
     "script": "78c5d469f77361ba55853a999f492bf7852efb388d4782983c20ddecbe41a6a5",
-    "video": "e03c9bd4f393a4e015d3a703391cb074c50472006b777d504defa8cbbf39ad78"
+    "video": "e215601ff84e390a55342d46146e4df62e04d1d0bf9545bf231fc8984cb74c67"
    },
    "steps": [
     {
@@ -2191,16 +2232,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/mods-screen-values-all.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 9.292,
    "sha256": {
-    "capture": "957c8470f74dff27d322965df82ebf48e0395e1497065a8c2c9048b3e30bb6ac",
+    "capture": "ee884a040aa0cbc65f7e8e33aa81711e65c779c32b6027439dc1fd74d8725b74",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "fd6bb364b414893ed72fd1a4f3dab484c0c61e081916d7d729e42c5de42ca1dd",
+    "poster": "f42e3f5206eb8e424dc2f93092887ee6285b12b2c2901ac4cdc403d22f010f1e",
     "script": "d0d0983d6acd904436c7177118cd4805d5cff380a4cdcf53a31ca553b97adac1",
-    "video": "4b0320c9b8131c57d542f923fb48df02ff7c7d7d58ffa267402204463719d4d7"
+    "video": "42db6d1929b1e6df964f21bbe632a99c87ee8f57084d7c2e65bd72cff8f88791"
    },
    "steps": [
     {
@@ -2278,18 +2320,19 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/mods-stems.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.632,
    "sha256": {
-    "capture": "af503e0a41ee75a75af5334fdca86a6c56efd5d16aa85df4b56241a01a0c8e57",
+    "capture": "ed41cb36672e481345eeefbcfbfb40ccb8cdfd3cfca1dd5594efb79367ce9f94",
     "clips": {
      "back": "43c62a9237d47d6868cbdb573fce2dc39d867658233bf69c63fce1843bc6ad13",
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "32ada32f96ad13bfbf5b71a1be3d5638539ea690d9ebbe3966ba931805307390",
+    "poster": "070a8b118313225716eb276ad1c1f9b22213cb83f43377f3ab4cf44d024d525b",
     "script": "7149ade30a3c5365aa1b8e948e276469cc4a696a127238d3daa0cbf5252ba48e",
-    "video": "6a90718f442ee45b1a3d3d79338323070f40b7245cdfb5608b994ea79079d627"
+    "video": "c55938c23fa9b546703e6a4987e1553d6e0f8a33b0d12305948b9b33d42d4f61"
    },
    "steps": [
     {
@@ -2321,16 +2364,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/mods-stems-values-all.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 7.212,
    "sha256": {
-    "capture": "2a0e1e31454286f6274945271bbecd773a605520a8fab15d8f9812c0376287cd",
+    "capture": "1f282a209902cad2e7c4468afd697dc95c99f6889e71ebee2b99f2f19b06a4cf",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "c8b1256927b4ba95b7f0e447497d365e5c7a623004e7dab6b3e8ad09e4883a02",
+    "poster": "19b303754f7252d65c1ba72f919b417520353a791fcace57a04773328274b95d",
     "script": "764ca320bdd1d575421666b2d0ee2d9ac463e342865d6fdf96d05e56e4ba3a22",
-    "video": "4947887f045e885b67479a4dcce36c35844490365376561b260c732f22aa5c86"
+    "video": "6be09dde06cea91857c81f097ee0eb156ee146e1d9a3b122122af6497ecd1e7d"
    },
    "steps": [
     {
@@ -2391,17 +2435,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/my-house-setup.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.772,
    "sha256": {
-    "capture": "00655eae19deb3f51ed2b64a0fe5de9700a50762c7519b40b5d880d64fbb1d59",
+    "capture": "68434d652d03c1ebc9f4a4910f3497716681d0fa3ffcf99fe4959feba9ec1005",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "1db0d8c74a5cd08abd9b10cac7891f2a70b52a2fc3d45273faeb63bacc55a59c",
+    "poster": "4da6d187c4afcca83f890a1086fedcb0210f09b48b19133ce804ce3c7a154ce5",
     "script": "36e65f4b6f9a27ba291ddf7f06a8e22efc4d77954adefd2d687cfa2406680780",
-    "video": "aeb9cbe980f0ccbef79c1004c0cad72dcf923f9bbbdc6d07ad8d630e7403cb10"
+    "video": "a82f79713035fcba442528ae638640063e2429219805e7893e5499ae5ee63156"
    },
    "steps": [
     {
@@ -2438,17 +2483,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/my-settings-load-save.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 4.592,
    "sha256": {
-    "capture": "ad8f738028854cd952624952ff6b97cf7d186c5279753bc24142dbef0efe9c64",
+    "capture": "f942b43aa8d302eb242a46b9d5578092934556d6b485c2e610789f41dee6d78e",
     "clips": {
      "browse": "8ab3144d1e0424e71d135a23df83a0d522160710c36d09a208b7c2109f79bb8b",
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "af092afbef70b3af1975ad2489ceac8146bfe35b264a6d538c0a864ecd57edb9",
+    "poster": "3f6be96cc7264ac44385280e245f3823cc7ead3f6358f554d695843c6ea7be9f",
     "script": "c8b0a68fa10b286571134e0a80183f1fe0e108bd41fec24cf74831f7a0c88c1c",
-    "video": "00d7c32ca8b137c639ec8f6aa32308d09f70888f803e19b76d908bf207ac61bb"
+    "video": "92cef21682afd2a4eedd0b0c529355d32c19c74633e6f90941bcce5a78a9619b"
    },
    "steps": [
     {
@@ -2489,18 +2535,19 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/nav-a-browse-recovery.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 4.212,
    "sha256": {
-    "capture": "c574a237a4d81a8c1976f0975857055c866beb795edc5ad9973396ba255b3e4a",
+    "capture": "b8d17866e96bb8c0e83bf14aca67cb74b9a8b2be3af8aea5eda75d87b2ac482b",
     "clips": {
      "browse": "8ab3144d1e0424e71d135a23df83a0d522160710c36d09a208b7c2109f79bb8b",
      "load": "def377c8e04ff052b98b95e970e444182a0696d8c658c69278d8160ceeb0b785",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "f8beda6925f92b03eca4c77162541698226b410da2738a07b2c573391a10281d",
+    "poster": "a68093e245edb721ebc314002d5415d7afa773e4e584e61f74cc714742d5f3a3",
     "script": "0f76973b357425fb5f666ae01279e8dd1a7fc0c1aa907c90ecd4f2865c2e0d91",
-    "video": "a64b11ee95ac01a1c21b823f8900c299d6798ffe2f9204c866596637418f2afd"
+    "video": "b636ef0d37838b473540ac7c8452636c9b3d8ae17947ceafdd481410e2148a37"
    },
    "steps": [
     {
@@ -2540,18 +2587,19 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/nav-a-browse-settings.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 6.112,
    "sha256": {
-    "capture": "74e271f7aaab01ee797387dc18b8bb17264ef0e5f82fde31b672b755654a9d23",
+    "capture": "f243f62915fab2d7f2a19676ed89b46c21eb07ae104bcd31fceb2bf5c87ba607",
     "clips": {
      "browse": "8ab3144d1e0424e71d135a23df83a0d522160710c36d09a208b7c2109f79bb8b",
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "f7d089a4850529561585f23bcbcf39abc18cb471e74f37cb6fc23b8d0795150b",
+    "poster": "381c31044e3195add83e1610e0c5db630842cb0ac7dbf498b57a61cc7bdb1d2f",
     "script": "8231e1b852e68ad6593c7c48475f5812b1fd6c771a9bd31db24055eb3e4e70a4",
-    "video": "01232b00eb04c83ededc0397422b4628d725b06446eb0874ee3412d826672c9d"
+    "video": "168a4d22ec3b092ecc4168f0e8e41e666e03a19f7124c4fdc0025dc874e6dd1c"
    },
    "steps": [
     {
@@ -2603,16 +2651,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/nav-a-choose-track-error.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 4.792,
    "sha256": {
-    "capture": "032d51ae132335652474492af152dd899d4a8da5ae166c158681a61b1d9af0bf",
+    "capture": "9bc29b2772117d52307a782ccc5ae10e6cfdac14924c988fdbab25c2861eda85",
     "clips": {
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "2e5baf92b8ab5aaac3ef8ab962fa31aae05240f8abb297b47c66f7f54a59da74",
+    "poster": "4975f345b777c9470947510c5c70cbd2826c24c65f92037545a7c96f14f32305",
     "script": "902d5aaf662af015f34899581a4c36ced5490e42f639016ee69b78aaf1055100",
-    "video": "e24a2848162f8838d167e043c279192314f88f7cc06deb6252285e637e39c083"
+    "video": "b3fd575e673fda99c51f80e495f9b7d20b2b7c2afbcbaea1dbc0681b24a43027"
    },
    "steps": [
     {
@@ -2651,15 +2700,16 @@
    "h": 480,
    "interface": "classic",
    "poster": "assets/manual/nav/nav-a-classic-four.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 4.112,
    "sha256": {
     "capture": "1a26c6591c21e71f0caf7254c46be3b630099c55dba85166b25e6d6dba47d087",
     "clips": {
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "390b1ee7e89b8eaf2916379abf01caacc09ef4cb3c5b5e60231255a0470157b4",
+    "poster": "51c1d0aead1c70da08f367080260430edbc7b1b35f8d85cf074de20430307050",
     "script": "419b76316c5bf3b89b6a3a4806011af0dd4c9338a08b9df3aec894f53a620988",
-    "video": "073909f6cadf6a27964dbc8f7297fe79c5e06a181df0d3f15676fc07dd46e3b0"
+    "video": "ce4a716da817ddb29e1767cf7f733a955bef4a2debb2ed2aa67e72e11dc99be8"
    },
    "steps": [
     {
@@ -2695,16 +2745,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/nav-a-classic-wave-choices.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 9.812,
    "sha256": {
-    "capture": "ddef55c252b1ba719055c98639c5837e49d78a9e286fa07718c986f1f9f173d2",
+    "capture": "916538f8fe065a5707075a499215e3557fda47f4be82ad38980fe7224ae318d8",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "c8f14a165819c6fbf4d03f76446f3bc4aceee86284b604470a3ca78f5940aace",
+    "poster": "0adca9f9515debf590a42d09f75c8a99f74d919de223a3fbbfcb58582081c819",
     "script": "7df772795bf2d7f0840967c4cbf9e9024860632449b7e0f94462f6c17669fbcd",
-    "video": "3fe5a5293bbef9348b771acb24379a2a61beec6f991b17af5bc9463c599bc3ad"
+    "video": "f09bc0dc37c36832c85fe6ca8056ddbab5df607fe26da1f569489d38fbd0a24e"
    },
    "steps": [
     {
@@ -2785,17 +2836,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/nav-a-deck-orders.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 4.972,
    "sha256": {
-    "capture": "07fd44eda4a74826dd0e66f7fe5e1aafb166a6e6c123882fa3a64027d5f3b3cd",
+    "capture": "dee3f7ef291df60f852d45a9b1fecb28888f9bb2bf4cb4eea3df8e1de2886b7f",
     "clips": {
      "back": "43c62a9237d47d6868cbdb573fce2dc39d867658233bf69c63fce1843bc6ad13",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "9efa5d1867fd9fca7ad5e3029ee5f0c5e164d4a929449b261a03083445e47aaf",
+    "poster": "f313aeb5ec3581fd7eb0714ebeee694bd5f1f66ced9f40466a991fc7d7c8b539",
     "script": "39da951dfc8e4e89a3cc15a3f17fc2833fe90431948c8916163da4eaee7aa809",
-    "video": "e8749fa3f31a0b1674eb43817d3fcb688e23f18a96713f388849704afb28bd54"
+    "video": "d885881c4009d693420c194639d03d2e279ea08b9098c2fa330625426cdc1deb"
    },
    "steps": [
     {
@@ -2835,16 +2887,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/nav-a-feature-gate.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 5.652,
    "sha256": {
-    "capture": "1aa657be84c4e33719ba77102cef2d2128b630b484bb0f80d778c5e5ce6588fb",
+    "capture": "2a35b34efcc5041be7ac49b11ba1016e1748e7cc56a551f6fcd656adb39f5a5d",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "eb0d27768349e594ca0662235f2fc88dc79862e3f8c74e99be38b0acba804b05",
+    "poster": "fb7b7e6c5e7c7589a1283521405b907eea85634fd780a063cc98588b5e2e7db2",
     "script": "e14cf11e4f7e7a6a92dc4e6d10cbd5093d5950c69ea1cc98ef85a0a78482cee2",
-    "video": "dc7387f451fd5362d3e62b8f015e561f7a62ad84d3eb29d051a579506898cb98"
+    "video": "7f6dd717a5db911621873a355b43de0ba3147a4b6d83d700440547d6266a7597"
    },
    "steps": [
     {
@@ -2892,16 +2945,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/nav-a-four-detail.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 5.332,
    "sha256": {
-    "capture": "15f425490a308a656daed66c01e001facece306869fbb950288d0886096a1b0a",
+    "capture": "a4abe0b1250410b19fa5bd47ced8cda03c75005f048d86f795c95f4e2cbfc60a",
     "clips": {
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "a952ab4c81680bebbbbcd14a06d350d9d2330117308ccb61761ab994667fd375",
+    "poster": "22acab855c34366926219edb445468d55244b203b349e5ce4640a158bf5c40d2",
     "script": "45f95f53af83164770ca9583aed94f0a9b37d7db40e035b5d13eac63ecb79b80",
-    "video": "ac6158341f3ebbafd6f6b470bf44568110ff8bb3b1ca0a96dde82aad9fcb0d42"
+    "video": "117eaeea83d7c9e16aa5419acb7d3cbe3653a56ca867c001f6656b497132154d"
    },
    "steps": [
     {
@@ -2948,9 +3002,10 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/nav-a-four-fullscreens.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 7.772,
    "sha256": {
-    "capture": "4f84435f5f7874c334d00d572e25d8718c9ed39052b014912f4ea8059483b663",
+    "capture": "727bf9ed8e69ab9c3a8a06779efd8814fc0121404b038d2044cb6da24288162f",
     "clips": {
      "back": "43c62a9237d47d6868cbdb573fce2dc39d867658233bf69c63fce1843bc6ad13",
      "info": "dc9e7ab30394ba3fa7141e25303dcbf5a2527cb6408df2750105670cc7cf9521",
@@ -2958,9 +3013,9 @@
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "94768e6636eeae19f38733a6d5d391917e5df279582c8083ebacc70d5a38b1dc",
+    "poster": "9988ffb55fb76541976d3781cb1d751c76111240106c6a6f7dc5290cda4a1c5c",
     "script": "74236cb70cb2058fff1ba9d09bd457bee53cf7c7f1957f70a3f0270e94e64899",
-    "video": "e5c50f01b2732e555676482fae150338d0a61a1bb5ed09a04c03259af1727b37"
+    "video": "2da7ec26487030200a226ca61993ff941b728f35a0ca652329e8621395934d93"
    },
    "steps": [
     {
@@ -3019,17 +3074,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/nav-a-four-load.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 4.772,
    "sha256": {
-    "capture": "362c6fc9a6ea01e375f4e770e01054bfbd596d4e5f5d77c49491a8744d6c548a",
+    "capture": "6cda9f97228cfc8dd4d2a779cbc5cc9700c2bc98061178f66bbbed9af59d3d96",
     "clips": {
      "browse": "8ab3144d1e0424e71d135a23df83a0d522160710c36d09a208b7c2109f79bb8b",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "ef94760edb1052df6e91b8c199b5e61353b93b11571bbcbf41da92b509910868",
+    "poster": "5ddb60b92bec7f4674b13341af5caae607f6edde8b715794d9acaa4b3454394e",
     "script": "a7af1170762d33f27936f68586f92769923d0101d48d322c4cbb47e5294c4f3b",
-    "video": "700ab5ec76aca46d3f5eee7ea3deee14841f0ce75bbd7411637aadda53258c78"
+    "video": "985dac06a357bd706055e3ff093603935511e516d5b85d9918599e0d614f3033"
    },
    "steps": [
     {
@@ -3069,16 +3125,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/nav-a-four-page.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 4.092,
    "sha256": {
-    "capture": "f3e71e3322ce1225218b09c6b267d41c3379b365c73b04ece86278faa1ff6cb7",
+    "capture": "b80d0f528b650934046669706f182f6983d2c0326ee93a97e5a384913d592c8f",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "7af2a8123528cf4de44e0309a161935d789ef91f114a0cf543e640fe8cc9aeab",
+    "poster": "c78daa15c6055d2b3d8fc1423ec073b1cd4466707855fbbe2598bc7d004885fd",
     "script": "c0ffd72cedb67260d468fc81f6722c957450e600f59fc00cf827335d692d0ec0",
-    "video": "37afca4cdc3393a5f98432670b311ae97b4cf50036a517036a771ec6baf97d4e"
+    "video": "6599cd7ba44c6ec1be78dd843e5b3247a305b6e9944f79ea89eac1afb63830d6"
    },
    "steps": [
     {
@@ -3114,16 +3171,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/nav-a-four-stems.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.772,
    "sha256": {
-    "capture": "58667dd86bc4ffe494f2bf057de66baea9eeed8deee6dca7436dcbf91a09643f",
+    "capture": "b9727695b643c845d32f419e2f3176d5e94f116e4fc9bff44b23ee6a61579340",
     "clips": {
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "eec7b6f9de6e870e57fd06263cb7b2b50c57edd23ee0b11ec01cc2ba3fc309ba",
+    "poster": "b54051487848f7eafe6afb4514fc290844fc997ea9f9133bee29fff3aa4ffb81",
     "script": "319a92cf9759a5fb1eb1dc2c6d5dac3ebf9c58ae2e5355414e1ccd3e9db9a869",
-    "video": "b51e79e335cd876d44bce7a6bac098073ca1af7002fbdeabcbfbab776d3e03d4"
+    "video": "20ffeaeda0be9625bb07213e0d7b39b2c8b5d405e9ad2f45583d3910ad5b2d5b"
    },
    "steps": [
     {
@@ -3157,18 +3215,19 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/nav-a-gate-smart.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 4.692,
    "sha256": {
-    "capture": "b184e3c9dbe4b757c8872afdaf6db27689a29eecd4064a1f6b82c8d6778c2e88",
+    "capture": "aeaff68629417df74af7d62c15ccb8c9b32c8692b13e32cf8c004c77c372c67d",
     "clips": {
      "left-hot-cue": "6c478dae8a1d3ec3178e96e17b6f19fefa625a3d63e4e9f378f527dc35ed67f2",
      "left-pad-a": "10194aca37a3ec0d49f0805dc50d6c7cac59ebb66ba85119462b01f46a26fe1b",
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "3f40c84124fc547072e7730836108beffb37fe73e119a6426fcaaf22161c0aa3",
+    "poster": "4d7e5f3da3da305ba464a42cebcca31daab6d574a760658f16c4d507993c9e24",
     "script": "341696e7601ed0037e2d32f8a7826936ea59113a1b2644bce0247a846139adb0",
-    "video": "3cb86c3e05fe6c6b28264180447ac475713acc451b3e32363cbd308e6ef520ec"
+    "video": "67717f4ac4282dec2da72d6f065dbeaffef55243e6a148f6ebd12c7247a8bba6"
    },
    "steps": [
     {
@@ -3212,17 +3271,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/nav-a-jump-refused.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 2.112,
    "sha256": {
-    "capture": "2bf78983a7a6ab8aa2bf68a52cbc69ca40df9f18338451adc33412f98e90f121",
+    "capture": "91d5b1d5f8d6fe00cbbc5c08cfc54467b661a915aa67a97269207fa228bb8516",
     "clips": {
      "left-beat-jump": "e56479755382172f88175ea2af47f67cc78d68f59926249d0d212604f4635eda",
      "left-pad-a": "10194aca37a3ec0d49f0805dc50d6c7cac59ebb66ba85119462b01f46a26fe1b",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "c8e3eb652c068f850623e4f02ac6f4644dbcd8a053b50e838a6e1e8c360c92dc",
+    "poster": "f830a3b4a4ab8bfd5b3a89ae7430f1f90836a7a3e7edc264b79c87127c79a04f",
     "script": "6c763cbfa0235f15332b38a329a166ebaadea155a963a2ce7aa540bc3c5f638b",
-    "video": "0e13e7423456584d2bf0688cb44748a6290b6e19b0be35b3ca0436394b9f6c78"
+    "video": "1343811693bcfb6f8ca4280754f60189b4e230548df40db823b96cbe3d72d50b"
    },
    "steps": [
     {
@@ -3246,16 +3306,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/nav-a-play-colours.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 8.772,
    "sha256": {
-    "capture": "939ddf40973237cd542e714cfbf73894bed35037053afd4cec17c322eaa62066",
+    "capture": "47c91777b5081b016f0286c670df9bc8e24e3ea3166db52d4710fc019a4fabac",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "519f0072cb3a46267cedf7e04c2d78a088e664ad63dbee6f489d78cca2a9590e",
+    "poster": "3f1e3a77858027c768eccc4e4f3d071416cfb536e93dae2057104b7eeed3effb",
     "script": "94b77e70a8a2d0818cbcff9d11d80595e9480e9cb0af6de614c6c2af0231b49a",
-    "video": "fbda9c93354f86357af5252b8d60a70bccd3158dc3668573369809da15455624"
+    "video": "442d44127f258b1918df69eac56e2d7aa25308823ace03c9a9a75644575e3295"
    },
    "steps": [
     {
@@ -3328,17 +3389,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/nav-a-play-zoom-time.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 5.972,
    "sha256": {
-    "capture": "d6c781d678788e7549ce480d744b2d0df3561b80b22b90871c8ff11af7550d72",
+    "capture": "5c3cde5c859c6386b4dc3a8650507a6564e797fb11f671d9c0471530368bfa52",
     "clips": {
      "back": "43c62a9237d47d6868cbdb573fce2dc39d867658233bf69c63fce1843bc6ad13",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "008957d8c1257c277d2c4de522fa5c8c1a037bd947f47f59dd6c8707f8470a73",
+    "poster": "b397d703ad899ac9385a692121ad924d010fabfd70c127b4060a142c0ac41466",
     "script": "6616b67bdaf014697903f459aef38f91b743a71346577f98eb9f2b01ecac147c",
-    "video": "77c9b6894ad5abaab54eba523626d47446eb488db327c3df17281168c888a53b"
+    "video": "ebfaeb04b1675a09798ecd0f5449f1f61e407ebb4ddd6165e9d1a0371bb96bae"
    },
    "steps": [
     {
@@ -3378,16 +3440,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/nav-a-playing-key.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 5.132,
    "sha256": {
-    "capture": "9834604c30c8ee4a4ba3b0933e6ea1902f3ecf666f40d056d1a47bfb5d6c7f8a",
+    "capture": "ecfdae268d46225a5367be395a824727f9a690529e4075eb19077c36eec09afc",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "d2294a6d24b012efb6a77bdcb611127df7b23e9ef448064c0943b94f19691cad",
+    "poster": "cd04877ddbeb02164b233a4c3030d4887ecf2a64f74e66e10d5904738f1bdc87",
     "script": "168f8a95e9048dab7258390376013d3b2fcc93509b3b7ede0b8f8d70e4a64b80",
-    "video": "4505e4c79400ebe2d7313aec048bbf511663900607e4a90437e287e51cc0932a"
+    "video": "4329b876352228b6237400030536d6040b9dff39f28d49e44962ba1e91400c04"
    },
    "steps": [
     {
@@ -3432,18 +3495,19 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/nav-a-ram-detached.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.612,
    "sha256": {
-    "capture": "a8bf385140bedce448fe472efe5665b4bb03d25b5fffe07f62bc49f6d4214fa3",
+    "capture": "99e380572da3cb069a6480025d1f6ce6502c304c00688c914313f0e95e5d69d2",
     "clips": {
      "browse": "8ab3144d1e0424e71d135a23df83a0d522160710c36d09a208b7c2109f79bb8b",
      "load": "def377c8e04ff052b98b95e970e444182a0696d8c658c69278d8160ceeb0b785",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "0539c4d37241cfdfa3aeac7961568732785ca1f26541e195d2278c632e02fa00",
+    "poster": "cf4fac9a95018fcbb47bdf6ecf7d38e939feadd303498208e24c7b8b13ff73c0",
     "script": "de8bfe15fbfa3bba322fa5b66202af2156608920fd7c039390adae146f6fb08a",
-    "video": "a36e9dceca2d162bcb7d5bd2d9fd75b958d1f2ebf15ca3ce2ae5707ac2e68144"
+    "video": "ada2d02f52e27e0658d366dd79134823061f40760eb7f31a77da67a3ff8b9d2f"
    },
    "steps": [
     {
@@ -3471,16 +3535,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/nav-a-route-rescan.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.252,
    "sha256": {
-    "capture": "ccafd608b82942b6fdef4f1a479696f631ef1c076a7cce178c6a52663e7074be",
+    "capture": "94dfe10282a9782faab3a937324a1ebcad90b4023b6fd113022e85fda2001011",
     "clips": {
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "0cc35a8b8d854178ac5bb3d0c9b63cfa07b2054776a1c29ea06bd0ef0b3b5a9e",
+    "poster": "68134ee5e2631459c8001f5b5b316044de62a912600fb8cfebefeca4bfee7d30",
     "script": "1ec32b2918d8a8420f9f0e2f3ae6dcc0676c5604a1cf96515753d83f9be43795",
-    "video": "145826113dd366250e9e65073cc8533ac12730aa9d1fe5ee2e4750eb5e1dc8a4"
+    "video": "8bb5661b79012e2df4391954d697e9c249c5dc6429983cf1aafdf9bb6c9792df"
    },
    "steps": [
     {
@@ -3508,16 +3573,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/nav-a-route-states.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 5.932,
    "sha256": {
-    "capture": "4be68472c0114be067ad04bf09480c4b6e7c6d95de4fd9b3ac7dcfdbdb814e3b",
+    "capture": "9de702978d953a313f031189115be89f9f208b3ea4bb8f1bd62bad45541af44f",
     "clips": {
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "c1a2f15ee9f8e6b1cd37244cde93e7d330b19193be0dbeae80e13f185f1f86ac",
+    "poster": "ea64b951d90263c97ffb0f7b362c587940436253cd252a8dadbd519a74746e5a",
     "script": "8e2da3ae94ba082e00744b6a896cbae963f081bd9f034ccc453aacb6cd131636",
-    "video": "98322b7eeb47cc366b7999d27423d53c96d74a40f35037fa8c0b7ab260fde11c"
+    "video": "71cb7acd8554970c78403bf87e60ab70d451ac22ad96d5be5d3fa947fe47343e"
    },
    "steps": [
     {
@@ -3540,15 +3606,16 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/nav-a-stem-layouts.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 4.632,
    "sha256": {
-    "capture": "8f2ba0215f9131e01e787a4517d71e75451da944da699610f94f1a68b5c2cff5",
+    "capture": "3548a9c3bdd6fb18fe054fd09177cf61ab9975c310b4e59e630159e70bfb2f5f",
     "clips": {
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "42b15dfe4d0b855cd78d8bdebf29d8066280c0a77c5c10b6bc4e3075aedd67a9",
+    "poster": "4204c90fb61f24bb732541a7aa04a08f8390bfc2d8e2e7cbdec6e9d8f6ab991f",
     "script": "877c73c483bade0c4f6c21cb2d2f29d9437a038727374b22ccfb351893e61684",
-    "video": "10635317df7ab6611ebce7ad10d8e764675db4407f93ebfb24f7873c5ee85b92"
+    "video": "33abac902c4b80d8a2531f0e4fee7b75482760197b8604dfa9065aa7bff299fe"
    },
    "steps": [
     {
@@ -3588,16 +3655,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/nav-a-stem-toggle.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 4.092,
    "sha256": {
-    "capture": "028d960cd14f2f105188ce7056799c8d0c50b7f9cc56138ff554a135134383ce",
+    "capture": "f50ff1666d9e8953b6f09605f664578a79bf166a568be73ee89c5b60dd952521",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "066ed082cdbc0dc51d5d26269aee760e1d829675428807f3c9c00c6e92652805",
+    "poster": "33ea7d5d7103314bea685a7443363149b28ff69b1c87c5f527f4f0ace784d095",
     "script": "da07ed0168744395b0578a670cea905bee96dc42b1d52a2a2efc593f1de0cd22",
-    "video": "ff6f097555a1deea435dacc001114b4897b3e3aa640aa8c715add7f941140d33"
+    "video": "fc24529d679ac4c00fcf020cba973450edc26af4e1506024f04608eff11c2113"
    },
    "steps": [
     {
@@ -3633,16 +3701,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/nav-a-usb-setup.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 6.452,
    "sha256": {
-    "capture": "342f6f4ef9c4a7bf18fd91509e88cefab627b9c755a3320f2f4826aaea736a6f",
+    "capture": "f0f1d9265d182cee8ac25e2855fbf5865b6532945ce1e059f8da9f3657597300",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "e5d88b1c7c40bef2e3ac951fc98f87134c67d8ecc2a564386324848b37bbbaf6",
-    "script": "67cb1684fdf427798ba6880714c3db8941929d0deb448b9e9c6b9a37ec56f06e",
-    "video": "f60a31fce2517567e83a15eeec53d1dd2a56906cef9641eb26fd8fd7d0c041b6"
+    "poster": "5b09eb91a42eb9beef1300ad403f49e7ee171fb77dae7eb41591144ab1497127",
+    "script": "937e5f6a34b87d841d568a7c8380388d9d9f6b1adcc28303a56cce57d34386c2",
+    "video": "b4e5234fedfc6181e994955eb48e04197b8a53e2a7679552ed421cf8b59c1a13"
    },
    "steps": [
     {
@@ -3663,7 +3732,7 @@
     },
     {
      "t_ms": 2560,
-     "text": "Tap **TURN ON USB STEMS / DECKS 1 + 2**"
+     "text": "Tap **TURN ON USB STEMS**"
     },
     {
      "t_ms": 3080,
@@ -3698,9 +3767,10 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/nav-c-player-3.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 8.732,
    "sha256": {
-    "capture": "06457b73c0e9a9a4d403d8aa92ee4f444ce9908c1b67789714e63de0b50dd4b0",
+    "capture": "320bc416bcf304637f7d6935c005603e5336749817b2c18429a55052da31fdff",
     "clips": {
      "left-cue": "54bdd617ea5b49bb8cbfe54093e985361dacb8e259b44804a7bddf22bb54e0ab",
      "left-loop-in": "e926741eda533cfe81e82ed3d981a5488aeee356b3b7ab79ca9740d3d09e7030",
@@ -3713,9 +3783,9 @@
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "ed7d2df17cfdaae80f3878e6e94b81da6e785971a5f4045f6fbca77233bd6c98",
+    "poster": "553d01a913f8cfe32a9bc1bf3844407928d6854316bb9ff1d365bcbe75f0c629",
     "script": "852abffdf9c7c896effb69ec8ed2b0c2de2f4c3962b06c7a7bd44bb3a623b078",
-    "video": "9e25fbdc6555002159b0bb83dea54f2734ebb05c610878b0c0478a37fda4cade"
+    "video": "20bb7e8c42d3a65c0aadb33ff4ed5f2b40b33ab6ed8c3191157ec5f3084df696"
    },
    "steps": [
     {
@@ -3787,16 +3857,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/needle-lock.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.052,
    "sha256": {
-    "capture": "900f9aa6bc7a01375e87e3552b8f3138212218c0a30a366bb1b4abfc434e54b1",
+    "capture": "f92b6e84a8c6082bf99bcbf1a886c2cba2d6622ffe63b106d6a1e01fc96b1594",
     "clips": {
      "shortcut": "88e54d50e6f8a28baa6b37de8f308a6a9fa2a9759cd6646b9ab8f3001347d6d8",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "578e6bede81ae08f6158fd056619d6c4778fc2cc239c2ae82847ba14d17adcd6",
+    "poster": "3c2363e9b6f6d7dee77c4c877efba34e5ab2eff7acdf0f1d462c4f1dc4671b4e",
     "script": "79f3218355915fcc7a739c783fd3d7fc6f4ff9cec587824b01fc39e9c5e5820e",
-    "video": "6ccd59fa28d3cf68de01aae8820e69ca2a7921e67326795bd59d7a9a0cb61c85"
+    "video": "908a4263d6cdc3c89bb3af5cb4a16e3f348129560b90703d2b405b769d63e9a2"
    },
    "steps": [
     {
@@ -3825,17 +3896,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/network.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.452,
    "sha256": {
-    "capture": "f3f34be2a4f486e8f0114cd472ed51f0265abf356dda7223435209a775615b05",
+    "capture": "a998a78d0f451e1cdb46d05c59fe8597f6a58d35a75deca00a89efdba877cc8c",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "e619726c19658e906c7f1a04d48dd4c584fe4519bf17e3bb672008e7374049e9",
+    "poster": "dec5d754fc6fcfd41df29dabbadf077e65f6f7f5dc92c21bd049407967f5e882",
     "script": "7c5e5ddd4dd794896f1265032f66d06a529f3bc541b5d3043e56ba678ec24b56",
-    "video": "b1bc89f64d1ff3808970c962131c626d689f8837e5d9816c8a91159be46c20b3"
+    "video": "a02b2acce6868109c9df20b2fac20e6f2209a06db3b20671f11c1d92cc4821f9"
    },
    "steps": [
     {
@@ -3868,17 +3940,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/pc-stems.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.452,
    "sha256": {
-    "capture": "7b8a1eeeb947babd3b2c6417354aa88a79154bd6f73c9b7347c8490433ed0783",
+    "capture": "af43ca0f1113de3daafc365f832086ab3a337251f39e6d19ee32b578190ec13d",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "844ba7b957195bff586de29ce5f392b8e8331bac43fad8ad77b5346c43ea4559",
+    "poster": "db0bdcd315e4995b68f6b9312222ceda32032f2030d58920a44c1c7506dd5c7d",
     "script": "df8f96214ffbb1366b4039c506e2faa529733325bb34f2d4db234f5c93ef58d0",
-    "video": "d016a333c9ccda08b979f9e2fe4c3398dd5d7f7f627157f4d06ffcd3bed46168"
+    "video": "99fc893ee2996e5a85d259b8d809fa89a44e9c02d56cdee779a0f80e96330684"
    },
    "steps": [
     {
@@ -3909,16 +3982,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/physical-above-link.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 2.112,
    "sha256": {
-    "capture": "6eb0f3d2299a286e1e6896ee10b021c33514ca077564154f1e74c7e7193b3b1d",
+    "capture": "fec2e39ec63dd57bb21a776fe6db12f39dc3d0b319a85f23212cf3ff65f8ea6e",
     "clips": {
      "button-above-link": "819c33e20a74dff0b8d2eb76f47ac5c6b3c101c4fbeccf7a1d7bc0be2622a5c7",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "491a7d3fd0b9e7c2b1b3e715cd175e7119886e808d6ad1a0ccdb544ccbf41f7b",
+    "poster": "83434ab183b9101f7d1cc82b99c26cd6d5c500770ec1c40267d6123a87c36285",
     "script": "45054751eb00a4d2e969c6fcbaf0098ebab93a6e08dff9eb3680b2b5ced3a103",
-    "video": "33803fb99a2ae7210c009ed7d08499bb5599ebabf761b0a3d7d449e72986c729"
+    "video": "05972b7e65ee28d51d3a12569c4a7e43f3091a852880c7565fb261ef1bd3cd27"
    },
    "steps": [
     {
@@ -3950,9 +4024,10 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/physical-beat-jump.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 7.152,
    "sha256": {
-    "capture": "62080cad57671a5ef3e32f4842bb22cc1cd516ee72e3cf75ef82650039de2635",
+    "capture": "bc3a3a101eb0f5cd36a5639197c1616f28c93c66c1c04c4139e04bd090773547",
     "clips": {
      "left-beat-jump": "e56479755382172f88175ea2af47f67cc78d68f59926249d0d212604f4635eda",
      "left-pad-a": "10194aca37a3ec0d49f0805dc50d6c7cac59ebb66ba85119462b01f46a26fe1b",
@@ -3966,9 +4041,9 @@
      "left-shift": "2666c7eb987bd64375363a71188f773510441ce48c1904ad05e9ea84de3ac146",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "c62fc2f4a4002fc7e20773262241c38bab803758634e859fd61eafc8c35782a3",
+    "poster": "cd5b2b9a6a59e0bd29372faf224158e9a252f3354d603bc4f05f0e8d7e1c2b58",
     "script": "09bcff519931c89e6294e658c675cfacc135fb376b1d8f48f139812b2ff48253",
-    "video": "2695d74259c38ec573559053f33e117b5ef88f0d9e925197ad49f9318d7095c9"
+    "video": "5040ad6a381123520fa002b0715ed3149ba91f3cea254bad0089674b86daaa14"
    },
    "steps": [
     {
@@ -4055,16 +4130,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/physical-double-shift-1.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 2.912,
    "sha256": {
-    "capture": "892f734f27d807e0aa012aa493d3e4f6a2bd4f58a1121ec9d7af4bd426b32050",
+    "capture": "a1198e68df222ba4cc2f7ef18cda1fef1437871dbe654c7ffdd86891b7cb9e6f",
     "clips": {
      "left-shift": "2666c7eb987bd64375363a71188f773510441ce48c1904ad05e9ea84de3ac146",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "51f0da966544ab21aa190748baba201f27aceb5a5d16b408a7adf7555b637e14",
+    "poster": "5e548e00d698eaa9cf9d7ed8b8691d0e64d17fec56c8fa9207c8d12eb0d734c5",
     "script": "9b3f3ad148eeccdb6e71eeee1addebfd6565e029b1ddb7785c69054e29c2a689",
-    "video": "2033f9c28f3eb7221b719182a6bcfc1a3db4f8234c577935374cea70d0370272"
+    "video": "92fb0f7b98f5bfc00094a8dafc76dd634a0cdea9960e6e916cd56893b53d3baf"
    },
    "steps": [
     {
@@ -4083,16 +4159,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/physical-double-shift-2.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 2.912,
    "sha256": {
-    "capture": "3901109d5d4c53adce1922ba8725e415232203034be07174beeb666598f3bf47",
+    "capture": "17b5ef08b814fdc1331adc864e204d34b989457600350d1dab733e047c844791",
     "clips": {
      "right-shift": "3aa885d5a7c8a616523801a8314112fb0b38cf2b2a47ae0a6a440c46ffd9a228",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "7b2c87f7bac5d050b13a85f0e15c66cef6f5d5597d8f5cd0207ad1fa4877c388",
+    "poster": "f385949b06eaa2732bea95c20cb97b8ae624e5bb1186ad651d825322495dcabb",
     "script": "360fc9312653d5e259f4e8f8f470bc99cec0fac25348df26cb94c1b0ac9807d8",
-    "video": "2bf9d40ec72c73c8db82ac8cc38248aafb7e9a8838fa40c43cce5cf8275e2a05"
+    "video": "bdffe08090f712bfb49ed4df2fc46a6d19a16ad9d5e9dee8250676a052849ca3"
    },
    "steps": [
     {
@@ -4112,17 +4189,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/physical-key-sync.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 2.052,
    "sha256": {
-    "capture": "8c3e816f2873f627c1e7893b8076fe76c2c86ed7c9f2efe2afb90f138d2e43c4",
+    "capture": "0bb94cfc8f49b0acbfb8128a0f0d7a5db29ea54a91a01a0b15824088270f20db",
     "clips": {
      "left-shift": "2666c7eb987bd64375363a71188f773510441ce48c1904ad05e9ea84de3ac146",
      "left-sync": "b23e38c6f68a2f420c499209f5e91af1fca3e7f0278e54f75165da759772af78",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "9a837ba8df14b4bce6fd2383e87a00928734c8d2f299f709093e4399423a2334",
+    "poster": "3efad7cc379a764c3b8950711503a54e59e1e3ece4c9de8887b673452dc67d35",
     "script": "dfdcc8ee199bfd5c048b14888397e6198b17ce23ad01ba66a47d3e3b098bc8a6",
-    "video": "f4f417a5ab61cb2b8d3886fdcf32fe14aa409238e683e44e158c77fc1d31ffd1"
+    "video": "541beefe208d24587de339e12ac8c1297bf87713566228a24176228453060d26"
    },
    "steps": [
     {
@@ -4145,9 +4223,10 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/physical-pad-mode-pages.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.852,
    "sha256": {
-    "capture": "569b1e0433150bb465d1905e97155d3f3636f5b5670d686c48a72f6b9bf6b4cc",
+    "capture": "c50e8befe3cf81c9a2d761d4cecc141cbed6e5865a4868d5dc4547887d0a5521",
     "clips": {
      "left-beat-jump": "e56479755382172f88175ea2af47f67cc78d68f59926249d0d212604f4635eda",
      "left-beat-loop": "b51b488a8959f70c6bfd53bd21596a1fc4072c3316832f3b5929f2a4396a3f25",
@@ -4156,9 +4235,9 @@
      "left-slip-loop": "fc7db8376616ef7f951830aec7fec0c0e9af30f58a915214aee176720b64a98b",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "2f9ab132106eb91d7dd67ccf2ace6a3f00e7b71a689f8db0e5428a20078fb493",
+    "poster": "33f3497936bb0a592efeb01050e84e3966687b7c95497bae1f2d294e31ed74ef",
     "script": "85c4957d8fdf9cd9c7cf5a19fe6968dd6d0af60c35f50166fd18bc7ff200a436",
-    "video": "210d209d924fafe6b9a46e9df1dbacdbbb7626e30bf82d211ce9212f0035f5ca"
+    "video": "829dc269c62b9cbcafa9abb88e0cc4ae7e47f28a85c15d4962deb6041707d0bd"
    },
    "steps": [
     {
@@ -4193,16 +4272,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/physical-quantize.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 2.512,
    "sha256": {
-    "capture": "e1217b549068fc4ad8164550bfa8daf7d521247fa95e3d323077099f3c64be6e",
+    "capture": "0c54ac62ef10c2b23edca963ff0e1b63956d7e566938a7f101a9709b92b73780",
     "clips": {
      "quantize": "f58768ab3e27740bf8ad6dabd3d16de646a5378a8ae3626fe891a9c1ed0c959d",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "27e6d60a28ecf103d706167e99de0b7ddc272315f99e3a6a9911bdaac8f092c2",
+    "poster": "cc616d73b5a3b37c975aa75e352ba1829bda78eb5ba5c8e9ede1e4a05dbae644",
     "script": "1838e959ee6f453e672f12d829cbc925ff4d8bdd1e45deecae5c93132736aa73",
-    "video": "88cff65693bc2ed19686993f16fec4af9a6a7164cc5a72f7a026470901925975"
+    "video": "57547557b41523fd5587e7d51d7b71251b72cd5543006a3e518e3c0f76ec3b3b"
    },
    "steps": [
     {
@@ -4229,9 +4309,10 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/physical-stem-pads.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.312,
    "sha256": {
-    "capture": "d455ca235ab9af1e9a083977bfd28b435ac1e91c07da6b87b0bed1df474e0939",
+    "capture": "d455d5c9f491bac850b6f8ce3de6f0ba81867981066fb030a943a4f32371f786",
     "clips": {
      "left-hot-cue": "6c478dae8a1d3ec3178e96e17b6f19fefa625a3d63e4e9f378f527dc35ed67f2",
      "left-pad-a": "10194aca37a3ec0d49f0805dc50d6c7cac59ebb66ba85119462b01f46a26fe1b",
@@ -4240,9 +4321,9 @@
      "left-pad-d": "874278612f3abec60902769b077aa4d4b90103568f4fcf2ef07143290b08c49b",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "72b0a281b760fbdf67d5c647517ed5d74ebb40dfc1c0de65f54728c6ef2c26a9",
+    "poster": "e0641ed8b98ec1fee5223c5cb43051232e55a1e325cd399092f1b8b1d27dcccd",
     "script": "11e9319031d09c876b0ba7b4221175711815d4b61a3c658d4ff9adee69bd4ce2",
-    "video": "a03ccfbabc5d4abf84febfb6b6a9950143b44497fc6757e5e2974240ba202943"
+    "video": "5b425d9e36efe7b79cd2c37b9e542307ced61aa0a99845b2f734e244371c1d6f"
    },
    "steps": [
     {
@@ -4283,18 +4364,19 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/playlists.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 5.112,
    "sha256": {
-    "capture": "c0c6bd1eaf4be37082399bb9f49f72dad2eeaed10200c4bf100ae7b249c030bf",
+    "capture": "ba40ca50a7739a92dadf52bb254873a5a239d3e9592fb911d04e5181a766d6b3",
     "clips": {
      "back": "43c62a9237d47d6868cbdb573fce2dc39d867658233bf69c63fce1843bc6ad13",
      "browse": "8ab3144d1e0424e71d135a23df83a0d522160710c36d09a208b7c2109f79bb8b",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "3a65e7135ceee17d1c63e1ec6477cb134b24edb3f63e1f7c9ed7df4f5d485269",
+    "poster": "81aae86bdc0c981beb8371928d56a899a086c8987befe929e9705b745b53ed79",
     "script": "6e74910d2578f661b6e7897d2517ad4ba0c8e9a4b3e1f7f458213c0d4328e4d5",
-    "video": "beae0ba754ea0c8cee8d12a97242fd4b272bf49d34b431362cc6c3f8a9b94b10"
+    "video": "ef82b10fa9861aa19e175390834f29576ac2879b556d807aef8a5a00d9a2ea95"
    },
    "steps": [
     {
@@ -4326,16 +4408,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/profile-logo-error.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 13.452,
    "sha256": {
-    "capture": "d645baf184a14143290fd2a20c364bd78b046ef9a68e2e79706b2a7e637275de",
+    "capture": "808604e6b013bab92f646e0cf5fd0736d09f724028580f7bae611a7853a5ec26",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "351d2efc7315afb50877c7a273731417c3998a72d9336b99e27f60b2310dcad4",
+    "poster": "850ce0c5a29d39e3f9a9f74c9df0eadbc876900906e242cde15ec27ac4e601cf",
     "script": "d1895d8457ddcea29885f2b4ad61c7a2230094cc488e60dc3af64ad25db2b322",
-    "video": "2807acbd78180eeef911d10d4e55aff02e0317e1bc9e931fbd565bc1a22e5913"
+    "video": "9bffbba94df915a1ca9fb40b109046260ce9db3d8a738ea03874d381741b453d"
    },
    "steps": [
     {
@@ -4416,17 +4499,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/ram-copy-error.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 6.272,
    "sha256": {
-    "capture": "d73f427f5ffc4b7f55d55d2e27749c3f5b045865244fe287cc4fdc909eb30602",
+    "capture": "8dd117e15cf21782fb8e7826893fbf470f2200b81099277b61d7bca24c6903a3",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "8f0f13012b97522d177117c35d000eb11f15fcfdb5b169d378c55364ff46a305",
+    "poster": "3508fda3214b04ce3adb9345fd9e23e00f3af42b09a8685d4ea33de7b96807f6",
     "script": "badacd22cd1b3315c0b5d242d0a9eeb019a21414ef51fd8564201269d803fbff",
-    "video": "19c4d0c85ce132bcc87eebd4a3e222a115d2afaed2bab8db5c4ad2190586f9ca"
+    "video": "5e2a5f83bdae05288916ede2565c6ce0d322f7e0342aad19a96fbb8f80fbbef5"
    },
    "steps": [
     {
@@ -4458,16 +4542,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/report-dock-entry.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.572,
    "sha256": {
-    "capture": "0bfc501a2a2de35be3ab9bad848e15b851562eb40596e24f4c4cd5b9a6d346c0",
+    "capture": "7d51d9ba17b38035e9fb4f72c3692b6421f439f8e895693213f07bdef56476b0",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "fa8f162c96347a68021ffdf6f49cbeaf24a88a950b8662519d6af9562ff313b5",
+    "poster": "7632418738dd5a8853bee6a26969da07d31346fbf460177bf28963c9c4f68a24",
     "script": "e620b38179ea8f682d89a0c58e5cd5ace6c6a1bd9a3015b4a008b6ea146be5f5",
-    "video": "59d71eb36e7f69a5ad12119b8b2d708ab4697fe884119dab4fa665f1dd043e15"
+    "video": "46e7d039230bbf0e6b272c8f037fe8407c867f25cba0a234ade8ddf012ff9f29"
    },
    "steps": [
     {
@@ -4500,17 +4585,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/report-edit-recovery.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 17.192,
    "sha256": {
-    "capture": "2bc0e2690f1aee53df84067f1420d48a65e4dc29da675ad66d31e113e9690818",
+    "capture": "e17c2e67276e7867100999251d200aa04dc35cce1a39118857d623190e2d5435",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "3b60bc033390d74e691779c6b13e35cee4a5a91e4eaf3de0474d14d1cb195882",
+    "poster": "4ca92137029c90acfcfd2528f6da196f95f55082f3264fdbe5f899e205f8805f",
     "script": "191a769c170c21d80e745f6019bce73802a440529e568e5c11b0852a5562ad80",
-    "video": "c407f6e95749e9f1b782678d9e5d302089125a0c984e7e81f889d059d5841bbb"
+    "video": "f302e3fa6c598ae2a68e3c1672d0a994b54f899ef1a602f63dc55b7e190860d1"
    },
    "steps": [
     {
@@ -4579,17 +4665,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/report-issue.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 7.192,
    "sha256": {
-    "capture": "c01176964b79be3a285b9a50c168b63b4e506d6f1d8961abfb53289d363d72c6",
+    "capture": "614ba3c6bf53631585716902eef5379ec627467af26384ed37e8e25d7c0fc793",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "01f6ea5da2f565f9cd63cbc52571b23b834b473dd79eee133b03096fb2230244",
+    "poster": "6450607867763dc9fbc5aa52caa6deb69a695d04678111b5684115fa2bddca1b",
     "script": "5ee17ba59e7ef7a5a80104018d9c5334c10d0d9dbc53f06032be609ed2f5647f",
-    "video": "41ffc654949c2f1fd884d3b8d1f6610222e11cc45f46778671efa2d0c3dc0b10"
+    "video": "9560204ddaab1dee58e568d9eb6e6bc79fe90b2ff84b53efc7c863d8b2b8d888"
    },
    "steps": [
     {
@@ -4626,17 +4713,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/search.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 4.452,
    "sha256": {
-    "capture": "86987ba4b82e14cd85c91b2d44a971118a06f4d0752fa6296c2ad1815bf2d01d",
+    "capture": "8c7655a128425511fcb10e23c1e64a87da84012c8e7f12488a38de01be83e57c",
     "clips": {
      "browse": "8ab3144d1e0424e71d135a23df83a0d522160710c36d09a208b7c2109f79bb8b",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "e5f5fdbd0620f64680d6435f701162d7f5fd8e02ca9ada96d555574acf9a0601",
+    "poster": "52f7c25d4880ce411c38760650f74cd50084a62d4e1dfabc228da72f92e8600b",
     "script": "0b3fdd25362ab281a647c2bfd4b8ced00cbb6d917ec3dc903d2956ea2d5bb926",
-    "video": "60a199120b4a55098213e0d9d7983588629e5eccc077a9a4f497663a2cecc3c5"
+    "video": "1e269346976b3116fb0c926c77c5df3740bb8142ed0e883cecacdf38073f26c9"
    },
    "steps": [
     {
@@ -4669,18 +4757,19 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/shortcut.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.912,
    "sha256": {
-    "capture": "60a8388d594bf6ccf04d6a88f0245b5f605e576e211a5795adb548b82e52b7e8",
+    "capture": "d9dc72c4bff9a6450b579117bcba3fa5318aa3ecc76cbbbad3005e7ee42f538d",
     "clips": {
      "back": "43c62a9237d47d6868cbdb573fce2dc39d867658233bf69c63fce1843bc6ad13",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "shortcut": "88e54d50e6f8a28baa6b37de8f308a6a9fa2a9759cd6646b9ab8f3001347d6d8",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "3493d88e62398691f9ebc86990fc9f256358960557d0b9898ce90461a158279d",
+    "poster": "9f3a6ab0f6c8b0b9f70b8aa35ad842c2c35104bcfde564ca5ee1ac297f3664a2",
     "script": "dd79560fe43d3c561a1242762eec00bb5abac896121318812bbcf72bc4afd565",
-    "video": "01688353afc59e4d175339d3a20b0d62d6e49a005a126c0e10989331f0cd4189"
+    "video": "c962eafe4df06b0d965aefb9e5d530e8984764534c466028fdba585b8bc46d45"
    },
    "steps": [
     {
@@ -4712,17 +4801,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/source.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 2.712,
    "sha256": {
-    "capture": "73f08b5017affdfc4dd90a15861c85d92aff0432a267135bcd11252270001c6d",
+    "capture": "84723816b38583ddf181c2e795964917a44849786a7021bfb49f18208fa2565c",
     "clips": {
      "back": "43c62a9237d47d6868cbdb573fce2dc39d867658233bf69c63fce1843bc6ad13",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "32ada32f96ad13bfbf5b71a1be3d5638539ea690d9ebbe3966ba931805307390",
+    "poster": "8a3b20126c98822d00975e2b878632f47cba8d967f3537a5ecf6508cb0a78fa9",
     "script": "532ad5ce5c503e94942a2feeff305af12de2ffabc8b6d4e10d10e2a24a611e0b",
-    "video": "6d206d332ee497337982f4ca8e46f3fd54e8a01f164d5da448c0e93a0a26547d"
+    "video": "2186cf63084cf5d6b6e3b4c6ebff3542346d23b1627cad20fc4023deacfa784f"
    },
    "steps": [
     {
@@ -4753,17 +4843,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/stem-colours.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.452,
    "sha256": {
-    "capture": "ff27c3c16d1aa20cb8464b6701c110b1a9bf4f567d82570f17af44b7b41373ad",
+    "capture": "28671783bbac41809a13b6b89f6a22036ad2d241391a7b6d0282e46a8448d9f1",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "54bb809e2314ee97d81b08833d58da38120f3f46eb475e06997c60eacbb4963b",
+    "poster": "4e24c22ece62876885e0070416c67848f2cac9dc8338c08a5e853b0f5ea46f9f",
     "script": "fadceb3abfa7f726df60ef9abab1b760134b52e584530c739c49d19383709e55",
-    "video": "a1a7b4bc3e8d119543fa6a0b2a15aed4bd419e9476ff33f0fe209d35c567ea27"
+    "video": "57c01684cb65663477004060341450d35ddb45dca1a00754cfcafaa5182282e6"
    },
    "steps": [
     {
@@ -4794,15 +4885,16 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/stem-mute-bypass.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.072,
    "sha256": {
-    "capture": "df3d31724db460aeb95c3869c68f86398378ad55c40c6763cd24d01ff5a5ac46",
+    "capture": "3558bcc247755f85798de6462890fd81f83dc17fdf46d41c9ea25f879120a3d5",
     "clips": {
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "f9cbe9a26cbb63b1c38288d15c848f5bc303e887dd5f6f4f6bf25479a191e343",
+    "poster": "e63c187eee4a8bc2b72baf81175d239cce926eb8b4c0d69f35584bab34d91617",
     "script": "04a5a50a29e2acc4e969e54ac95e5e9213f64dea8af681c4b65d5b4950f275a6",
-    "video": "f05d5f2577035dd6f0ebda214a0e5790e5d7eb15b79bf497bc5fab5221438750"
+    "video": "f45a52360f4ff78e6bfefed035a238caf5c9b626ba7b6d049c57bebeac8c23fc"
    },
    "steps": [
     {
@@ -4830,16 +4922,17 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/stem-pads-values.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 7.732,
    "sha256": {
-    "capture": "415fdef0add269fea3b6ab5f833354d22d993fa1a5b18cd5d597fd2230070444",
+    "capture": "6f0da78432d639b5b91a8c3b43486a25781748abdb46f70e1bb5f7fd0a1d1b42",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "f38c68afaa9fb006caff760a3afd709176a5b382e8f282bb4913a8b9f8d25b30",
+    "poster": "faf7d9692deabf74c070a3f9f46e75c67f5912eb34dd23cac9a33427089deb71",
     "script": "3bdd15c38afca165f0ed5081995a8053579c4786e24dc88639da108d6b4d1d1b",
-    "video": "dafdc5508ad73000dde92f25a46fab0f61dd51adccc04df2c6fd2a06af55049a"
+    "video": "2c68edb571d0c1f0a447a4dcbb8f1f3663c0844566928bccd093d9f56b26a740"
    },
    "steps": [
     {
@@ -4904,17 +4997,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/system-readout.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.452,
    "sha256": {
-    "capture": "57a965dfc5d9bda385790be30ce08ad2626b35c753236ef39eb9f538f02ce52a",
+    "capture": "6bde7068ca9a0cd7aa14a712e6236b69f58d62d924cb176623e89f1ab1faa164",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "98ac75025c9f26fbcbe1c96ca7411a3699e12320545d58c0ab87e558ede6e646",
+    "poster": "508bb59726067c61f44d2a315490dc0e5fa45ed7b7c9dee36cc2885d84b7959c",
     "script": "2100b3c25bac07eac289c65806a3054de9b9bbd0967bcbf0b3d70c4499b52316",
-    "video": "6d04363d9dcf76e9d0309c2c7c1597f92ef35740000d30337447fa7389e8b8df"
+    "video": "c0df2d68cb64fe285659c2e86815e92f8884075e45b66938df08af6f32e5618b"
    },
    "steps": [
     {
@@ -4948,9 +5042,10 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/tag-list.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.412,
    "sha256": {
-    "capture": "2565df2fa9b5464ce3a9567a09cb7accca80a0cbd594b4afda3efedaeaaaf57c",
+    "capture": "f9f8952f669511cc317529ef5376ab89a853326f92bf071393aeeca9a11c6439",
     "clips": {
      "back": "43c62a9237d47d6868cbdb573fce2dc39d867658233bf69c63fce1843bc6ad13",
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
@@ -4958,9 +5053,9 @@
      "tag-list": "dce6a368543e77c5f1e60bcce161bfba060dd59768667667f981e486664d6e1f",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "bb5539ca342cd941ebf9ffa099fb53b7cd85d4a06f02abb35bf80a2efb881f15",
+    "poster": "e2e775ef4d1329212ce022572c9426d6202ab239421640a9ffac55e90872f528",
     "script": "1feef62b6533310251427feb3e8ce52560d683a7e5aa2ae50580a51df13d3078",
-    "video": "ae0cdc7400ec7065e13f747e0e2531c114ca5d900b79e8f494f59f8fbc164322"
+    "video": "2681d006be55384b83568be05b8c714c2161dbf456c6177932dcb3ed0afb3fb7"
    },
    "steps": [
     {
@@ -4993,17 +5088,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/updates.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.452,
    "sha256": {
-    "capture": "6cd3eecfe98ea0df748c7c600c047580b0bdbf2aadd28eb3758cf1e0f8df0ef8",
+    "capture": "cc72e88c30135d76ebe87a7086ce2728438ab74c43dc129c918dcda09e8b4504",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "0abf6e003e335afcecb668412dec65d642f18b14c29e99b31cc08755bd0ce5c7",
+    "poster": "ec8d48cfcb6355f757236c6bc7162642a167ba08a9a16bac29ae6a499b0b3420",
     "script": "ef1f8f50b4264276c5d70bc323efcda9229fafe2fa86cd85b79f7bab402a9e20",
-    "video": "07f047d27cb8f72b7bf17ae9ba40d0ea61d6a42564e65a6347ee57a027317611"
+    "video": "f450f46a8ce53a2ee2eb96dfc489bfc39e64167417c8015ac631feb55b2c86a3"
    },
    "steps": [
     {
@@ -5036,18 +5132,19 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/utility.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 5.412,
    "sha256": {
-    "capture": "f977f7f6ee25843cf3605e1acb7280fec835bc8c65ca3738dc10f4de585a4620",
+    "capture": "5a8d7e899a36b2803877c02c2f09c2235b6c41c007dcd63f52b07dfcd6927fab",
     "clips": {
      "back": "43c62a9237d47d6868cbdb573fce2dc39d867658233bf69c63fce1843bc6ad13",
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "32ada32f96ad13bfbf5b71a1be3d5638539ea690d9ebbe3966ba931805307390",
+    "poster": "b6c545b50f773d684c458408768c40c5c89c84bdba5d47190437a976fdaf10f2",
     "script": "724ef14cd7e142d30024a97a12a955b190eb38cfbb552fca9698a95d5baf336f",
-    "video": "9c07e95a519f4ef688528c7b8db3f697c710887260758799b7cb847d424c4c63"
+    "video": "96f8ceebf86d23e3712270ece9c7e5136acb9f33b61a6ee588f8f4d90f954465"
    },
    "steps": [
     {
@@ -5084,17 +5181,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/vj-tools.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.452,
    "sha256": {
-    "capture": "53350307e27217ea2f81a5a4d1c1c54b969470473beb8f3713ee4a97ef2bc6c2",
+    "capture": "2022c13c26fb24428840af549f7f3aeffd3d16ffce3a860aa4b34923c0fe655b",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "500246a6950b54496c3807bd1e6a3a45ec84a94b8cbaa9d088276773f5aa30cb",
+    "poster": "28f78f5f8cdb6bc715dfd8f11dcf752e3e9edb6dc131d17a6f5a974a470da45f",
     "script": "9b10c29d9daf62341e492df8c102131f1d80821efaaeb1d8eb6dd569eaaac494",
-    "video": "f3ebcd9054328d215dc1e390afefa8e24a8874c51e214b096c6680f0122b3bb3"
+    "video": "e1870d5c803f2f2c5e92cac762101f9ea162b5c89341c7c8b61e389cede74f63"
    },
    "steps": [
     {
@@ -5127,17 +5225,18 @@
    "h": 480,
    "interface": "modern",
    "poster": "assets/manual/nav/wad-loader.webp",
+   "renders": "OpticMystic's 3D renders from the videos of XZ Mods 0.8.0 (tools/refresh_nav_videos.py)",
    "seconds": 3.772,
    "sha256": {
-    "capture": "87fd7750596764a10002c557391c93a7e22e774299aac1dad28f8c74c59dab6c",
+    "capture": "44968884717945300569e8498be5669fba1cdfc9d67fcb860d6716d9a0532805",
     "clips": {
      "menu": "28710d18d60d322d0f4549689517a6c5433f1af0c79f47833ef04d0a8616453c",
      "rotary-selector": "9f1373a5ff93ce3cb40f7e5f808f9e792fb99225aea9138ef1e829ca0954829e",
      "touch-screen": "31d17966443b362d6d1df050aec08ad30e45d4cc5ab2fb78ee6c2009f1e524d7"
     },
-    "poster": "9c93459c65d98ec91b50a8b2abf9089c0bbbd4c8bdb6f84cea25757a582f4fc2",
+    "poster": "aab93cf94541f07a4e400bf4751f3b3fe88c008d232be076d4f3c6538ac2fcb0",
     "script": "c0a9c50219bb649ca2e913d655534eedc5cd57f39decbf83710046f1c758f28c",
-    "video": "501d0801aba3c8031ee0f866c2f2e234b7340259e39cd25879042e8e5f89067a"
+    "video": "1e3607d2759fcabf4f935bbf83b5957ee2c1f96de8936dfffaf1bd9ac48bfc68"
    },
    "steps": [
     {
