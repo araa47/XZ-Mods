@@ -11,11 +11,12 @@ on:
   pull_request:
     paths:
       - .github/workflows/community-release.yml
-      - tools/community_release.py
-      - tools/build_backend.py
-      - src-tauri/tauri.conf.json
-      - source/xdj-xz-toolkit/mods/build.py
-      - source/xdj-xz-toolkit/vendor/tools/xz_quad/**
+      - tools/**
+      - manual/**
+      - ui/**
+      - src-tauri/**
+      - source/**
+      - release-notes.json
   workflow_dispatch: {}
 
 permissions:
@@ -97,24 +98,16 @@ jobs:
           if strings -a parts/runtime/libxz-mods-development.so parts/runtime/libxz-directfb-mods-test.so | grep -E '/Users/|/home/|C:\\Users'; then
             echo 'A path of the build computer is in the runtime'; exit 1
           fi
-      - name: ARM tests under QEMU
-        run: |
-          python - <<'PY'
-          import json, subprocess
-          from pathlib import Path
-          build = Path('parts/runtime').resolve()
-          failed = []
-          names = [n for n in json.loads((build / 'tests-build.json').read_text()) if n != 'runtime-smoke']
-          for name in names:
-              run = subprocess.run(['qemu-arm', '-cpu', 'cortex-a9', '-L', '/usr/arm-linux-gnueabi', str(build / name)],
-                                   capture_output=True, text=True, errors='replace', timeout=900)
-              print('PASS' if run.returncode == 0 else f'FAIL {run.returncode}', name, flush=True)
-              if run.returncode:
-                  failed.append(name)
-                  print((run.stdout + run.stderr)[-3000:])
-          print(len(names) - len(failed), 'of', len(names), 'passed')
-          raise SystemExit(bool(failed))
-          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: runtime-build
+          path: |
+            parts/runtime/*-test
+            parts/runtime/runtime-smoke
+            parts/runtime/*.so
+            parts/runtime/*.json
+          if-no-files-found: error
+          retention-days: 7
       - name: DECK 3/4 helper for this runtime
         run: python tools/community_release.py bridge --runtime parts/runtime --module parts/module/xz_hub_depth.ko --zig /usr/local/bin/zig --output parts/bridge
       - name: Matching source archives and the apps' shared resources
@@ -142,6 +135,26 @@ jobs:
           path: parts/sources/
           if-no-files-found: error
           retention-days: 7
+
+  arm-tests:
+    name: ARM tests
+    needs: player
+    # Some tests have a minimum speed that older QEMU versions miss; this system has QEMU 10.
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: runtime-build
+          path: runtime
+      - name: Every ARM test program under QEMU
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-user libc6-armel-cross ffmpeg
+          python3 -B tools/run_arm_tests.py runtime
 
   mac:
     name: Mac app (${{ matrix.arch }})
@@ -310,7 +323,7 @@ jobs:
   draft-release:
     name: Draft pre-release
     if: github.ref_type == 'tag' && github.event_name == 'push'
-    needs: [player, mac, windows, manual]
+    needs: [player, arm-tests, mac, windows, manual]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
