@@ -4,6 +4,8 @@
 zig=$(python3 -c 'import ziglang, os; print(os.path.dirname(ziglang.__file__))')/zig
 if [ "$1" = cc ]; then
     shift
+    # The screen previews leave out functions they never call; the Mac linker wants to be told.
+    [ "$(uname)" = Darwin ] && set -- "$@" -Wl,-undefined,dynamic_lookup
     exec "$zig" cc "$@" -Wno-error=division-by-zero
 fi
 exec "$zig" "$@"

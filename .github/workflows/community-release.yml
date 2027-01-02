@@ -292,18 +292,20 @@ jobs:
 
   manual:
     name: Manual matches the screens
-    runs-on: ubuntu-24.04
-    container: python:3.12-bookworm
+    # manual/shots.lock.json holds hashes of PNG files as an Apple silicon Mac writes them; another system's differ.
+    runs-on: macos-15
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
       - name: Draw every screen from the source and compare with the manual
         run: |
-          pip install ziglang==0.16.0 pillow==12.3.0 fonttools
-          install -m 755 tools/zig-cc.sh /usr/local/bin/zig
-          XZ_ZIG=/usr/local/bin/zig python -B tools/build_manual.py gate
+          python -m pip install ziglang==0.16.0 pillow==12.3.0 fonttools
+          XZ_ZIG="$PWD/tools/zig-cc.sh" python -B tools/build_manual.py gate
 
   draft-release:
     name: Draft pre-release
