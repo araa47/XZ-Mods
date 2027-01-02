@@ -7,7 +7,7 @@
  "provenance": {
   "kind": "provisional",
   "from": "navigation captures",
-  "captures": "capA-merged",
+  "captures": "cap",
   "flows": 168,
   "generator": "tools/build_menu_tree.py"
  },
@@ -30,8 +30,8 @@
   "source/xdj-xz-toolkit/mods/shell/nav_wave_source.c": "00543f2599c81c369f1395af4b8126e1ec4b84d1555758c71159cee8e3afd79a",
   "source/xdj-xz-toolkit/mods/shell/settings_fixtures.h": "cd560f782d13d64c85737c98c5698aa00e16fc12a8ec1fb58c6d3604fe1e9c33",
   "source/xdj-xz-toolkit/mods/shell/shell.c": "5d9a1af0ade3173466222f89e221ece777c0dc44c880fd5ed260c9a698fb18df",
-  "source/xdj-xz-toolkit/mods/shell/shell.h": "45fd74c59c13606fda87dc20213a859ec5abae5c543457d12d6d88cef922760d",
-  "source/xdj-xz-toolkit/mods/shell/shell_axis.h": "8ce9bed81e53362dca84ec6c328065997902ed20b1aa76d8bc94194e6b058df3",
+  "source/xdj-xz-toolkit/mods/shell/shell.h": "65dd012c709c8af754e505b19bd2b428d03bfbc413f830931430e5137da93689",
+  "source/xdj-xz-toolkit/mods/shell/shell_axis.h": "0d2c03b8f3008b39429eafeb68108c2474e36b187a11d98fe3aea751062150fd",
   "source/xdj-xz-toolkit/mods/shell/shell_browse.h": "2ec83ae58d78e36dd9a7666a4269ef8df8a515c97f3bd36dbfe77fcfc44869f0",
   "source/xdj-xz-toolkit/mods/shell/shell_deck_extras.h": "e54b2c9e2087f59633651c5f97357822d9318fde58436a95086142caafe1124e",
   "source/xdj-xz-toolkit/mods/shell/shell_draw.c": "638553163df0704ecc7e4ef945ebc750894095e5c85208f0dbfe0a5afac76f11",
@@ -43,7 +43,7 @@
   "source/xdj-xz-toolkit/mods/shell/shell_info_fixtures.h": "92d76b11f884ba93561edd0311991556ec4929ccc3ee37fc4cadacea081a11f5",
   "source/xdj-xz-toolkit/mods/shell/shell_internal.h": "90f9b15a5dca94aeaffdf9413f7aa539c5e218dd087a5dfb5fa680e03f7c6a71",
   "source/xdj-xz-toolkit/mods/shell/shell_phrase.h": "41936950375db40be6345ad8f5e40a322246aed9f3595735066c001fcf731f8f",
-  "source/xdj-xz-toolkit/mods/shell/shell_play.c": "897ef5ccaf17d6147d1db0d150d9fa9f7e343ce539f90c4f9c9effed800dee82",
+  "source/xdj-xz-toolkit/mods/shell/shell_play.c": "3a03a34b5b412c14718251b99ce6a530b570454745fcf0f287e7bddb59d0c3d8",
   "source/xdj-xz-toolkit/mods/shell/shell_settings.c": "267033887b146e72cf74fd5d8f836974a394eb7527b776f32407586e2c5014ce",
   "source/xdj-xz-toolkit/mods/shell/shell_settings.h": "0854ea19063d30234baa9f2ae627df6c100c7173d31786e7f83acda645a7183c",
   "source/xdj-xz-toolkit/mods/shell/shell_source.c": "a01a8fc933cfc2efb88cf37b1041288748e8a1a0321b80bc7af54aed7bc79c89",

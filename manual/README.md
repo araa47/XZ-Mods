@@ -224,6 +224,10 @@ video, a video file changed, or the firmware sources, the flow scripts or the co
 made: capture again and build. Section text changes do not stale a video; `nav_sections.py --restamp <section>`
 records a reviewed change in `SECTIONS.json`.
 
+Without the control clips, which are not in this repository, `tools/refresh_nav_videos.py --captures <capture dir>` keeps the 3D
+renders of the published videos and replaces the player's screen in both halves. It names the flows it cannot do: a new flow, or
+one that uses its controls at other times.
+
 ### Explainers: one rendered clip per scene
 
 An explainer shows a feature in the app's Manual page as a short sequence of clips with a caption under each. The
