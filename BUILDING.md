@@ -195,3 +195,25 @@ such a volume. An interrupted first
 write may leave an incomplete new loader; inspect and repair it before booting
 the player. Updates to existing loaders retain the verified backup and replacement
 workflow.
+
+## Community releases
+
+`.github/workflows/community-release.yml` builds a release of this fork from a tag, with nothing but this repository, the
+published 0.8.0 release and the public toolchains:
+
+1. the USB hub module, against the player's published kernel source (GPL-2.0, in 0.8.0's `xz-hub-source.tar.gz`);
+2. the player's runtime and display receiver (`mods/build.py`), their ARM tests, and the DECK 3/4 helper pinned to them;
+3. the Mac apps (Apple silicon and Intel), the Windows installer and the portable ZIP;
+4. the source archives, `SHA256SUMS.txt` and a **draft** pre-release. A person checks the draft and publishes it.
+
+`tools/community_release.py` does the parts that are not a compiler call. Programs that did not change since 0.8.0 (Doom, the
+network client, the Link helpers) are 0.8.0's own, pinned by checksum. Firmware, boot keys and updater keys are never used or
+packaged.
+
+To make a release:
+
+- Set the version in `src-tauri/tauri.conf.json`, `Cargo.toml` and `Cargo.lock`, `ui/index.html`, `builder/service.py`,
+  `release-notes.json` and `CHANGELOG.md`, as `X.Y.Z-community.N`. `python tools/community_release.py version` names what disagrees.
+- After any change under `source/xdj-xz-toolkit`, run `python tools/community_release.py record --repository https://github.com/araa47/XZ-Mods`.
+- After a change of texts in `ui/`, bring the translations up to date (`localization/README.md`); `tools/xz_check_quality.py` checks them.
+- Merge, test the image on a player, then push the tag `vX.Y.Z-community.N` and publish the draft.

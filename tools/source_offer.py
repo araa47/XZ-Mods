@@ -15,7 +15,29 @@ ARCHIVE_ASSETS = (
 )
 
 
-def build_source_offer(*, version, source_commit, repository=DEFAULT_REPOSITORY, archives=None):
+WRITTEN_OFFER = (
+    'Written Offer (GPL-2.0 Section 3(b) / LGPL / MPL-2.0)',
+    '-----------------------------------------------------',
+    'OpticMystic offers to provide any third party, for a period of at least',
+    'three (3) years from the date of distribution of this release, a complete',
+    'machine-readable copy of the corresponding source code for the copyleft',
+    'components included in XZ Mods (under the GNU GPL v2, GNU LGPL, and Mozilla',
+    'Public License 2.0), for no more than the cost of physically performing',
+    'source distribution.',
+)
+# A community build makes no offer in OpticMystic's name: its source stands beside its downloads.
+ACCOMPANYING_SOURCE = (
+    'Accompanying Source (GPL-2.0 Section 3(a) / LGPL / MPL-2.0)',
+    '-----------------------------------------------------------',
+    'This is a community build. It is not published by OpticMystic.',
+    'The complete machine-readable corresponding source code for the copyleft',
+    'components included in it (under the GNU GPL v2, GNU LGPL, and Mozilla',
+    'Public License 2.0) is published with this release, in the same place as',
+    'the downloads, in the archives listed below.',
+)
+
+
+def build_source_offer(*, version, source_commit, repository=DEFAULT_REPOSITORY, archives=None, written_offer=True):
     """Return LF-normalized text of resources/licenses/SOURCE-OFFER.txt."""
     repo = (repository or DEFAULT_REPOSITORY).rstrip('/')
     ver = version or '0.0.0'
@@ -34,14 +56,7 @@ def build_source_offer(*, version, source_commit, repository=DEFAULT_REPOSITORY,
         f'Desktop app and USB builder sources: {repo}/tree/v{ver}',
         f'Release archives: {tag_url}',
         '',
-        'Written Offer (GPL-2.0 Section 3(b) / LGPL / MPL-2.0)',
-        '-----------------------------------------------------',
-        'OpticMystic offers to provide any third party, for a period of at least',
-        'three (3) years from the date of distribution of this release, a complete',
-        'machine-readable copy of the corresponding source code for the copyleft',
-        'components included in XZ Mods (under the GNU GPL v2, GNU LGPL, and Mozilla',
-        'Public License 2.0), for no more than the cost of physically performing',
-        'source distribution.',
+        *(WRITTEN_OFFER if written_offer else ACCOMPANYING_SOURCE),
         '',
         'To request the corresponding source code or report an archive issue, open',
         f'an issue at {repo}/issues naming version {ver} ({commit}).',

@@ -1,0 +1,333 @@
+name: Community release
+
+# Builds everything a DJ downloads from the source in this repository: the player's runtime, its DECK 3/4 helper and USB hub
+# module, then the Mac and Windows apps around them. Pushing a tag v<version> also makes a DRAFT pre-release with the files;
+# a person looks at it and publishes it. A pull request that touches the build runs the same jobs without a release.
+#
+# Needs no secrets. The apps are not signed with a developer certificate: macOS and Windows warn at the first start.
+on:
+  push:
+    tags: ['v*-community.*']
+  pull_request:
+    paths:
+      - .github/workflows/community-release.yml
+      - tools/community_release.py
+      - tools/build_backend.py
+      - src-tauri/tauri.conf.json
+      - source/xdj-xz-toolkit/mods/build.py
+      - source/xdj-xz-toolkit/vendor/tools/xz_quad/**
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: community-release-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # The published 0.8.0 release: the parts this build does not change, and the source of the player's kernel (GPL-2.0).
+  BASE_RELEASE: https://github.com/OpticMystic/XZ-Mods/releases/download/v0.8.0
+  HUB_SOURCE_SHA256: 5aa94c32928ca173d4411a34d60b6e37739523181fa4652bc77ad86344efd2d3
+
+jobs:
+  hub-module:
+    name: USB hub module
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: ARM compiler (GCC 13) and QEMU
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-linux-gnueabi libc6-dev-armel-cross qemu-user bc
+      - name: Build the module against the player's kernel source
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 "$BASE_RELEASE/xz-hub-source.tar.gz" -o "$RUNNER_TEMP/hub.tar.gz"
+          echo "$HUB_SOURCE_SHA256  $RUNNER_TEMP/hub.tar.gz" | sha256sum -c
+          mkdir "$RUNNER_TEMP/hub" && tar xzf "$RUNNER_TEMP/hub.tar.gz" -C "$RUNNER_TEMP/hub"
+          cp source/xdj-xz-toolkit/vendor/tools/xz_quad/* "$RUNNER_TEMP/hub/"
+          bash "$RUNNER_TEMP/hub/build-module.sh" > "$RUNNER_TEMP/module.log" 2>&1 || { tail -n 60 "$RUNNER_TEMP/module.log"; exit 1; }
+          sha256sum "$RUNNER_TEMP/hub/module/xz_hub_depth.ko"
+      - name: Test the module's code (sanitizers, ARM under QEMU, threads)
+        run: |
+          bash source/xdj-xz-toolkit/vendor/tools/xz_quad/verify-module.sh "$RUNNER_TEMP/verify" > "$RUNNER_TEMP/verify.log" 2>&1 \
+            || { tail -n 40 "$RUNNER_TEMP/verify.log"; exit 1; }
+          tail -n 2 "$RUNNER_TEMP/verify.log"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hub-module
+          path: ${{ runner.temp }}/hub/module/xz_hub_depth.ko
+          if-no-files-found: error
+          retention-days: 7
+
+  player:
+    name: Player runtime
+    needs: hub-module
+    runs-on: ubuntu-24.04
+    # Debian 12's GCC 12 is the compiler of the builds that were tested on an XDJ-XZ.
+    container: python:3.12-bookworm
+    timeout-minutes: 120
+    steps:
+      - name: Compilers and QEMU
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends gcc-arm-linux-gnueabi libc6-dev-armel-cross qemu-user
+          pip install ziglang==0.16.0 pyelftools==0.33 capstone==5.0.7 pycdlib==1.20.0 cryptography==48.0.0 inflate64==1.0.4
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: install -m 755 tools/zig-cc.sh /usr/local/bin/zig
+      - name: Every version number agrees
+        env:
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          python tools/community_release.py version --tag "$TAG"
+      - uses: actions/download-artifact@v4
+        with:
+          name: hub-module
+          path: parts/module
+      - name: Runtime and display receiver
+        run: |
+          python -B source/xdj-xz-toolkit/mods/build.py --zig /usr/local/bin/zig --arm-gcc arm-linux-gnueabi-gcc --output parts/runtime
+          if strings -a parts/runtime/libxz-mods-development.so parts/runtime/libxz-directfb-mods-test.so | grep -E '/Users/|/home/|C:\\Users'; then
+            echo 'A path of the build computer is in the runtime'; exit 1
+          fi
+      - name: ARM tests under QEMU
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          build = Path('parts/runtime').resolve()
+          failed = []
+          names = [n for n in json.loads((build / 'tests-build.json').read_text()) if n != 'runtime-smoke']
+          for name in names:
+              run = subprocess.run(['qemu-arm', '-cpu', 'cortex-a9', '-L', '/usr/arm-linux-gnueabi', str(build / name)],
+                                   capture_output=True, text=True, errors='replace', timeout=900)
+              print('PASS' if run.returncode == 0 else f'FAIL {run.returncode}', name, flush=True)
+              if run.returncode:
+                  failed.append(name)
+                  print((run.stdout + run.stderr)[-3000:])
+          print(len(names) - len(failed), 'of', len(names), 'passed')
+          raise SystemExit(bool(failed))
+          PY
+      - name: DECK 3/4 helper for this runtime
+        run: python tools/community_release.py bridge --runtime parts/runtime --module parts/module/xz_hub_depth.ko --zig /usr/local/bin/zig --output parts/bridge
+      - name: Matching source archives and the apps' shared resources
+        run: |
+          set -eu
+          mkdir -p parts/base
+          for name in xz-hub-source.tar.gz xz-network-client-source.tar.gz xz-link-peer-source.tar.gz XZ-Mods-Builder-preview-win64.zip; do
+            curl -fsSL --retry 3 "$BASE_RELEASE/$name" -o "parts/base/$name"
+          done
+          echo "$HUB_SOURCE_SHA256  parts/base/xz-hub-source.tar.gz" | sha256sum -c
+          python tools/community_release.py sources --hub-archive parts/base/xz-hub-source.tar.gz --retained parts/base --output parts/sources
+          python tools/community_release.py resources --base parts/base/XZ-Mods-Builder-preview-win64.zip --runtime parts/runtime \
+            --bridge parts/bridge --module parts/module/xz_hub_depth.ko --sources parts/sources \
+            --commit "$(git rev-parse HEAD)" --repository "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" --output parts/resources
+          tar -C parts -czf parts/resources.tar.gz resources
+      - uses: actions/upload-artifact@v4
+        with:
+          name: player-resources
+          path: parts/resources.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sources
+          path: parts/sources/
+          if-no-files-found: error
+          retention-days: 7
+
+  mac:
+    name: Mac app (${{ matrix.arch }})
+    needs: player
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: aarch64
+            machine: arm64
+          - runner: macos-15-intel
+            arch: x64
+            machine: x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.17.1'
+      - uses: actions/cache@v4
+        with:
+          key: community-mac-${{ matrix.arch }}-${{ hashFiles('src-tauri/Cargo.lock') }}
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            src-tauri/target
+      - uses: actions/download-artifact@v4
+        with:
+          name: player-resources
+      - name: Resources and backend for this Mac
+        run: |
+          set -euo pipefail
+          python -m pip install pyinstaller==6.22.2 pycdlib==1.20.0 cryptography==48.0.0 inflate64==1.0.4 pyelftools==0.33 pillow==12.3.0 certifi==2026.2.25 truststore==0.10.5 ziglang==0.16.0
+          tar xzf resources.tar.gz && rm resources.tar.gz
+          python tools/community_release.py desktop --resources resources \
+            --zig "$(python -c 'import ziglang, os; print(os.path.join(os.path.dirname(ziglang.__file__), "zig"))')"
+          python tools/community_release.py record --repository "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" --commit "$(git rev-parse HEAD)" --resources resources
+      - name: Release checks
+        run: |
+          set -euo pipefail
+          python tools/verify_release_source.py
+          python tools/xz_check_quality.py > /dev/null
+          python tools/verify_uninstall_macos.py
+      - name: App
+        env:
+          CARGO_BUILD_JOBS: '3'
+          MACOSX_DEPLOYMENT_TARGET: '14.0'
+        run: |
+          set -euo pipefail
+          python -c "from PIL import Image; Image.open('src-tauri/icons/icon.ico').convert('RGBA').resize((1024, 1024)).save('src-tauri/icons/app-icon.png')"
+          npx --yes @tauri-apps/cli@2.12.0 icon src-tauri/icons/app-icon.png --output src-tauri/icons > /dev/null
+          cargo test --manifest-path src-tauri/Cargo.toml --locked
+          npx --yes @tauri-apps/cli@2.12.0 build --config src-tauri/tauri.macos.conf.json --bundles app
+      - name: Check and package
+        env:
+          ARCH: ${{ matrix.arch }}
+          MACHINE: ${{ matrix.machine }}
+        run: |
+          set -euo pipefail
+          APP="src-tauri/target/release/bundle/macos/XZ Mods.app"
+          V=$(python tools/community_release.py version)
+          test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$APP/Contents/Info.plist")" = "$V"
+          file "$APP/Contents/MacOS/xz-mods-builder" | grep -q "$MACHINE"
+          file "$APP/Contents/Resources/resources/backend/xz-mods-service" | grep -q "$MACHINE"
+          codesign --verify --deep --strict "$APP"
+          python tools/verify_backend.py --resources "$APP/Contents/Resources/resources" --toolkit source/xdj-xz-toolkit --no-engine --evidence "$RUNNER_TEMP/backend.json"
+          mkdir out
+          python tools/package_macos_dmg.py "$APP" "out/XZ-Mods_${V}_$ARCH.dmg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-${{ matrix.arch }}
+          path: out/
+          if-no-files-found: error
+          retention-days: 14
+
+  windows:
+    name: Windows app
+    needs: player
+    runs-on: windows-2022
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Keep the source's line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.17.1'
+      - uses: actions/cache@v4
+        with:
+          key: community-windows-${{ hashFiles('src-tauri/Cargo.lock') }}
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            src-tauri/target
+      - uses: actions/download-artifact@v4
+        with:
+          name: player-resources
+      - name: Resources and backend for Windows
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          set -euo pipefail
+          python -m pip install pyinstaller==6.22.2 pycdlib==1.20.0 cryptography==48.0.0 inflate64==1.0.4 pyelftools==0.33 pillow==12.3.0 certifi==2026.2.25 truststore==0.10.5 ziglang==0.16.0
+          tar xzf resources.tar.gz && rm resources.tar.gz
+          python tools/community_release.py desktop --resources resources \
+            --zig "$(python -c 'import ziglang, os; print(os.path.join(os.path.dirname(ziglang.__file__), "zig.exe"))')"
+          python tools/community_release.py record --repository "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" --commit "$(git rev-parse HEAD)" --resources resources
+          python tools/verify_release_source.py
+          python tools/xz_check_quality.py > /dev/null
+      - name: App, installer and portable ZIP
+        env:
+          CARGO_BUILD_JOBS: '3'
+          PYTHONUTF8: '1'
+          RUSTFLAGS: -C target-feature=+crt-static
+        run: |
+          set -euo pipefail
+          V=$(python tools/community_release.py version)
+          T=src-tauri/target/x86_64-pc-windows-msvc/release
+          cargo test --manifest-path src-tauri/Cargo.toml --locked --target x86_64-pc-windows-msvc
+          # The updater files need the original author's key, which this repository does not have and does not need.
+          npx --yes @tauri-apps/cli@2.12.0 build --target x86_64-pc-windows-msvc --bundles nsis --config '{"bundle":{"createUpdaterArtifacts":false}}'
+          python tools/verify_backend.py --resources resources --toolkit source/xdj-xz-toolkit --no-engine --evidence "$RUNNER_TEMP/backend.json"
+          python tools/package_preview.py --output dist/portable --exe "$T/xz-mods-builder.exe"
+          mkdir out
+          cp "$T/bundle/nsis/XZ Mods_${V}_x64-setup.exe" "out/XZ-Mods_${V}_x64-setup.exe"
+          cp dist/portable/XZ-Mods-Builder-preview-win64.zip "out/XZ-Mods_${V}_windows-portable.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: out/
+          if-no-files-found: error
+          retention-days: 14
+
+  manual:
+    name: Manual matches the screens
+    runs-on: ubuntu-24.04
+    container: python:3.12-bookworm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Draw every screen from the source and compare with the manual
+        run: |
+          pip install ziglang==0.16.0 pillow==12.3.0 fonttools
+          install -m 755 tools/zig-cc.sh /usr/local/bin/zig
+          XZ_ZIG=/usr/local/bin/zig python -B tools/build_manual.py gate
+
+  draft-release:
+    name: Draft pre-release
+    if: github.ref_type == 'tag' && github.event_name == 'push'
+    needs: [player, mac, windows, manual]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          path: files
+      - name: Draft with every file and its checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          python3 tools/community_release.py version --tag "$TAG" --notes notes.md
+          mkdir assets
+          mv files/sources/* files/mac-*/* files/windows/* assets/
+          (cd assets && sha256sum -- * | tee ../SHA256SUMS.txt) && mv SHA256SUMS.txt assets/
+          gh release create "$TAG" assets/* --repo "$GITHUB_REPOSITORY" --verify-tag --draft --prerelease \
+            --title "XZ Mods ${TAG#v}" --notes-file notes.md
