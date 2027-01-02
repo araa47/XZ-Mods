@@ -18,7 +18,6 @@ Four stems on four decks, and long mixes that hold.
 - UNLOAD in the INFO tab empties a paused deck 3 or 4, so the other decks get its stem memory.
 - Preparing stems on an Apple silicon Mac is about 12 times faster.
 - Both decks no longer stay in loading when two tracks are loaded right after each other. A guard of XZ Mods, in 0.6.0 to 0.8.0, could stop the player's database in the middle of a load. The window "Device library is corrupted." came with it, although the library was fine.
-- rekordbox, a light show or another player on the network can no longer stop the XZ by closing its connection in the middle of an answer.
 - Long mixes with four decks, stems and MASTER REC: loads that hang, dropouts, short repeats in the recording and lost recordings that turned up in our test mixes are fixed.
 - Stems are ready sooner after a load. With three other decks playing, they were up about 6 seconds after LOAD in our tests, 11 at worst.
 - The first minutes after a start with a big library no longer leave stems silent for seconds after a jump.
@@ -28,6 +27,7 @@ Four stems on four decks, and long mixes that hold.
 - The first tap after MODS closes, and in the browse sidebar, is no longer lost.
 - If the player stops by itself, the reason and the end of the log are kept in XZ_CRASH.TXT on the XZ Mods USB. Send it with a report.
 - The manual in the app describes this version: new chapters and pictures, and every navigation video with the new screens. In the videos the player itself is still OpticMystic's 3D model.
+- Hardening: the player is protected from a signal that a network connection closed in the middle of an answer could raise. We have not seen it happen on a player.
 - A community build, made from the pull requests to OpticMystic/XZ-Mods. OpticMystic did not publish or test it. Experimental, for the XDJ-XZ on firmware 1.26 only.
 - Update the app, then update the loader on every XZ Mods USB with it. Keep a working spare and test with your music before a set.
 - A player program that stopped by itself was seen once in our tests, and its cause is not known yet.
