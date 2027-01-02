@@ -149,10 +149,15 @@ def main():
     flows = [flow for flow in sorted(wanted) if fnmatch.fnmatchcase(flow, args.flow)]
     left = [(flow, 'it has no video yet') for flow in flows if flow not in media['flows']]
     flows = [flow for flow in flows if flow in media['flows']]
+    recorded = {flow: base.digest({name: outputs[name] for name in sorted(outputs) if name.startswith(flow + '/')}) for flow in flows}
+    same = [flow for flow in flows if media['flows'][flow]['sha256']['capture'] == recorded[flow]
+            and media['flows'][flow]['sha256']['script'] == base.text_sha256(ROOT / f'manual/nav/{flow}.json')]
+    print(len(same), 'videos already show these screens')
+    flows = [flow for flow in flows if flow not in same]
     for flow in flows:
         for kind in ('video', 'poster'):
             if base.sha256(ROOT / 'ui' / media['flows'][flow][kind]) != media['flows'][flow]['sha256'][kind]:
-                raise SystemExit(f'{flow}: its {kind} is not the published one; refresh each video only once')
+                raise SystemExit(f'{flow}: its {kind} is not the one nav-media.json records')
     with ProcessPoolExecutor(args.jobs) as pool:
         for flow, steps, problem in pool.map(refresh, flows, [args.captures] * len(flows), [media] * len(flows)):
             if problem:
@@ -162,7 +167,7 @@ def main():
             entry.update(steps=steps, renders=RENDERS)
             entry['sha256'].update(video=base.sha256(ROOT / 'ui' / entry['video']), poster=base.sha256(ROOT / 'ui' / entry['poster']),
                                    script=base.text_sha256(ROOT / f'manual/nav/{flow}.json'),
-                                   capture=base.digest({name: outputs[name] for name in sorted(outputs) if name.startswith(flow + '/')}))
+                                   capture=recorded[flow])
             print('refreshed', flow, flush=True)
     for flow, problem in left: print(f'NOT refreshed: {flow}: {problem}')
     for flow in set(media['flows']) - set(wanted):
