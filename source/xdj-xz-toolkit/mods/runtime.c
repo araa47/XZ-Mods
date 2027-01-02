@@ -5,6 +5,7 @@
 #include "network/fns_guard.h"
 #include "crash_record.h"
 #include "pipe_guard.h"
+#include "answer_guard.h"
 #include "diary/diary.h"
 #pragma weak xz_diary_start
 #pragma weak xz_diary_stop
@@ -293,6 +294,14 @@ int xz_hook_arm(uint32_t address, const unsigned char expected[8],
     /* mixerengine::WavWriter::createFile, the part that opens RECTMP.WAV (rec_rescue.c): push {r3-r7,lr}; add r5,r0,#0x90. */
     static const unsigned char rec_create_guard[8]={0xf8,0x40,0x2d,0xe9,0x90,0x50,0x80,0xe2};
     if(address==0x7e118)guard=rec_create_guard;
+    /* The database client's questions, waits and answers (answer_guard.c). dbcl_SendDatStrmReq: push {r3-r7,lr}; mov r4,r1.
+       RecvFromCommTask: push {r4-r11,lr}; sub sp,sp,#28. SndDataToClient: push {r4-r7,lr}; cmp r0,#4. No PC-relative operand. */
+    static const unsigned char answer_send_guard[8]={0xf8,0x40,0x2d,0xe9,0x01,0x40,0xa0,0xe1};
+    static const unsigned char answer_wait_guard[8]={0xf0,0x4f,0x2d,0xe9,0x1c,0xd0,0x4d,0xe2};
+    static const unsigned char answer_deliver_guard[8]={0xf0,0x40,0x2d,0xe9,0x04,0x00,0x50,0xe3};
+    if(address==0x20a550)guard=answer_send_guard;
+    if(address==0x209cb8)guard=answer_wait_guard;
+    if(address==0x209884)guard=answer_deliver_guard;
     static const unsigned char master_tempo_guard[8]={0x38,0x40,0x2d,0xe9,0x00,0x40,0xa0,0xe1};
     if(address==0x28bac4)guard=master_tempo_guard;
     if(address==0xe15b0)guard=encoder_guard;
@@ -859,6 +868,7 @@ __attribute__((constructor)) static void start(void) {
        and record any fatal signal or exit() the player takes (crash_record.c). */
     (void)xz_fns_guard_install();
     xz_crash_record_start();
+    xz_log(xz_answer_guard_start() ? "DATABASE ANSWER GUARD on: a lost answer no longer stops DECK 1 and 2 from loading" : "DATABASE ANSWER GUARD did not start: a lost answer stops DECK 1 and 2 from loading until a restart");
     xz_log(xz_pipe_guard_start() ? "NETWORK CLIENT GUARD on: a client that hangs up in the middle of an answer no longer ends the player" : "NETWORK CLIENT GUARD not needed: the signal was taken already");
     if(xz_bench_control_start&&xz_shell_runtime_bench_gate){
      int bench=xz_bench_control_start(enabled("XZ_MODS_TEST_CONTROL"),4194302ull|(1ull<<22)|(1ull<<23)|(3ull<<24)|(1ull<<26)|(31ull<<27)|(7ull<<32)); /* ops 1..21; 14..21 bench_keys.h; 22 UTILITY item; 23 live_stems.h; 24..25 bench_lights.h; 26 bench_keys.h USB STOP; 27 RAW KEY (deck 4) / stock jog (decks 1-2), 28 LOAD KIND, 29 STOCK DECK READ (decks 1-2) / PLAY active deck (deck 4), 30 SHELL ACTION, 31 SHOWN LIST, 32 shell key, 33 AUTO CUE, 34 deck key (test only) */
