@@ -17,7 +17,7 @@ Four stems on four decks, and long mixes that hold.
 - Decks 3 and 4 hold a 4-beat emergency loop when their USB stick is pulled by accident. USB STOP and EJECT unload them as before.
 - UNLOAD in the INFO tab empties a paused deck 3 or 4, so the other decks get its stem memory.
 - Preparing stems on an Apple silicon Mac is about 12 times faster.
-- Decks 1 and 2 could both stop loading until a restart when an answer of the player's database got lost. The player now gives up after 30 seconds and loads again.
+- Decks 1 and 2 could both stop loading until a restart when an answer of the player's database got lost. The player now gives up after 30 seconds, and the decks can load again.
 - A guard of XZ Mods in 0.6.0 to 0.8.0 could itself stop the player's database in the middle of a load. It no longer touches the player's own tasks when it can avoid it.
 - Long mixes with four decks, stems and MASTER REC: dropouts, short repeats in the recording and lost recordings that turned up in our test mixes are fixed.
 - Stems are ready sooner after a load. With three other decks playing, they were up about 6 seconds after LOAD in our tests, 11 at worst.
