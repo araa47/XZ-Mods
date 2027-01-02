@@ -113,8 +113,9 @@ static void stick(void){
   snprintf(analysis_file_name[i],sizeof analysis_file_name[i],"/PIONEER/USBANLZ/P001/0000000%d/ANLZ0000.DAT",i+1);
   rows[i]=(struct xz_shana_path){tracks[i],analysis_file_name[i]};
  }
+ static uint64_t no_library[1024];
  struct xz_shmedia media;assert(current_media(0,&media)&&media.generation);
- usb[0].media=media;usb[0].generation=media.generation;usb[0].lib=(struct xz_shlib *)(void *)&usb[0]; /* only fixture_track sees it */
+ usb[0].media=media;usb[0].generation=media.generation;usb[0].lib=(struct xz_shlib *)(void *)no_library; /* empty to whatever is not a fixture above */
  snprintf(usb[0].root,sizeof usb[0].root,"%s",root);
  snprintf(analysis[0].root,sizeof analysis[0].root,"%s",root);
  assert(!xz_shana_build_paths(root,rows,3,&analysis[0].index)&&xz_shana_count(analysis[0].index)==3);
