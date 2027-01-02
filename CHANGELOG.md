@@ -18,6 +18,7 @@ Four stems on four decks, and long mixes that hold.
 - UNLOAD in the INFO tab empties a paused deck 3 or 4, so the other decks get its stem memory.
 - Preparing stems on an Apple silicon Mac is about 12 times faster.
 - Both decks no longer stay in loading when two tracks are loaded right after each other. A guard of XZ Mods, in 0.6.0 to 0.8.0, could stop the player's database in the middle of a load. The window "Device library is corrupted." came with it, although the library was fine.
+- rekordbox, a light show or another player on the network can no longer stop the XZ by closing its connection in the middle of an answer.
 - Long mixes with four decks, stems and MASTER REC: loads that hang, dropouts, short repeats in the recording and lost recordings that turned up in our test mixes are fixed.
 - Stems are ready sooner after a load. With three other decks playing, they were up about 6 seconds after LOAD in our tests, 11 at worst.
 - The first minutes after a start with a big library no longer leave stems silent for seconds after a jump.
